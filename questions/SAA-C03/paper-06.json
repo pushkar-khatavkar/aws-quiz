@@ -1,0 +1,929 @@
+{
+  "exam": "SAA-C03",
+  "paper": 6,
+  "title": "Practice Exam 6",
+  "questions": [
+    {
+      "id": "saa-p6-001",
+      "domain": 1,
+      "topic": "1.1",
+      "question": "A public sector agency uses AWS Control Tower to govern 60 AWS accounts across several organizational units (OUs). A new data residency law requires that workloads in every account run only in two approved AWS Regions. Account administrators must not be able to override the restriction, and global services such as IAM must keep working. Which solution will meet these requirements with the LEAST operational overhead?",
+      "options": [
+        "Create an IAM policy in every account that denies actions outside the approved Regions by using the aws:RequestedRegion condition key, and attach it to all IAM roles and users.",
+        "Deploy an AWS Config rule to every account that detects resources created outside the approved Regions and invokes an AWS Systems Manager Automation runbook to delete them.",
+        "Turn on the Region deny setting in the AWS Control Tower landing zone and select the two approved Regions as the only governed and allowed Regions.",
+        "Use AWS Service Catalog to publish approved products that deploy only to the two approved Regions, and remove AWS Management Console access for all users."
+      ],
+      "answer": [2],
+      "explanation": "The Control Tower Region deny control is enforced through a service control policy that Control Tower manages, so it applies to every principal in enrolled accounts, including account administrators, and it exempts global services. Because it is a landing zone setting, newly enrolled accounts receive it automatically. IAM policies in each account can be detached or edited by local administrators and must be maintained account by account. An AWS Config rule with remediation only reacts after a resource already exists. Service Catalog does not stop users from calling AWS APIs in other Regions through the CLI or SDKs."
+    },
+    {
+      "id": "saa-p6-002",
+      "domain": 1,
+      "topic": "1.1",
+      "question": "A manufacturing company has 40 AWS accounts in AWS Organizations. Its 2,000 employees are managed in Microsoft Entra ID. Engineers need single sign-on to the AWS Management Console and the AWS CLI with temporary credentials, and each team needs different permissions in different accounts. When an employee is disabled in Entra ID, the employee's AWS access must be removed automatically. Which solution will meet these requirements with the LEAST operational overhead?",
+      "options": [
+        "Configure a SAML 2.0 identity provider and a set of IAM roles in each of the 40 accounts, and create a separate enterprise application in Entra ID for every account.",
+        "Enable AWS IAM Identity Center, connect Microsoft Entra ID as an external identity provider with SCIM automatic provisioning, and assign permission sets to groups for each account.",
+        "Create IAM users for every employee in a central account, issue long-term access keys, and let the users assume roles in the other accounts.",
+        "Create an Amazon Cognito user pool federated with Entra ID, and use a Cognito identity pool to issue AWS credentials for each account."
+      ],
+      "answer": [1],
+      "explanation": "IAM Identity Center integrates with Entra ID through SAML for sign-in and SCIM for automatic user and group provisioning, so disabling a user in Entra ID removes AWS access. Permission sets assigned to groups per account give each team different permissions, and users get temporary credentials for the console and CLI. Per-account SAML providers and roles work but require 40 separate configurations to maintain. Central IAM users with long-term keys violate the temporary-credential requirement and are not deprovisioned from Entra ID. Cognito is designed for customer-facing application users, not workforce access to AWS accounts."
+    },
+    {
+      "id": "saa-p6-003",
+      "domain": 1,
+      "topic": "1.1",
+      "question": "An energy company runs its grid-monitoring application on Amazon EC2 instances in private subnets that have no internet access and no NAT gateway. Operators need interactive shell access to the instances. Security policy forbids inbound rules in the instances' security groups, bastion hosts, and SSH keys. The commands and output of every session must be recorded in Amazon S3. Which combination of steps will meet these requirements? (Select THREE.)",
+      "options": [
+        "Attach an IAM instance profile that includes the AmazonSSMManagedInstanceCore managed policy to each instance.",
+        "Create interface VPC endpoints for AWS Systems Manager (ssm, ssmmessages, and ec2messages) in the private subnets.",
+        "Configure Session Manager preferences to deliver session logs to an S3 bucket, and add a gateway VPC endpoint for Amazon S3 to the private subnet route tables.",
+        "Create an EC2 Instance Connect Endpoint in the private subnets and allow inbound port 22 on the instances from the endpoint's security group.",
+        "Launch a hardened bastion host in a public subnet that accepts SSH connections only from the corporate IP address range.",
+        "Generate a unique key pair for each operator and store the private keys in AWS Secrets Manager with automatic rotation."
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "Session Manager provides shell access through the SSM Agent's outbound connection, so no inbound security group rules, bastion hosts, or SSH keys are needed. The instance profile with AmazonSSMManagedInstanceCore lets the agent register with Systems Manager, and the interface endpoints let it reach Systems Manager without internet access. Session Manager can log full session data to S3, and the S3 gateway endpoint provides the private path for that delivery. EC2 Instance Connect Endpoint requires inbound port 22 and SSH, which the policy forbids, and it does not record session output. A bastion host and per-operator key pairs are explicitly prohibited."
+    },
+    {
+      "id": "saa-p6-004",
+      "domain": 1,
+      "topic": "1.1",
+      "question": "A utility company is deploying 50,000 smart meters that publish readings to AWS IoT Core over MQTT. Each meter must authenticate with its own unique credential that can be revoked individually if the meter is stolen. A meter must be allowed to publish only to the MQTT topic that contains its own thing name. Which solution will meet these requirements?",
+      "options": [
+        "Embed one IAM user access key in the meter firmware, and attach an IAM policy to the user that allows iot:Publish on the meters/* topic filter.",
+        "Create an Amazon Cognito user pool user for each meter, and have each meter sign in with a username and password before it publishes readings.",
+        "Have the meters send readings to an Amazon API Gateway REST API that is protected by API keys, and issue a separate API key to each meter.",
+        "Provision a unique X.509 client certificate for each meter, attach it to the meter's AWS IoT thing, and attach an AWS IoT Core policy that uses the iot:Connection.Thing.ThingName policy variable in the topic resource."
+      ],
+      "answer": [3],
+      "explanation": "AWS IoT Core authenticates devices with X.509 client certificates, and each certificate can be deactivated or revoked on its own. An IoT Core policy that uses the iot:Connection.Thing.ThingName policy variable lets one policy restrict every device to topics that contain its own thing name. A shared IAM access key cannot be revoked for one meter without affecting all of them and cannot scope access per device. Cognito passwords and API Gateway API keys do not provide MQTT device authentication with per-device topic authorization, and API keys are not meant for authentication at all."
+    },
+    {
+      "id": "saa-p6-005",
+      "domain": 1,
+      "topic": "1.1",
+      "question": "A logistics company uses AWS Organizations with an organizational unit (OU) for each operating region. The security team must deploy a standard read-only IAM role for its auditing tool into every existing account in those OUs and into every account that is added to the OUs in the future. The team does not want to create any roles or permissions manually in member accounts. Which solution will meet these requirements with the LEAST operational overhead?",
+      "options": [
+        "Create an AWS CloudFormation StackSet with service-managed permissions that targets the OUs, and turn on automatic deployment for accounts that are added to them.",
+        "Create an AWS CloudFormation StackSet with self-managed permissions, create the administration and execution roles in each account, and add new accounts to the StackSet manually.",
+        "Write an AWS Lambda function that runs on an Amazon EventBridge rule for CreateAccount events and creates the IAM role by assuming the OrganizationAccountAccessRole role.",
+        "Attach a service control policy to the OUs that grants the auditing tool read-only permissions in every account."
+      ],
+      "answer": [0],
+      "explanation": "A StackSet with service-managed permissions uses the trusted access integration with Organizations, so no roles need to be created in member accounts. With automatic deployment turned on, the stack is deployed to any account that joins a target OU, and it can optionally be removed when an account leaves. Self-managed permissions require the administration and execution roles in every account and manual account additions. A custom Lambda function is extra code to maintain and does not handle existing accounts that are moved into the OUs. Service control policies only limit permissions; they never grant them."
+    },
+    {
+      "id": "saa-p6-006",
+      "domain": 1,
+      "topic": "1.1",
+      "question": "A shipping company hires a third-party SaaS provider to analyze the configuration of its AWS resources. The provider runs its software in its own AWS account and needs read-only access to the company's account. The company must not share long-term credentials, and it must protect against the confused deputy problem, in which another customer of the provider could trick the provider into accessing the company's account. Which combination of steps will meet these requirements? (Select TWO.)",
+      "options": [
+        "Create an IAM user for the provider, attach the ReadOnlyAccess managed policy, and send the access key to the provider through encrypted email.",
+        "Create an IAM role whose trust policy allows the provider's AWS account to assume it only when the sts:ExternalId condition matches the external ID that the provider assigned to the company.",
+        "Attach a permissions policy to the role that grants only the read-only actions that the provider's software needs.",
+        "Invite the provider's account into the company's organization so that the company's service control policies apply to it.",
+        "Turn on IAM Access Analyzer and archive the finding that reports external access by the provider's account."
+      ],
+      "answer": [1, 2],
+      "explanation": "A cross-account IAM role gives the provider temporary credentials through AWS STS, so no long-term keys are shared. Requiring the external ID in the trust policy is the AWS-recommended protection against the confused deputy problem, because the provider includes the unique ID for each customer when it assumes the role. A least-privilege permissions policy limits what the provider can do once the role is assumed. An IAM user requires long-term access keys. Joining the company's organization does not grant access and is inappropriate for a vendor, and Access Analyzer only reports access rather than granting or securing it."
+    },
+    {
+      "id": "saa-p6-007",
+      "domain": 1,
+      "topic": "1.1",
+      "question": "A manufacturing company lets its plant software team deploy AWS Lambda functions in a shared AWS account. The team must be able to create IAM roles for its functions without waiting for the central cloud team. The security team must make sure that no role the developers create can have more permissions than a defined maximum, so that the developers cannot escalate their own privileges. Which solution will meet these requirements?",
+      "options": [
+        "Grant the developers the IAMFullAccess managed policy, and use IAM Access Analyzer to review the roles they create every week.",
+        "Grant the developers iam:CreateRole and related actions only when the iam:PermissionsBoundary condition key requires a specific boundary policy, and define the maximum allowed permissions in that boundary policy.",
+        "Attach a service control policy to the account that denies iam:CreateRole for every principal except the central cloud team's role.",
+        "Allow the developers to create roles freely, and use an AWS Config rule to detect any role that has the AdministratorAccess policy attached."
+      ],
+      "answer": [1],
+      "explanation": "A permissions boundary sets the maximum permissions that a role can have, regardless of the policies attached to it. Requiring the boundary through the iam:PermissionsBoundary condition key means the developers can create roles only if the boundary is attached, which prevents privilege escalation; the developers should also be denied permission to remove or change the boundary. Weekly reviews with Access Analyzer and AWS Config detection are reactive and allow escalation in the meantime. An SCP that denies role creation forces the team to wait for the central cloud team."
+    },
+    {
+      "id": "saa-p6-008",
+      "domain": 1,
+      "topic": "1.2",
+      "question": "A public sector agency has 120 AWS accounts in AWS Organizations across three Regions. The security operations team works from a dedicated security tooling account. The team needs threat detection turned on in every account, including accounts that are created later, and needs one place to view and prioritize security findings from all accounts and Regions. Which combination of steps will meet these requirements with the LEAST operational overhead? (Select TWO.)",
+      "options": [
+        "Designate the security tooling account as the Amazon GuardDuty delegated administrator in each Region, and turn on automatic enablement for all organization member accounts.",
+        "Designate the security tooling account as the AWS Security Hub delegated administrator, enable the member accounts, and configure cross-Region aggregation of findings to a home Region.",
+        "Send GuardDuty membership invitations from the security tooling account to each member account, and have an administrator in each account accept the invitation.",
+        "Create an organization trail in AWS CloudTrail that delivers logs to an S3 bucket in the security tooling account, and query the logs with Amazon Athena.",
+        "Turn on Amazon Detective in the security tooling account only, and use it as the console for findings from all accounts."
+      ],
+      "answer": [0, 1],
+      "explanation": "With a GuardDuty delegated administrator and automatic enablement, GuardDuty is turned on for existing and new member accounts without manual steps. A Security Hub delegated administrator with cross-Region aggregation collects GuardDuty and other findings from all accounts and Regions into one view for prioritization. Invitation-based membership is manual and does not cover new accounts automatically. A CloudTrail organization trail stores API logs but does not perform threat detection or aggregate findings. Detective is for investigating findings and must be enabled for member accounts; it is not a central findings aggregator."
+    },
+    {
+      "id": "saa-p6-009",
+      "domain": 1,
+      "topic": "1.2",
+      "question": "A manufacturing company runs its production line software on Amazon EC2 instances, on container images that are stored in Amazon ECR, and on AWS Lambda functions. Auditors require continuous scanning of all three for known software vulnerabilities (CVEs), automatic rescanning when new CVEs are published, and a risk score for each finding. Which solution will meet these requirements with the LEAST operational overhead?",
+      "options": [
+        "Turn on Amazon GuardDuty Runtime Monitoring and GuardDuty Malware Protection for the EC2 instances and containers.",
+        "Run an open-source vulnerability scanner on each instance every night by using AWS Systems Manager Run Command, and store the results in Amazon S3.",
+        "Activate Amazon Inspector for EC2, ECR, and Lambda scanning across the organization from a delegated administrator account.",
+        "Turn on Amazon Macie for the accounts and configure it to scan the ECR repositories and the Lambda deployment packages."
+      ],
+      "answer": [2],
+      "explanation": "Amazon Inspector continuously scans EC2 instances, ECR container images, and Lambda functions for software vulnerabilities and network exposure. It automatically rescans resources when new CVEs are added to its database and assigns each finding an Inspector risk score. GuardDuty detects threats and malware, not unpatched CVEs. A nightly custom scanner is not continuous, does not cover ECR images or Lambda functions, and adds maintenance. Macie discovers sensitive data in S3 and does not scan container images or code for vulnerabilities."
+    },
+    {
+      "id": "saa-p6-010",
+      "domain": 1,
+      "topic": "1.2",
+      "question": "Amazon GuardDuty reports that an EC2 instance in a logistics company's account is communicating with a known cryptocurrency-mining domain. The account has had GuardDuty, AWS Security Hub, Amazon Inspector, and Amazon Detective turned on for the past year. The security team must find which IAM role launched the instance, what other API calls that role made over the past several weeks, and which other resources communicated with the same external IP addresses. Which solution will meet these requirements with the LEAST manual effort?",
+      "options": [
+        "Export VPC Flow Logs and CloudTrail logs to Amazon S3, and write Amazon Athena queries that join the two data sets by IP address and role.",
+        "Open the finding in AWS Security Hub and review the compliance status of the security controls that are related to the instance.",
+        "Run an Amazon Inspector scan on the instance to identify the vulnerability that was exploited.",
+        "Pivot from the GuardDuty finding into Amazon Detective and use its behavior graph to review the related IAM role, API activity, and IP address interactions."
+      ],
+      "answer": [3],
+      "explanation": "Amazon Detective automatically ingests CloudTrail management events, VPC Flow Logs, and GuardDuty findings and links them in a behavior graph. From a finding, analysts can pivot to the role, its API calls over time, and the other resources that contacted the same IP addresses, without writing queries. Athena queries over raw logs can answer the questions but require significant manual work. Security Hub aggregates findings and control status but does not provide investigation of entity relationships. Inspector reports vulnerabilities, not the activity history of a compromise."
+    },
+    {
+      "id": "saa-p6-011",
+      "domain": 1,
+      "topic": "1.2",
+      "question": "A food processing company runs 300 Amazon EC2 instances and 150 on-premises servers in its plants. The fleet includes Windows Server, Amazon Linux, and Red Hat Enterprise Linux. Security patches must be installed automatically during a weekly maintenance window, approved patches must be defined centrally for each operating system, and the security team needs one patch compliance report for both environments. Which combination of steps will meet these requirements? (Select TWO.)",
+      "options": [
+        "Install the SSM Agent on the on-premises servers and register them as managed nodes in AWS Systems Manager by using a hybrid activation.",
+        "Use AWS Systems Manager Patch Manager with a patch baseline for each operating system, and schedule patching through a patch policy or a maintenance window.",
+        "Turn on Amazon Inspector and configure it to install missing patches automatically on the EC2 instances and the on-premises servers.",
+        "Add package update commands to the user data of every EC2 instance so that patches are installed when the instance starts.",
+        "Create an AWS Config rule that marks servers as noncompliant when patches are missing, and have operators patch the servers manually."
+      ],
+      "answer": [0, 1],
+      "explanation": "Hybrid activations register on-premises servers as Systems Manager managed nodes, so the same tools can manage both environments. Patch Manager uses patch baselines per operating system to define approved patches, runs patching on a schedule, and reports patch compliance for all managed nodes. Inspector identifies vulnerabilities but does not install patches. User data runs at launch only, so it does not provide weekly patching or compliance reporting. A Config rule with manual patching is not automatic and does not cover the on-premises servers."
+    },
+    {
+      "id": "saa-p6-012",
+      "domain": 1,
+      "topic": "1.2",
+      "question": "An IoT ingestion service runs on Amazon EC2 instances in private subnets and writes records to an Amazon Kinesis Data Streams stream in the same Region. Company policy states that this traffic must not traverse the internet. The instances must be able to write only to the company's approved stream, even if their IAM role is accidentally given broader permissions. Which solution will meet these requirements?",
+      "options": [
+        "Create a gateway VPC endpoint for Kinesis Data Streams, add it to the private subnet route tables, and restrict the IAM role to the approved stream.",
+        "Route the traffic through a NAT gateway, and attach a security group to the NAT gateway that allows only traffic to the Kinesis endpoint.",
+        "Create an interface VPC endpoint for Kinesis Data Streams with private DNS turned on, and attach an endpoint policy that allows kinesis:PutRecord and kinesis:PutRecords only on the approved stream ARN.",
+        "Create a VPC peering connection to the Kinesis service VPC and restrict the route table to the Kinesis IP address ranges."
+      ],
+      "answer": [2],
+      "explanation": "Kinesis Data Streams is reached privately through an interface VPC endpoint powered by AWS PrivateLink, and private DNS lets the existing SDK endpoint name resolve to it. An endpoint policy is evaluated in addition to IAM, so writes to any other stream are denied through the endpoint even if the role is too permissive. Gateway endpoints exist only for Amazon S3 and Amazon DynamoDB. A NAT gateway sends traffic to public endpoints and does not support security groups. You cannot peer with an AWS service VPC."
+    },
+    {
+      "id": "saa-p6-013",
+      "domain": 1,
+      "topic": "1.2",
+      "question": "A state government runs a public benefits portal on Amazon EC2 instances behind an Application Load Balancer, with Amazon CloudFront in front. The portal has been the target of large DDoS attacks. The agency wants 24/7 access to AWS DDoS response experts during attacks, protection against unexpected scaling charges that are caused by attacks, and near real-time visibility into attacks. The agency has AWS Enterprise Support. Which solution will meet these requirements?",
+      "options": [
+        "Rely on AWS Shield Standard, which is included automatically for CloudFront distributions and Application Load Balancers.",
+        "Subscribe to AWS Shield Advanced, add the CloudFront distribution and the load balancer as protected resources, and engage the Shield Response Team during attacks.",
+        "Add an AWS WAF web ACL with rate-based rules to the CloudFront distribution, and create Amazon CloudWatch alarms on request counts.",
+        "Turn on Amazon GuardDuty and configure an Amazon EventBridge rule that notifies the operations team when a DDoS finding is generated."
+      ],
+      "answer": [1],
+      "explanation": "AWS Shield Advanced adds 24/7 access to the Shield Response Team for customers with Business or Enterprise Support, cost protection for scaling charges caused by DDoS attacks on protected resources, and near real-time attack metrics and diagnostics. Shield Standard protects against common network and transport layer attacks at no cost, but it does not include response team access or cost protection. AWS WAF rate-based rules help with application layer floods but do not provide experts or cost protection. GuardDuty is a threat detection service and does not mitigate DDoS attacks."
+    },
+    {
+      "id": "saa-p6-014",
+      "domain": 1,
+      "topic": "1.3",
+      "question": "A city government built a data lake in Amazon S3 that is cataloged in the AWS Glue Data Catalog and queried with Amazon Athena. A table of service requests contains residents' names and phone numbers. Analysts in the transportation department may see only rows for their department and must not see the name and phone number columns. The privacy office may see all data. The city wants to manage these permissions centrally without copying the data. Which solution will meet these requirements?",
+      "options": [
+        "Use S3 bucket policies to grant each department access to a separate prefix, and run an AWS Glue job that writes a masked copy of the table for each department.",
+        "Register the S3 location with AWS Lake Formation, and grant the transportation analysts SELECT through a data filter that limits rows to their department and excludes the name and phone number columns.",
+        "Create IAM policies that allow glue:GetTable and s3:GetObject only for the tables that each department is allowed to query.",
+        "Encrypt the name and phone number columns with a separate AWS KMS key, and deny the transportation analysts kms:Decrypt permission on that key."
+      ],
+      "answer": [1],
+      "explanation": "AWS Lake Formation manages permissions centrally for data that is cataloged in the Glue Data Catalog, and its data filters provide row-level and column-level (cell-level) security that Athena enforces. The privacy office can be granted full table access from the same place, with no extra copies of the data. Masked copies per department duplicate data and add pipelines to maintain. IAM policies on Glue and S3 work at the table and object level and cannot hide columns or rows. S3 and KMS encrypt whole objects, so you cannot deny decryption of individual columns this way."
+    },
+    {
+      "id": "saa-p6-015",
+      "domain": 1,
+      "topic": "1.3",
+      "question": "A national energy regulator must prove that all 80 of its AWS accounts continuously comply with its internal control framework. The framework is defined as 35 AWS Config managed and custom rules, several of which have automatic remediation through AWS Systems Manager Automation. The compliance team wants to deploy and update the rules and remediations as a single unit across the organization and see a compliance score for the framework in each account. Which solution will meet these requirements with the LEAST operational overhead?",
+      "options": [
+        "Turn on the AWS Foundational Security Best Practices standard in AWS Security Hub CSPM for all accounts and use its security score.",
+        "Package the rules and remediation actions in an AWS Config conformance pack template and deploy it as an organization conformance pack from a delegated administrator account.",
+        "Use AWS CloudFormation StackSets to deploy each Config rule as a separate stack to every account, and build a dashboard that queries each account's Config results.",
+        "Review AWS Trusted Advisor checks in every account each week, and export the results to Amazon S3 for the auditors."
+      ],
+      "answer": [1],
+      "explanation": "A conformance pack is a collection of AWS Config rules and remediation actions that is deployed and managed as a single entity, and organization conformance packs deploy it to all member accounts from the management or delegated administrator account. AWS Config reports a compliance score for each conformance pack. The Security Hub CSPM (formerly Security Hub) standard uses AWS-defined controls and cannot represent the regulator's custom rules as one framework. Deploying rules as separate stacks and building a custom dashboard is more work and provides no framework-level score. Trusted Advisor checks are fixed AWS checks and are not continuous evaluations of custom rules."
+    },
+    {
+      "id": "saa-p6-016",
+      "domain": 1,
+      "topic": "1.3",
+      "question": "A logistics company must share an Amazon EBS snapshot of a routing database with a partner's AWS account so that the partner can create a volume from it. The snapshot is encrypted with the AWS managed key for Amazon EBS (aws/ebs). The data must remain encrypted at all times. Which solution will meet these requirements?",
+      "options": [
+        "Modify the snapshot permissions to share it with the partner's account, and edit the aws/ebs key policy to allow the partner's account to use the key.",
+        "Create a volume from the snapshot, turn off encryption on the volume, take a new unencrypted snapshot, and share it with the partner's account.",
+        "Copy the snapshot and encrypt the copy with a customer managed KMS key, allow the partner's account to use that key in its key policy, and share the copied snapshot with the partner's account.",
+        "Make the snapshot public for a short time so that the partner can copy it, and then make the snapshot private again."
+      ],
+      "answer": [2],
+      "explanation": "Snapshots encrypted with an AWS managed key cannot be shared, because you cannot change the key policy of an AWS managed key. Copying the snapshot with a customer managed key, granting the partner's account use of that key, and sharing the copy keeps the data encrypted throughout. The partner can then copy the snapshot or create a volume with its own key. Encrypted snapshots cannot be made public, and an unencrypted copy violates the requirement that the data always stay encrypted."
+    },
+    {
+      "id": "saa-p6-017",
+      "domain": 1,
+      "topic": "1.3",
+      "question": "A public health agency stores millions of files from many programs across 400 Amazon S3 buckets. The agency must identify which buckets contain personally identifiable information (PII), such as national ID numbers and home addresses. The view must stay current as new data arrives, and the agency wants to avoid the cost of running full scans of every object. Which solution will meet these requirements?",
+      "options": [
+        "Run AWS Glue crawlers on every bucket, and use the inferred schemas to find column names that suggest PII.",
+        "Turn on Amazon GuardDuty S3 Protection to monitor data events for the buckets.",
+        "Activate Amazon Inspector and configure it to scan the S3 buckets for sensitive content.",
+        "Turn on Amazon Macie with automated sensitive data discovery for the agency's accounts."
+      ],
+      "answer": [3],
+      "explanation": "Amazon Macie uses managed and custom data identifiers to find PII in S3 objects. Automated sensitive data discovery continuously samples representative objects across buckets and produces a sensitivity score for each bucket, which keeps the view current without full scans. Glue crawlers infer schemas and do not inspect content for PII. GuardDuty S3 Protection detects suspicious access patterns, not sensitive data. Amazon Inspector scans compute workloads for vulnerabilities and does not inspect S3 objects."
+    },
+    {
+      "id": "saa-p6-018",
+      "domain": 1,
+      "topic": "1.3",
+      "question": "A government tax agency uses AWS Backup to protect Amazon RDS databases, Amazon EFS file systems, and Amazon EBS volumes. Regulations require that recovery points be retained for 10 years. Nobody, including administrators and the root user, may delete the recovery points or shorten their retention, even if credentials are compromised. Which solution will meet these requirements?",
+      "options": [
+        "Apply AWS Backup Vault Lock in governance mode to the backup vault, and limit which IAM roles have the backup:DeleteRecoveryPoint permission.",
+        "Apply AWS Backup Vault Lock in compliance mode to the backup vault with a minimum retention period of 10 years, and allow the grace time to expire.",
+        "Copy the recovery points to an Amazon S3 bucket that has S3 Versioning and MFA Delete turned on.",
+        "Attach a service control policy that denies backup:DeleteRecoveryPoint to every account in the organization."
+      ],
+      "answer": [1],
+      "explanation": "Backup Vault Lock in compliance mode becomes immutable after its grace time ends, after which no user, including the root user, can delete recovery points before their retention ends, change the lock, or delete the vault. The minimum retention setting prevents backup plans from saving recovery points with shorter retention. Governance mode can be removed by users with sufficient IAM permissions. AWS Backup recovery points cannot be copied into an ordinary S3 bucket, and MFA Delete can be changed by the root user. An SCP can be modified by the management account and does not apply to the management account itself."
+    },
+    {
+      "id": "saa-p6-019",
+      "domain": 1,
+      "topic": "1.3",
+      "question": "A manufacturing company stores proprietary product designs in an Amazon S3 bucket. The engineering applications that use the designs run on Amazon EC2 instances in a single VPC. The security team requires that objects in the bucket can be read and written only through that VPC, so that stolen credentials cannot be used to reach the data from anywhere else. Which combination of steps will meet these requirements? (Select TWO.)",
+      "options": [
+        "Create a gateway VPC endpoint for Amazon S3 and associate it with the route tables of the application subnets.",
+        "Add a bucket policy statement that denies s3:GetObject and s3:PutObject unless the aws:SourceVpce condition key equals the ID of the VPC endpoint.",
+        "Add a bucket policy statement that denies all requests unless the aws:SourceIp condition key matches the private CIDR range of the VPC.",
+        "Turn off S3 Block Public Access and allow access only from the Elastic IP address of the VPC's NAT gateway.",
+        "Turn on S3 Transfer Acceleration and require the accelerated endpoint in the bucket policy."
+      ],
+      "answer": [0, 1],
+      "explanation": "A gateway VPC endpoint gives the instances a private path to S3, and the aws:SourceVpce condition in a deny statement rejects any request that does not arrive through that endpoint, even with valid credentials. The policy should be scoped carefully so that administrators do not lock themselves out of bucket management. The aws:SourceIp key does not contain private VPC addresses for requests through a VPC endpoint, so that rule would not work. Allowing a NAT gateway IP sends traffic over public S3 endpoints and requires weakening public access settings. Transfer Acceleration speeds up long-distance transfers and does not restrict where requests come from."
+    },
+    {
+      "id": "saa-p6-020",
+      "domain": 2,
+      "topic": "2.1",
+      "question": "A food manufacturer has 8,000 sensors on its production lines that publish JSON temperature readings to AWS IoT Core over MQTT every 10 seconds. All readings must be stored in Amazon S3 for later analysis, and any reading above a threshold must notify the on-call engineer within seconds. The company wants no servers to manage and the LEAST operational overhead. Which solution will meet these requirements?",
+      "options": [
+        "Run an MQTT broker on an Auto Scaling group of EC2 instances behind a Network Load Balancer, and have a consumer application write readings to S3 and call Amazon SNS.",
+        "Create an AWS IoT Core rule that sends all messages to an Amazon Data Firehose stream that delivers to S3, and a second rule with a SQL WHERE clause on the temperature that publishes to an Amazon SNS topic.",
+        "Create an AWS IoT Core rule that invokes an AWS Lambda function for every message, and have the function write each reading as a separate S3 object and check the threshold.",
+        "Have the sensors send readings to an Amazon SQS queue instead of AWS IoT Core, and poll the queue from an EC2 instance that writes to S3 and sends alerts."
+      ],
+      "answer": [1],
+      "explanation": "The AWS IoT Core rules engine evaluates SQL statements on incoming MQTT messages and routes them to AWS services without custom code. A Firehose action batches readings into S3 objects, and a rule with a WHERE clause on temperature publishes only threshold breaches to SNS for immediate notification. A self-managed MQTT broker on EC2 adds servers to operate. Invoking Lambda for every message adds code and produces hundreds of small S3 objects every second. Sensors that speak MQTT cannot publish to SQS directly, and an EC2 poller is a server to manage."
+    },
+    {
+      "id": "saa-p6-021",
+      "domain": 2,
+      "topic": "2.1",
+      "question": "A logistics company streams GPS positions from 20,000 trucks into an Amazon Kinesis Data Streams stream that uses provisioned capacity. Five consumer applications read the stream with the shared GetRecords API. Write volume is well within the shards' capacity, but consumers now receive ReadProvisionedThroughputExceeded errors and see more than 1 second of latency. The company plans to add more consumers and needs each consumer to have its own dedicated read throughput. Which solution will meet these requirements?",
+      "options": [
+        "Double the number of shards in the stream by using the UpdateShardCount API.",
+        "Increase the data retention period of the stream to 7 days so consumers can catch up later.",
+        "Register each consumer application as an enhanced fan-out consumer and read the stream by using SubscribeToShard.",
+        "Replace the stream with an Amazon SQS standard queue, and have each application poll the queue."
+      ],
+      "answer": [2],
+      "explanation": "With shared-throughput consumers, all applications split 2 MB per second and five GetRecords calls per second per shard, so adding consumers causes throttling. Enhanced fan-out gives each registered consumer its own 2 MB per second per shard and pushes records over HTTP/2, with typical latency around 70 ms. Adding shards raises total capacity but consumers still share it, and the company pays for write capacity it does not need. Longer retention does not increase read throughput. An SQS message is processed by one consumer, so multiple applications could not each read every position."
+    },
+    {
+      "id": "saa-p6-022",
+      "domain": 2,
+      "topic": "2.1",
+      "question": "A small public sector IT team is moving a permit application to AWS. The application has a web front end and a background component that generates PDF documents, and each document job can take up to 40 minutes. The team has little infrastructure experience and wants AWS to handle capacity provisioning, load balancing, scaling, and health monitoring. The web tier and the job processing must scale independently. Which solution will meet these requirements with the LEAST operational overhead?",
+      "options": [
+        "Deploy the front end and the job component together in one Elastic Beanstalk web server environment, and run the jobs in background threads.",
+        "Deploy the front end on EC2 instances in an Auto Scaling group, and run the job component as AWS Lambda functions that are triggered by an Amazon SQS queue.",
+        "Build an Amazon ECS cluster on self-managed EC2 instances, and write custom scripts that scale each service based on CPU utilization.",
+        "Deploy the front end to an Elastic Beanstalk web server environment that sends job messages to Amazon SQS, and deploy the job component to an Elastic Beanstalk worker environment that processes the queue."
+      ],
+      "answer": [3],
+      "explanation": "Elastic Beanstalk handles provisioning, load balancing, Auto Scaling, and health monitoring. A worker environment runs a daemon that reads from an SQS queue and posts each message to the application, so the job tier scales separately from the web tier and long-running jobs are supported. Running jobs in web server threads couples the two tiers, so they cannot scale independently. Lambda functions time out after 15 minutes, which is shorter than the 40-minute jobs. A self-managed ECS cluster with custom scaling scripts adds the operational work the team wants to avoid."
+    },
+    {
+      "id": "saa-p6-023",
+      "domain": 2,
+      "topic": "2.1",
+      "question": "A freight company's shipment platform publishes events such as ShipmentCreated and ShipmentDelayed from several microservices. The company also wants to receive events from a SaaS customer support platform that is available as an AWS partner event source. New consumers must be added without changing producers, routing must be based on fields in the event body, and a newly added consumer must be able to replay the past 14 days of events. Which solution will meet these requirements?",
+      "options": [
+        "Use Amazon EventBridge with a custom event bus and a partner event bus, create rules with event patterns for each consumer, and create an event archive with 14-day retention for replay.",
+        "Publish all events to an Amazon SNS standard topic, and give each consumer an Amazon SQS queue that subscribes with a filter policy.",
+        "Write all events to a single Amazon SQS FIFO queue that every consumer application polls.",
+        "Have each producer call each consumer's HTTPS API directly, and store the list of consumer URLs in AWS Systems Manager Parameter Store."
+      ],
+      "answer": [0],
+      "explanation": "EventBridge partner event sources deliver SaaS events to a partner event bus, and rules with event patterns route events on any field in the event body to many targets without changing producers. EventBridge archives keep events for a chosen retention period and can replay them to a bus, which lets a new consumer process past events. An SNS standard topic with filter policies decouples consumers but cannot receive partner events natively or replay past messages. A single SQS queue delivers each message to only one consumer. Direct HTTPS calls tightly couple producers to every consumer."
+    },
+    {
+      "id": "saa-p6-024",
+      "domain": 2,
+      "topic": "2.1",
+      "question": "A state agency accepts online tax filings. Traffic is low for most of the year, but in the final 48 hours before the filing deadline, submissions increase 100-fold. Every submission must be accepted and stored durably, but the downstream processing database can safely handle only a limited number of concurrent writes. Which solution will meet these requirements?",
+      "options": [
+        "Use an Amazon API Gateway REST API that invokes an AWS Lambda function synchronously, and scale up the database instance before each deadline.",
+        "Use an Amazon API Gateway REST API with an AWS service integration that sends each submission to an Amazon SQS queue, and process the queue with an AWS Lambda function whose event source mapping has a maximum concurrency setting.",
+        "Configure API Gateway throttling to reject requests above the database's capacity, and instruct users to retry later.",
+        "Place an Application Load Balancer in front of an Auto Scaling group of EC2 instances that write directly to the database, and scale the group on CPU utilization."
+      ],
+      "answer": [1],
+      "explanation": "API Gateway can write requests directly to SQS, which durably buffers any number of submissions during the spike. The maximum concurrency setting on the Lambda event source mapping caps how many function instances process the queue at once, which protects the database while the backlog drains. Synchronous Lambda invocations pass the full spike to the database, and scaling the database may still not be enough. Throttling rejects submissions, which violates the requirement to accept every filing. EC2 instances that scale on CPU would increase database writes exactly when the database is overloaded."
+    },
+    {
+      "id": "saa-p6-025",
+      "domain": 2,
+      "topic": "2.1",
+      "question": "An AWS Lambda function processes records from an Amazon Kinesis Data Streams stream that carries readings from wind turbines. Occasionally, a malformed record causes the function to throw an error. Lambda keeps retrying the same batch, and processing of that shard stops until the record expires from the stream. The company wants processing to continue past bad records and wants details of failed batches kept so they can be investigated and reprocessed later. Which combination of changes to the event source mapping will meet these requirements? (Select TWO.)",
+      "options": [
+        "Turn on bisect batch on function error and set a maximum retry attempts value.",
+        "Configure an on-failure destination, such as an Amazon SQS queue, for batches that cannot be processed.",
+        "Increase the number of shards in the stream so that each batch contains fewer records.",
+        "Increase the Lambda function timeout to 15 minutes.",
+        "Register the function as an enhanced fan-out consumer of the stream."
+      ],
+      "answer": [0, 1],
+      "explanation": "Bisect batch on function error splits a failing batch in half and retries each half, which isolates the bad record, and a maximum retry attempts value stops Lambda from retrying forever. An on-failure destination receives details about batches that still fail, including the shard and sequence numbers, so the records can be retrieved and reprocessed later while they are still in the stream. More shards and a longer timeout do not stop a malformed record from failing repeatedly. Enhanced fan-out improves read throughput but does not change error handling."
+    },
+    {
+      "id": "saa-p6-026",
+      "domain": 2,
+      "topic": "2.1",
+      "question": "A manufacturer is migrating a plant scheduling system to AWS. Several applications exchange messages through Apache ActiveMQ by using JMS and AMQP, and the company cannot change the application code. The company wants a managed message broker that remains available if an Availability Zone fails. Which solution will meet these requirements with the LEAST operational overhead?",
+      "options": [
+        "Replace ActiveMQ with Amazon SQS and Amazon SNS, and update the applications to use the AWS SDK.",
+        "Deploy an Amazon MQ for ActiveMQ broker in an active/standby configuration across two Availability Zones, and update only the broker endpoint in the application configuration.",
+        "Install ActiveMQ on two EC2 instances in different Availability Zones that share an Amazon EFS file system for the message store.",
+        "Deploy an Amazon MSK cluster and replace the JMS clients in the applications with Apache Kafka clients."
+      ],
+      "answer": [1],
+      "explanation": "Amazon MQ is a managed broker for Apache ActiveMQ and RabbitMQ that supports JMS, AMQP, MQTT, and other standard protocols, so existing applications only need a new endpoint. An active/standby broker runs in two Availability Zones and fails over automatically. Moving to SQS and SNS or to Kafka requires code changes. Self-managed ActiveMQ on EC2 meets the protocol requirement but leaves patching, failover, and broker management to the company."
+    },
+    {
+      "id": "saa-p6-027",
+      "domain": 2,
+      "topic": "2.1",
+      "question": "An energy startup is launching an electric vehicle charging network. Each charger sends status events that several applications must consume in near real time, and events must be kept for 24 hours so that they can be replayed. The number of chargers and the event volume are unpredictable and may grow tenfold during the first year. The team does not want to plan or manage stream capacity. Which solution will meet these requirements?",
+      "options": [
+        "Create an Amazon Kinesis Data Streams stream in provisioned mode, and write an AWS Lambda function that reshards the stream based on CloudWatch metrics.",
+        "Send the events to an Amazon SQS FIFO queue with one message group for each charger.",
+        "Send the events to an Amazon Data Firehose stream that delivers them to Amazon S3.",
+        "Create an Amazon Kinesis Data Streams stream in on-demand capacity mode."
+      ],
+      "answer": [3],
+      "explanation": "Kinesis Data Streams on-demand mode scales read and write capacity automatically with traffic, so there are no shards to plan. The stream retains records for 24 hours by default, multiple applications can read the same records, and consumers can replay from any position in the retention window. Provisioned mode with a custom resharding function works but adds code and operational effort. An SQS queue delivers each message to one consumer and does not support replay. Firehose delivers to destinations and does not let applications consume the stream in real time."
+    },
+    {
+      "id": "saa-p6-028",
+      "domain": 2,
+      "topic": "2.2",
+      "question": "A county government runs a records application on premises that uses iSCSI block storage. The application needs low-latency local access to its entire 20 TB data set. The county wants off-site copies of the volumes in AWS for disaster recovery, so that it can restore them as Amazon EBS volumes and run the application on EC2 if the data center fails. Which solution will meet these requirements?",
+      "options": [
+        "Deploy AWS Storage Gateway as a Volume Gateway with cached volumes, and schedule snapshots of the volumes.",
+        "Deploy Amazon S3 File Gateway, and copy the application's data to an NFS file share on the gateway.",
+        "Deploy AWS Storage Gateway as a Volume Gateway with stored volumes, and schedule snapshots that are kept in AWS as Amazon EBS snapshots.",
+        "Deploy AWS Storage Gateway as a Tape Gateway, and back up the volumes to virtual tapes with the county's backup software."
+      ],
+      "answer": [2],
+      "explanation": "Stored volumes keep the complete data set on premises for low-latency access and asynchronously back up point-in-time snapshots to AWS as EBS snapshots. In a disaster, the county can create EBS volumes from those snapshots and attach them to EC2 instances. Cached volumes keep the primary data in AWS and only frequently accessed data locally, which fails the requirement for local access to the entire data set. S3 File Gateway provides file shares, not iSCSI block storage. Tape Gateway is for backup software archives and does not produce EBS snapshots for quick recovery."
+    },
+    {
+      "id": "saa-p6-029",
+      "domain": 2,
+      "topic": "2.2",
+      "question": "A logistics company runs a Linux-based route planning application on EC2 instances in an Auto Scaling group across three Availability Zones. All instances must read and write the same set of files concurrently over NFS. The file system must remain available if an entire Availability Zone fails. Which solution will meet these requirements with the LEAST operational overhead?",
+      "options": [
+        "Create an Amazon EFS file system that uses One Zone storage, and mount it from the instances in all three Availability Zones.",
+        "Create an Amazon EFS file system with Regional storage, create a mount target in each Availability Zone, and mount it from all instances.",
+        "Attach one Amazon EBS io2 volume with Multi-Attach turned on to all of the instances in the group.",
+        "Run an NFS server on an EC2 instance, and copy its EBS volume to another Availability Zone with scheduled snapshots."
+      ],
+      "answer": [1],
+      "explanation": "An EFS Regional file system stores data redundantly across multiple Availability Zones, and mount targets in each zone let instances anywhere in the Region read and write concurrently over NFS. It stays available if one zone fails. EFS One Zone stores data in a single Availability Zone, so an outage there makes the files unavailable. EBS Multi-Attach works only within one Availability Zone, supports a limited number of instances, and needs a cluster-aware file system. A single NFS server is a point of failure that the company would have to manage."
+    },
+    {
+      "id": "saa-p6-030",
+      "domain": 2,
+      "topic": "2.2",
+      "question": "A parcel tracking company serves customers in North America and Europe from two AWS Regions. Both Regions must accept writes locally with low latency. If one Region becomes unavailable, the application in the other Region must keep reading and writing all tracking data without a manual promotion or failover step. Which solution will meet these requirements with the LEAST operational overhead?",
+      "options": [
+        "Use an Amazon Aurora global database with write forwarding turned on in the secondary Region.",
+        "Use an Amazon RDS for MySQL database with a cross-Region read replica that is promoted during an outage.",
+        "Create a DynamoDB table in each Region, and use an AWS Lambda function on DynamoDB Streams to copy changes to the other Region.",
+        "Use Amazon DynamoDB global tables with a replica table in each Region."
+      ],
+      "answer": [3],
+      "explanation": "DynamoDB global tables are multi-active: every replica accepts reads and writes locally, and DynamoDB replicates changes between Regions automatically. If one Region fails, the other replica keeps serving reads and writes with no promotion step. Aurora write forwarding sends writes to the single primary Region, so a primary Region outage still requires a failover. An RDS cross-Region replica is read-only until it is manually promoted. Custom replication with Lambda and Streams is code to build and maintain, including conflict handling."
+    },
+    {
+      "id": "saa-p6-031",
+      "domain": 2,
+      "topic": "2.2",
+      "question": "An electric utility runs a supervisory control application on three Amazon EC2 instances that operate as a cluster. The application stays available as long as two of the instances are running. The utility must make sure that a single hardware failure cannot affect more than one instance and that the cluster survives the loss of an Availability Zone. Which solution will meet these requirements?",
+      "options": [
+        "Launch the instances in a cluster placement group in one Availability Zone.",
+        "Launch the instances in a partition placement group with three partitions in one Availability Zone.",
+        "Launch all three instances on a single Dedicated Host in one Availability Zone.",
+        "Launch the instances in a spread placement group, with one instance in each of three Availability Zones."
+      ],
+      "answer": [3],
+      "explanation": "A spread placement group places each instance on distinct underlying hardware with its own network and power source, and a spread group can span multiple Availability Zones. With one instance per zone, neither a hardware failure nor a zone outage can take down more than one instance, so two instances keep running. A cluster placement group packs instances close together in one zone, which increases correlated failure risk. A partition placement group in one zone isolates hardware but does not survive a zone failure. A single Dedicated Host is one piece of hardware for all three instances."
+    },
+    {
+      "id": "saa-p6-032",
+      "domain": 2,
+      "topic": "2.2",
+      "question": "A logistics company runs its warehouse management system on Amazon RDS for PostgreSQL in a Multi-AZ DB instance deployment. Failovers take 1–2 minutes, which disrupts the handheld scanners in the warehouses. The company wants failovers that typically complete in under 35 seconds and wants to run reporting queries on standby capacity. The company must stay on RDS for PostgreSQL. Which solution will meet these requirements?",
+      "options": [
+        "Migrate to an RDS for PostgreSQL Multi-AZ DB cluster deployment with two readable standby DB instances, and send reporting queries to the cluster's reader endpoint.",
+        "Keep the Multi-AZ DB instance deployment, and send the reporting queries to the standby DB instance.",
+        "Add a cross-Region read replica, and point the reporting queries to the replica.",
+        "Migrate the database to Amazon Aurora PostgreSQL-Compatible Edition, and add Aurora Replicas for reporting."
+      ],
+      "answer": [0],
+      "explanation": "An RDS Multi-AZ DB cluster has a writer and two readable standby instances in three Availability Zones, and its failovers typically complete in under 35 seconds. The reader endpoint lets reporting queries use the standbys. The standby in a Multi-AZ DB instance deployment cannot serve reads, and the failover time does not change. A cross-Region read replica offloads reads but does not speed up failover. Aurora would meet the performance goals but changes the engine, which the company does not allow."
+    },
+    {
+      "id": "saa-p6-033",
+      "domain": 2,
+      "topic": "2.2",
+      "question": "A public transit agency runs its trip planner in an AWS Elastic Beanstalk load-balanced environment. Deployments of new application versions must keep full capacity at all times and must not change the environment's CNAME or DNS records. If the new instances fail health checks, rollback must be fast and must not require redeploying the previous version to the existing instances. Which deployment policy should a solutions architect choose?",
+      "options": [
+        "All at once, which deploys the new version to every existing instance at the same time.",
+        "Rolling, which deploys the new version to batches of existing instances, taking each batch out of service in turn.",
+        "Rolling with additional batch, which launches an extra batch of instances and then updates the existing instances in batches.",
+        "Immutable, which launches the new version on a full set of new instances in a temporary Auto Scaling group in the same environment."
+      ],
+      "answer": [3],
+      "explanation": "An immutable deployment launches new instances in a temporary Auto Scaling group behind the same load balancer, so capacity is never reduced and DNS does not change. If the new instances fail health checks, Elastic Beanstalk terminates them and the original instances keep serving traffic untouched. All at once causes downtime, and rolling reduces capacity during each batch. Rolling with additional batch keeps capacity but changes existing instances, so a rollback requires another deployment of the old version. A blue/green CNAME swap would change DNS."
+    },
+    {
+      "id": "saa-p6-034",
+      "domain": 2,
+      "topic": "2.2",
+      "question": "A national statistics office runs an Amazon Redshift provisioned cluster in one AWS Region. Its disaster recovery plan requires that the data warehouse can be restored in a second Region with an RPO of 24 hours and an RTO of several hours. The office wants the MOST cost-effective solution with the least operational effort. Which solution will meet these requirements?",
+      "options": [
+        "Run a second Redshift cluster in the recovery Region at all times, and reload it from Amazon S3 every night.",
+        "Turn on Multi-AZ for the RA3 cluster so that its compute runs in two Availability Zones.",
+        "Configure cross-Region snapshot copy for the cluster so that snapshots are copied automatically to the recovery Region, and restore a cluster from the latest copy during a disaster.",
+        "Write a nightly script that unloads every table to Amazon S3 and replicates the bucket to the recovery Region, and recreate the schema and reload the data during a disaster."
+      ],
+      "answer": [2],
+      "explanation": "Cross-Region snapshot copy automatically copies Redshift snapshots to another Region, and restoring a cluster from a snapshot meets an RTO of several hours. Automated snapshots are taken every few hours, which supports the 24-hour RPO, and the office pays only for snapshot storage and transfer in the recovery Region. A second cluster running all the time is the most expensive option. Redshift Multi-AZ protects against an Availability Zone failure within the same Region, not a Regional outage. Custom unload and reload scripts work but add effort and a slower, error-prone recovery."
+    },
+    {
+      "id": "saa-p6-035",
+      "domain": 2,
+      "topic": "2.2",
+      "question": "A manufacturer runs a legacy license server on a single Amazon EC2 instance that uses only EBS volumes. The software license is tied to the instance ID and the private IP address, so the application cannot run in an Auto Scaling group. If the underlying host has a hardware problem, the instance must come back automatically with the same instance ID, private IP address, and Elastic IP address. Which solution will meet these requirements?",
+      "options": [
+        "Create an Auto Scaling group with a minimum, maximum, and desired capacity of 1 that launches from an AMI of the instance.",
+        "Take daily AMIs with Amazon Data Lifecycle Manager, and launch a new instance from the latest AMI after a failure.",
+        "Create an Amazon CloudWatch alarm on the StatusCheckFailed_System metric that uses the EC2 recover action.",
+        "Create an Amazon EventBridge rule that invokes an AWS Lambda function to reboot the instance when the instance status check fails."
+      ],
+      "answer": [2],
+      "explanation": "The EC2 recover action moves the instance to healthy hardware when a system status check fails, and the recovered instance keeps its instance ID, private IP addresses, Elastic IP addresses, and EBS volumes. Instances that use only EBS volumes support this. An Auto Scaling group and AMI-based relaunches both create a new instance with a new ID and usually a new private IP address, which breaks the license. Rebooting does not move the instance off failed hardware, and the instance status check detects operating system problems rather than host failures."
+    },
+    {
+      "id": "saa-p6-036",
+      "domain": 2,
+      "topic": "2.2",
+      "question": "A utility company is deploying a customer outage-reporting web application on AWS Elastic Beanstalk with an Amazon RDS for MySQL database. The application must stay available if an Availability Zone fails. The database must not be deleted when the team terminates or replaces the Elastic Beanstalk environment during blue/green deployments. Which combination of steps will meet these requirements? (Select TWO.)",
+      "options": [
+        "Use a load-balanced Elastic Beanstalk environment with an Auto Scaling group that spans multiple Availability Zones.",
+        "Create the RDS DB instance outside Elastic Beanstalk as a Multi-AZ deployment, and pass the connection details to the environment through environment properties or AWS Secrets Manager.",
+        "Use a single-instance Elastic Beanstalk environment with an Elastic IP address to keep the DNS configuration simple.",
+        "Add the RDS database to the Elastic Beanstalk environment configuration so that it is created and managed together with the environment.",
+        "Launch the environment's instances in a cluster placement group to reduce network latency to the database."
+      ],
+      "answer": [0, 1],
+      "explanation": "A load-balanced environment with instances in multiple Availability Zones keeps the web tier available when one zone fails. Creating the RDS instance outside the environment decouples its lifecycle, so terminating or swapping environments does not delete it, and Multi-AZ provides automatic database failover. A single-instance environment has no redundancy. A database created as part of the environment is tied to the environment's lifecycle, which makes blue/green deployments risky. A cluster placement group keeps instances in one zone and reduces availability."
+    },
+    {
+      "id": "saa-p6-037",
+      "domain": 3,
+      "topic": "3.1",
+      "question": "A geological research agency runs a seismic processing application on an Amazon EC2 instance. The application reads and writes large files sequentially in 1 MiB blocks and needs a 12 TiB EBS volume that can sustain about 450 MiB/s of throughput. Random I/O performance is not important. Which EBS volume type will meet these requirements MOST cost-effectively?",
+      "options": [
+        "Provisioned IOPS SSD (io2 Block Express) with 16,000 provisioned IOPS",
+        "General Purpose SSD (gp3) with additional provisioned throughput",
+        "Throughput Optimized HDD (st1)",
+        "Cold HDD (sc1)"
+      ],
+      "answer": [2],
+      "explanation": "Throughput Optimized HDD (st1) is designed for large, sequential workloads, and its baseline throughput grows with volume size, so a 12 TiB volume sustains about 480 MiB/s, up to the 500 MiB/s volume maximum. It costs much less per GiB than SSD volumes. gp3 can provide the throughput but costs more per GiB for a 12 TiB volume. io2 Block Express is priced for high IOPS that this workload does not need. Cold HDD (sc1) has a much lower baseline and a 250 MiB/s maximum, so it cannot sustain 450 MiB/s."
+    },
+    {
+      "id": "saa-p6-038",
+      "domain": 3,
+      "topic": "3.1",
+      "question": "A manufacturer runs a nightly simulation job on Amazon EC2 that writes hundreds of gigabytes of temporary intermediate files. The job needs the highest possible random I/O performance with the lowest latency. The intermediate files can be regenerated from source data in Amazon S3 if an instance fails, and they are deleted when the job finishes. Which storage option will meet these requirements MOST cost-effectively?",
+      "options": [
+        "Use storage optimized instances, such as I4i instances, and write the intermediate files to the local NVMe instance store volumes.",
+        "Attach Amazon EBS io2 Block Express volumes with the maximum provisioned IOPS to the instances.",
+        "Mount an Amazon EFS file system with Elastic throughput on all of the instances.",
+        "Write the intermediate files to an S3 Express One Zone directory bucket by using Mountpoint for Amazon S3."
+      ],
+      "answer": [0],
+      "explanation": "Instance store volumes on storage optimized instances are physically attached NVMe SSDs that provide very high random IOPS at the lowest latency, and their cost is included in the instance price. Instance store data is lost when the instance stops or fails, which is acceptable because the files are temporary and can be regenerated. io2 Block Express is durable network storage that adds significant cost for durability the job does not need. EFS and S3 Express One Zone are network storage services with higher latency than local NVMe drives."
+    },
+    {
+      "id": "saa-p6-039",
+      "domain": 3,
+      "topic": "3.1",
+      "question": "An oil and gas company runs reservoir simulations on hundreds of Linux EC2 instances. The input data sets are stored in Amazon S3. During each run, the compute nodes need a POSIX-compliant shared file system with sub-millisecond latency and hundreds of GB/s of aggregate throughput. Results must be exported back to S3 automatically. Which solution will meet these requirements?",
+      "options": [
+        "Create an Amazon EFS file system with Elastic throughput, and copy the input data from S3 with AWS DataSync before each run.",
+        "Create an Amazon FSx for Lustre file system that is linked to the S3 bucket through a data repository association with automatic import and export.",
+        "Create an Amazon FSx for Windows File Server file system, and mount it on the Linux instances over SMB.",
+        "Mount the S3 bucket directly on every instance by using Mountpoint for Amazon S3."
+      ],
+      "answer": [1],
+      "explanation": "FSx for Lustre is a parallel, POSIX-compliant file system built for HPC that delivers sub-millisecond latency and can scale to hundreds of GB/s. A data repository association presents S3 objects as files and can automatically import new objects and export changed files back to S3. EFS is not designed for this level of parallel HPC throughput, and copying data with DataSync adds steps. FSx for Windows File Server is an SMB file system for Windows workloads. Mountpoint for Amazon S3 offers high throughput for reads but does not provide full POSIX semantics or sub-millisecond latency."
+    },
+    {
+      "id": "saa-p6-040",
+      "domain": 3,
+      "topic": "3.1",
+      "question": "A manufacturer is migrating engineering file shares from an on-premises NetApp ONTAP storage system to AWS. Linux workstations access the data over NFS, and Windows workstations access the same data over SMB. The company wants to keep using SnapMirror replication and storage efficiency features such as deduplication and compression, and it wants a fully managed service. Which solution will meet these requirements?",
+      "options": [
+        "Create an Amazon EFS file system, and use AWS DataSync to copy the data from the NetApp system.",
+        "Create an Amazon FSx for Windows File Server file system, and use DFS Replication to copy the data.",
+        "Create an Amazon FSx for NetApp ONTAP file system, and use SnapMirror to replicate the volumes from the on-premises system.",
+        "Create an Amazon FSx for OpenZFS file system, and use ZFS send and receive to copy the data."
+      ],
+      "answer": [2],
+      "explanation": "FSx for NetApp ONTAP is a fully managed ONTAP file system that serves the same data over both NFS and SMB. It supports SnapMirror replication from on-premises ONTAP systems and ONTAP storage efficiency features such as deduplication and compression. EFS supports only NFS. FSx for Windows File Server serves only SMB, so the Linux workstations could not use NFS. FSx for OpenZFS serves NFS and does not support SnapMirror."
+    },
+    {
+      "id": "saa-p6-041",
+      "domain": 3,
+      "topic": "3.2",
+      "question": "An automotive manufacturer runs a vision inspection system on its assembly line. The system must process camera images with less than 5 ms of latency to the line equipment, and regulations require that production data remain stored in the factory. The company wants to use the same Amazon EC2 and Amazon EBS APIs, tools, and AWS-managed hardware that it uses in the Region. Which solution will meet these requirements?",
+      "options": [
+        "Deploy EC2 instances in the nearest AWS Local Zone, and connect the factory to the Local Zone with AWS Direct Connect.",
+        "Install an AWS Outposts rack in the factory, and run EC2 instances with EBS volumes on the Outpost.",
+        "Deploy EC2 instances in an AWS Wavelength Zone of the factory's mobile network carrier.",
+        "Deploy EC2 instances in the nearest AWS Region, and connect the factory with an AWS Site-to-Site VPN."
+      ],
+      "answer": [1],
+      "explanation": "AWS Outposts brings AWS-managed infrastructure into the customer's facility, so EC2 instances and EBS volumes run in the factory with local network latency and data stored on site. It uses the same APIs and tools as the Region. Local Zones and Wavelength Zones are AWS-operated locations outside the factory, so data would leave the site and latency depends on distance. A Region connected through a VPN cannot reliably meet 5 ms latency and stores data outside the factory."
+    },
+    {
+      "id": "saa-p6-042",
+      "domain": 3,
+      "topic": "3.2",
+      "question": "An energy trading firm serves traders and partners who are located in the Los Angeles metropolitan area. Its order-matching application needs single-digit millisecond latency to these users, and the nearest AWS Region does not meet that target. The firm does not want to buy, host, or maintain any hardware in its own facilities. Which solution will meet these requirements?",
+      "options": [
+        "Extend the VPC with a subnet in the Los Angeles AWS Local Zone, and run the application's EC2 instances in that subnet.",
+        "Order an AWS Outposts rack and install it in the firm's Los Angeles office.",
+        "Place Amazon CloudFront in front of the application that runs in the nearest Region.",
+        "Place AWS Global Accelerator in front of the application that runs in the nearest Region."
+      ],
+      "answer": [0],
+      "explanation": "AWS Local Zones place compute and storage in large metropolitan areas, and a VPC can be extended into a Local Zone with a subnet, giving single-digit millisecond latency to nearby users. AWS owns and operates the infrastructure. Outposts requires the firm to host the hardware in its own facility. CloudFront caches content at the edge but does not run the order-matching application closer to users. Global Accelerator improves the network path to the Region but cannot remove the physical distance to it."
+    },
+    {
+      "id": "saa-p6-043",
+      "domain": 3,
+      "topic": "3.2",
+      "question": "An engineering firm runs thousands of containerized finite-element analysis jobs each week. Jobs run for 20 minutes to 6 hours, some require GPUs, some must wait for other jobs to finish first, and the number of submitted jobs varies widely. The firm wants compute capacity to scale automatically with the number of queued jobs, including down to zero, without operating its own job scheduler. Which solution will meet these requirements with the LEAST operational overhead?",
+      "options": [
+        "Use AWS Lambda functions that are invoked from an Amazon SQS queue, with one function invocation for each job.",
+        "Run an Amazon ECS service with a fixed desired count of GPU instances that pull jobs from a queue.",
+        "Use AWS Batch with managed compute environments that include GPU instance types, job queues, and job dependencies.",
+        "Build a self-managed Slurm cluster on EC2 instances with custom scripts that add and remove nodes."
+      ],
+      "answer": [2],
+      "explanation": "AWS Batch queues containerized jobs, supports job dependencies, and provisions and scales managed compute environments, including GPU instances, based on the jobs in the queue, down to zero when idle. Lambda functions cannot run longer than 15 minutes and do not offer GPUs. An ECS service with a fixed count does not scale with the queue and wastes capacity when idle. A self-managed Slurm cluster means operating the scheduler and scaling scripts yourself."
+    },
+    {
+      "id": "saa-p6-044",
+      "domain": 3,
+      "topic": "3.3",
+      "question": "A water utility collects pressure readings from 30,000 sensors. Its operations team already uses Grafana dashboards and InfluxQL and Flux queries that were built for an open-source InfluxDB server that the team runs on premises. The utility wants a managed time-series database on AWS that keeps InfluxDB API compatibility, returns dashboard queries in milliseconds, and removes the need to patch and back up database servers. Which solution will meet these requirements?",
+      "options": [
+        "Migrate the data to Amazon Timestream for InfluxDB, and point the dashboards and data collectors at the new InfluxDB endpoint.",
+        "Store the readings in an Amazon DynamoDB table with a partition key of sensor ID and a sort key of timestamp.",
+        "Load the readings into Amazon Redshift Serverless, and rewrite the dashboard queries in SQL.",
+        "Run open-source InfluxDB on EC2 instances in an Auto Scaling group, and back up the EBS volumes with snapshots."
+      ],
+      "answer": [0],
+      "explanation": "Amazon Timestream for InfluxDB runs managed InfluxDB instances, so existing InfluxDB clients, queries, and Grafana dashboards work with a new endpoint while AWS handles patching, backups, and Multi-AZ options. It is designed for real-time time-series queries with millisecond response times. DynamoDB and Redshift do not support the InfluxDB API, so dashboards and queries would need to be rewritten, and Redshift is built for analytics rather than low-latency dashboards. Self-managed InfluxDB on EC2 keeps the patching and backup work that the utility wants to remove."
+    },
+    {
+      "id": "saa-p6-045",
+      "domain": 3,
+      "topic": "3.3",
+      "question": "A public works department uses an Amazon Redshift provisioned cluster for reporting. On most days, query performance is good. During the first three business days of each month, hundreds of analysts refresh dashboards at the same time, queries wait in queues, and dashboards time out. The department does not want to pay permanently for a larger cluster. Which solution will meet these requirements?",
+      "options": [
+        "Perform an elastic resize to double the number of nodes, and keep the cluster at the new size.",
+        "Turn on concurrency scaling for the workload management (WLM) queues that the dashboards use.",
+        "Change the WLM configuration to allow more concurrent queries in the dashboard queue without adding compute capacity.",
+        "Restore a second cluster from a snapshot at the start of each month, and assign half of the analysts to it manually."
+      ],
+      "answer": [1],
+      "explanation": "Concurrency scaling automatically adds transient cluster capacity when queries start to queue and removes it when demand drops, so queued dashboard queries run on the extra capacity. The department pays only for the time the extra clusters are used, beyond any free credits earned. A permanent elastic resize pays for peak capacity all month. Allowing more concurrent queries without more compute divides the same memory and CPU among more queries, which can make each query slower. A manually restored second cluster requires monthly effort and splits users by hand."
+    },
+    {
+      "id": "saa-p6-046",
+      "domain": 3,
+      "topic": "3.3",
+      "question": "A logistics company runs an Amazon Redshift cluster on DC2 nodes. Its data grows by about 2 TB each month, and the company keeps adding nodes only to gain storage, while CPU utilization stays below 30%. Query performance on frequently accessed data must not decrease. Which solution will meet these requirements?",
+      "options": [
+        "Add more DC2 nodes every quarter by using a classic resize.",
+        "Unload all data older than one week to S3 Glacier Deep Archive, and restore it when it is needed.",
+        "Turn on concurrency scaling for all WLM queues.",
+        "Migrate the cluster to RA3 nodes, which use Redshift Managed Storage so that compute and storage can be scaled independently."
+      ],
+      "answer": [3],
+      "explanation": "RA3 nodes use Redshift Managed Storage, which keeps frequently accessed data on local high-performance SSD caches and stores the rest in S3-backed managed storage. Compute is sized for the workload and storage grows separately, so the company no longer adds nodes just for disk space. Adding DC2 nodes keeps paying for unused compute. Data in Glacier Deep Archive cannot be queried until it is restored, which takes hours. Concurrency scaling addresses queued queries, not storage capacity."
+    },
+    {
+      "id": "saa-p6-047",
+      "domain": 3,
+      "topic": "3.4",
+      "question": "A logistics company is building an application that controls autonomous mobile robots in customer warehouses. The robots connect over a telecom carrier's 5G network, and the control loop needs single-digit millisecond latency between the robots and the application servers. The company does not want to deploy hardware in each warehouse. Which solution will meet these requirements?",
+      "options": [
+        "Deploy the application on EC2 instances in the nearest AWS Local Zone, and have the robots connect to it over the internet.",
+        "Install AWS Outposts servers in each warehouse and run the application locally.",
+        "Deploy the application on EC2 instances in an AWS Wavelength Zone of the carrier, and expose it to the robots through a carrier gateway.",
+        "Use AWS Global Accelerator to route robot traffic to EC2 instances in the nearest AWS Region."
+      ],
+      "answer": [2],
+      "explanation": "AWS Wavelength Zones embed AWS compute inside telecom carriers' 5G networks, so traffic from 5G devices reaches the application through a carrier gateway without leaving the carrier network. This gives single-digit millisecond latency without hardware at the customer site. Traffic from 5G devices to a Local Zone or a Region must leave the carrier network, which adds latency. Outposts servers would require hardware in every warehouse."
+    },
+    {
+      "id": "saa-p6-048",
+      "domain": 3,
+      "topic": "3.4",
+      "question": "A steel manufacturer sends about 5 TB of production data from its plant to AWS every day and makes latency-sensitive calls between its on-premises manufacturing execution system and EC2 instances. Its current AWS Site-to-Site VPN over the internet has inconsistent latency and throughput. The company needs consistent network performance with 10 Gbps of dedicated bandwidth that does not use the public internet. Which solution will meet these requirements?",
+      "options": [
+        "Order an AWS Direct Connect dedicated 10 Gbps connection, and create a private virtual interface to the VPC through a Direct Connect gateway.",
+        "Convert the existing VPN to an accelerated Site-to-Site VPN that uses AWS Global Accelerator.",
+        "Add more VPN tunnels to an AWS Transit Gateway and use equal-cost multi-path (ECMP) routing to increase bandwidth.",
+        "Use S3 Transfer Acceleration for the daily data and keep the VPN for the application traffic."
+      ],
+      "answer": [0],
+      "explanation": "AWS Direct Connect provides a private, dedicated network connection from the plant to AWS that does not traverse the public internet, so latency and throughput are consistent. A dedicated 10 Gbps connection with a private virtual interface carries both the bulk data and the application traffic to the VPC. Accelerated VPN and ECMP over multiple tunnels still rely on the internet for part or all of the path. Transfer Acceleration speeds up uploads to S3 over the internet and does nothing for the application traffic."
+    },
+    {
+      "id": "saa-p6-049",
+      "domain": 3,
+      "topic": "3.4",
+      "question": "A shipping company runs identical parcel-tracking APIs behind Application Load Balancers in us-east-1, eu-west-1, and ap-southeast-1. Customers worldwide must be sent to the Region that gives them the lowest network latency. Traffic must shift automatically away from a Region if its load balancer becomes unhealthy. Which solution will meet these requirements?",
+      "options": [
+        "Create Amazon Route 53 geolocation routing records that map each continent to one Region's load balancer.",
+        "Create Amazon Route 53 weighted routing records with equal weights for the three load balancers.",
+        "Create one Amazon Route 53 simple routing record that returns all three load balancer DNS names.",
+        "Create Amazon Route 53 latency-based routing alias records for the three load balancers, with Evaluate Target Health turned on."
+      ],
+      "answer": [3],
+      "explanation": "Latency-based routing answers each DNS query with the record for the Region that has the lowest measured latency for the user, and Evaluate Target Health on alias records removes a Region from answers when its load balancer is unhealthy. Geolocation routing uses the user's location, which does not always match the lowest-latency Region. Weighted routing spreads traffic by fixed percentages regardless of latency. Simple routing does not support health checks."
+    },
+    {
+      "id": "saa-p6-050",
+      "domain": 3,
+      "topic": "3.5",
+      "question": "An environmental agency stores air quality readings in an Amazon S3 data lake as uncompressed CSV files under one prefix per upload batch. Analysts use Amazon Athena, and most queries filter on a date range and select only 5 of the 60 columns. Queries are slow and scan the entire data set every time. Which combination of changes will improve query performance and reduce the amount of data scanned the MOST? (Select TWO.)",
+      "options": [
+        "Use an AWS Glue ETL job to convert the data to Apache Parquet, a compressed columnar format.",
+        "Store the data under Hive-style date prefixes such as year=2026/month=05/day=14, register the partitions in the AWS Glue Data Catalog with a crawler or partition projection, and filter on the partition columns.",
+        "Move the objects to the S3 Intelligent-Tiering storage class.",
+        "Turn on S3 Transfer Acceleration for the bucket.",
+        "Create a separate Athena workgroup for the analysts with a higher per-query data scan limit."
+      ],
+      "answer": [0, 1],
+      "explanation": "Parquet is columnar and compressed, so Athena reads only the 5 columns that a query needs instead of all 60. Partitioning by date and registering the partitions lets Athena skip every partition outside the query's date range. Together these changes cut the data scanned and the query time the most. Storage classes and Transfer Acceleration do not change how much data Athena reads. A higher scan limit allows larger scans but makes queries neither faster nor cheaper."
+    },
+    {
+      "id": "saa-p6-051",
+      "domain": 3,
+      "topic": "3.5",
+      "question": "A fleet telematics company receives JSON events from 100,000 vehicles in an Amazon Kinesis Data Streams stream. The events must be delivered to Amazon S3 in near real time and organized into prefixes by vehicle model and event date, which are fields in each record, so that analysts can query partitions efficiently. The company does not want to write or operate custom consumer code. Which solution will meet these requirements?",
+      "options": [
+        "Create an AWS Lambda function that consumes the stream and writes each event as a separate S3 object under a prefix computed from the record fields.",
+        "Create an Amazon Data Firehose stream that reads from the data stream and uses dynamic partitioning with JQ expressions on the vehicle model and event date fields to build the S3 prefixes.",
+        "Build a Kinesis Client Library application on EC2 instances that buffers events and writes them to S3 under computed prefixes.",
+        "Create an Amazon Data Firehose stream with default date-based prefixes, and run a nightly AWS Glue job that reorganizes the files by vehicle model."
+      ],
+      "answer": [1],
+      "explanation": "Firehose can use a Kinesis data stream as its source, and dynamic partitioning extracts keys from JSON records with JQ expressions to build S3 prefixes, buffering records into larger files with no custom consumer code. A Lambda consumer or a KCL application is custom code to build and operate, and writing each event as its own object creates a very large number of small files. Default Firehose prefixes use only the arrival time, and a nightly reorganization job means the data is not partitioned by model in near real time."
+    },
+    {
+      "id": "saa-p6-052",
+      "domain": 3,
+      "topic": "3.5",
+      "question": "A utility company runs nightly Apache Spark and Apache Hive jobs on an on-premises Hadoop cluster to process smart meter data. The jobs depend on custom JAR libraries and on Spark and Hive configuration settings that the team has tuned. The company wants to move the jobs to AWS with minimal code changes and store the data in Amazon S3 instead of HDFS. Which solution will meet these requirements?",
+      "options": [
+        "Rewrite the Spark and Hive jobs as SQL queries in Amazon Athena that run against the data in S3.",
+        "Load the data into Amazon Redshift, and rewrite the jobs as Redshift stored procedures.",
+        "Run the jobs on Amazon EMR clusters that read and write data in S3, and supply the custom JARs and settings through configuration classifications and bootstrap actions.",
+        "Rewrite the Spark jobs as AWS Glue ETL jobs, and rewrite the Hive jobs as Glue jobs that use PySpark."
+      ],
+      "answer": [2],
+      "explanation": "Amazon EMR runs Apache Spark and Hive, reads and writes S3 directly, and lets the team apply custom configuration settings and install JAR libraries with bootstrap actions, so the existing jobs move with few or no code changes. Athena and Redshift would require rewriting all jobs as SQL. AWS Glue can run Spark code, but Hive jobs would have to be rewritten, and Glue gives less control over cluster-level tuning."
+    },
+    {
+      "id": "saa-p6-053",
+      "domain": 4,
+      "topic": "4.1",
+      "question": "A national archive stores 2 PB of scanned historical documents in the S3 Glacier Flexible Retrieval storage class. Once a quarter, a research project needs about 40 TB of the documents restored for reprocessing. The projects are planned in advance, and the data is needed within 12 hours of the restore request. Which retrieval option will meet these requirements MOST cost-effectively?",
+      "options": [
+        "Expedited retrievals with purchased provisioned capacity",
+        "Standard retrievals",
+        "Bulk retrievals",
+        "A lifecycle rule that changes the objects to S3 Glacier Instant Retrieval before each project"
+      ],
+      "answer": [2],
+      "explanation": "Bulk retrievals from S3 Glacier Flexible Retrieval typically complete within 5–12 hours and have no retrieval charge, which makes them the lowest-cost choice for large, planned restores. Standard retrievals complete in 3–5 hours but cost more per GB, and Expedited retrievals with provisioned capacity cost the most and are meant for urgent requests. Lifecycle rules cannot transition objects from Glacier Flexible Retrieval to Glacier Instant Retrieval; the objects would have to be restored and copied, which costs more."
+    },
+    {
+      "id": "saa-p6-054",
+      "domain": 4,
+      "topic": "4.1",
+      "question": "A county court system backs up its servers to an on-premises physical tape library by using commercial backup software. The tape library is near the end of its life. The court must keep the backups for 10 years, rarely restores them, and can accept restore times of up to 48 hours. It wants to keep its existing backup software and tape-based workflow at the lowest storage cost. Which solution will meet these requirements?",
+      "options": [
+        "Deploy Amazon S3 File Gateway, reconfigure the backup software to write to a file share, and add a lifecycle rule that moves backups to S3 Glacier Flexible Retrieval.",
+        "Deploy AWS Storage Gateway as a Tape Gateway, have the backup software write to virtual tapes, and archive ejected tapes to S3 Glacier Deep Archive.",
+        "Deploy AWS Storage Gateway as a Volume Gateway with cached volumes, and keep the backups as EBS snapshots.",
+        "Replace the backup software with AWS Backup and keep the backups in warm storage for 10 years."
+      ],
+      "answer": [1],
+      "explanation": "Tape Gateway presents a virtual tape library over iSCSI that common backup applications support, so the court keeps its software and workflow. Ejected tapes can be archived to S3 Glacier Deep Archive, the lowest-cost storage class, and retrieval from Deep Archive typically completes within 12 hours, inside the 48-hour limit. S3 File Gateway changes the backup workflow from tape to file. EBS snapshots and AWS Backup warm storage cost more for 10-year retention, and replacing the backup software violates the requirement."
+    },
+    {
+      "id": "saa-p6-055",
+      "domain": 4,
+      "topic": "4.1",
+      "question": "A manufacturing company has 900 S3 buckets across 50 accounts in AWS Organizations. Storage costs keep rising, and the company suspects that incomplete multipart uploads and noncurrent object versions in versioned buckets are a large part of the cost. The company wants an organization-wide view that identifies the buckets with the most waste, and then wants that waste removed automatically. Which combination of steps will meet these requirements with the LEAST operational overhead? (Select TWO.)",
+      "options": [
+        "Create an Amazon S3 Storage Lens dashboard at the organization level, and review the cost optimization metrics for incomplete multipart upload bytes and noncurrent version bytes.",
+        "Add S3 Lifecycle rules to the affected buckets that abort incomplete multipart uploads after a few days and expire noncurrent versions after a defined period.",
+        "Turn on S3 Inventory reports for all 900 buckets, and build Amazon Athena queries over the reports in each account.",
+        "Move all objects in every bucket to the S3 Intelligent-Tiering storage class.",
+        "Suspend versioning on all buckets so that existing noncurrent versions are deleted automatically."
+      ],
+      "answer": [0, 1],
+      "explanation": "S3 Storage Lens provides an organization-wide dashboard with cost optimization metrics, including incomplete multipart upload bytes and noncurrent version bytes, so the company can find the buckets with the most waste. Lifecycle rules then remove the waste automatically by aborting incomplete uploads and expiring noncurrent versions. S3 Inventory with Athena could give similar data but needs setup and queries for every bucket and account. Intelligent-Tiering changes storage pricing tiers but does not remove incomplete uploads or old versions. Suspending versioning stops new versions from being created but does not delete existing noncurrent versions."
+    },
+    {
+      "id": "saa-p6-056",
+      "domain": 4,
+      "topic": "4.1",
+      "question": "A public works department stores engineering drawings on an Amazon EFS file system that is used by EC2 instances in multiple Availability Zones and must remain available if a zone fails. Most files are actively used for about 30 days after they are created, and then they are accessed only occasionally and unpredictably. When an old file is opened, it must be available immediately at the same NFS path. Which solution will reduce storage costs with the LEAST operational overhead?",
+      "options": [
+        "Configure EFS lifecycle management to move files to EFS Infrequent Access after 30 days without access, and to move files back to EFS Standard on their first access.",
+        "Migrate the data to a new EFS file system that uses One Zone storage.",
+        "Write a scheduled script that moves files older than 30 days to S3 Glacier Flexible Retrieval and leaves a placeholder file at the original path.",
+        "Move the drawings to an Amazon FSx for Lustre scratch file system."
+      ],
+      "answer": [0],
+      "explanation": "EFS lifecycle management moves files that have not been accessed for a set period to the lower-cost Infrequent Access storage class and can move them back to Standard when they are accessed again. Files stay at the same path and remain immediately readable, and the file system keeps its multi-AZ resilience. One Zone storage would not survive the loss of an Availability Zone. Moving files to Glacier Flexible Retrieval requires a restore before a file can be opened, and custom scripts add work. FSx for Lustre scratch file systems do not replicate data and are meant for temporary processing."
+    },
+    {
+      "id": "saa-p6-057",
+      "domain": 4,
+      "topic": "4.2",
+      "question": "An energy company runs a nightly Amazon EMR job that processes smart meter data stored in Amazon S3. The job runs for about 3 hours and must finish before 6 AM. It can tolerate losing some worker nodes because Spark recomputes lost tasks, but losing the whole cluster would miss the deadline. The cluster is idle for the rest of the day. Which solution will meet these requirements MOST cost-effectively?",
+      "options": [
+        "Run a long-running EMR cluster with all nodes on On-Demand Instances, and cover the nodes with 3-year Reserved Instances.",
+        "Launch a transient EMR cluster each night with all nodes, including the primary node, on Spot Instances of a single instance type.",
+        "Launch a transient EMR cluster each night that terminates when the job finishes, with the primary and core nodes on On-Demand Instances and the task nodes on Spot Instances in an instance fleet that includes several instance types.",
+        "Run the job on a long-running EMR cluster, and use managed scaling to reduce the cluster to its minimum number of core nodes during the day."
+      ],
+      "answer": [2],
+      "explanation": "A transient cluster stops all charges after the 3-hour job, and S3 holds the data between runs. Keeping the primary and core nodes On-Demand protects the cluster and HDFS data, while Spot task nodes cut the cost of most of the processing capacity, and several instance types in a fleet reduce the chance of interruptions. Reserved Instances and long-running clusters pay for capacity that is idle about 21 hours a day. Running the primary node on Spot risks losing the entire cluster, and a single instance type raises the chance of Spot capacity shortages."
+    },
+    {
+      "id": "saa-p6-058",
+      "domain": 4,
+      "topic": "4.2",
+      "question": "A logistics company runs a stateless route-optimization service on EC2 instances in an Auto Scaling group. At least two instances must always be running to serve baseline traffic. Additional instances handle bursts, and losing those extra instances on short notice is acceptable. The company wants to reduce compute costs and minimize the chance of Spot interruptions. Which combination of steps will meet these requirements? (Select TWO.)",
+      "options": [
+        "Configure a mixed instances policy with an On-Demand base capacity of 2 and 0% On-Demand capacity above the base, so that all additional instances are Spot Instances.",
+        "Specify multiple instance types across several families and sizes, and use the price-capacity-optimized Spot allocation strategy.",
+        "Use Spot Instances of a single instance type for the whole group, with the lowest-price allocation strategy.",
+        "Run all instances in the group on Dedicated Hosts.",
+        "Set the On-Demand percentage above base capacity to 100%, and purchase Reserved Instances for the peak capacity."
+      ],
+      "answer": [0, 1],
+      "explanation": "An On-Demand base capacity of 2 guarantees that the two baseline instances are never Spot Instances, and the rest of the group uses lower-cost Spot capacity. Diversifying across many instance types with the price-capacity-optimized strategy launches Spot Instances from the pools with the most available capacity at a low price, which reduces interruptions. A Spot-only group of a single type could lose its baseline instances, and the lowest-price strategy has a higher interruption risk. Dedicated Hosts and Reserved Instances for peak capacity cost more and pay for capacity that is used only during bursts."
+    },
+    {
+      "id": "saa-p6-059",
+      "domain": 4,
+      "topic": "4.2",
+      "question": "A state university gives each research group its own AWS account for experiments, and each group has a fixed monthly budget. When a group's actual spend reaches 100% of its budget, the finance office wants the group to be prevented automatically from launching new EC2 instances, without stopping the work that is already running. Finance also wants email alerts when forecasted spend reaches 80% of the budget. Which solution will meet these requirements?",
+      "options": [
+        "Use AWS Cost Explorer to review each account's spend every day, and have an administrator remove the group's permissions when its budget is exceeded.",
+        "Create an AWS Budgets cost budget for each account with an alert at 80% of forecasted spend and a budget action at 100% of actual spend that applies an IAM policy or SCP that denies ec2:RunInstances.",
+        "Turn on AWS Compute Optimizer for every account, and apply its rightsizing recommendations each month.",
+        "Create an Amazon CloudWatch billing alarm in each account that stops all running EC2 instances when estimated charges exceed the budget."
+      ],
+      "answer": [1],
+      "explanation": "AWS Budgets supports alerts on both forecasted and actual spend, and budget actions can automatically apply an IAM policy or a service control policy when a threshold is reached. A policy that denies ec2:RunInstances blocks new launches while running instances continue. Cost Explorer is an analysis tool and does not act automatically. Compute Optimizer recommends instance sizes but does not enforce budgets. A billing alarm that stops all instances interrupts running work, which the finance office does not want."
+    },
+    {
+      "id": "saa-p6-060",
+      "domain": 4,
+      "topic": "4.3",
+      "question": "A city transportation department runs an Amazon Redshift provisioned cluster 24 hours a day for analysts who run ad hoc queries. Usage is unpredictable: some weeks have almost no queries, and some days have heavy bursts. The cluster is idle more than 80% of the time. The department wants to stop paying for idle capacity without managing schedules. Which solution will meet these requirements MOST cost-effectively?",
+      "options": [
+        "Purchase Redshift reserved nodes for the existing cluster.",
+        "Pause and resume the cluster on a fixed schedule that matches business hours.",
+        "Migrate the data warehouse to Amazon Redshift Serverless.",
+        "Move the data to an Amazon RDS for PostgreSQL Multi-AZ DB instance."
+      ],
+      "answer": [2],
+      "explanation": "Redshift Serverless automatically provisions and scales compute when queries run and charges for compute only while it is in use, so idle periods cost only storage. Reserved nodes lower the hourly rate but still pay for an always-on cluster that is mostly idle. A fixed pause schedule does not match unpredictable usage and requires managing schedules. RDS for PostgreSQL is not designed for data warehouse analytics and would also run and bill all the time."
+    },
+    {
+      "id": "saa-p6-061",
+      "domain": 4,
+      "topic": "4.3",
+      "question": "A national weather service keeps 7 years of observation data in an Amazon Redshift cluster, and the cluster keeps growing to hold the history. Analysts query the most recent 12 months every day, but they query older data only a few times a year. When they do, they must be able to join it with recent data in standard SQL within minutes. Which solution will reduce costs the MOST while meeting these requirements?",
+      "options": [
+        "Keep all data in the cluster, and add nodes as the history grows.",
+        "Archive data older than 12 months to S3 Glacier Deep Archive, and restore it into the cluster when analysts need it.",
+        "Move data older than 12 months to an Amazon DynamoDB table, and export it to the cluster when analysts need it.",
+        "Unload data older than 12 months to Amazon S3 in Parquet format partitioned by date, define external tables, and query it together with the recent data by using Amazon Redshift Spectrum."
+      ],
+      "answer": [3],
+      "explanation": "Redshift Spectrum queries data in S3 through external tables and can join it with tables in the cluster by using standard SQL, so the cluster only needs to hold the recent 12 months. S3 storage costs much less than cluster storage, and Parquet with date partitions reduces the data each Spectrum query scans. Adding nodes keeps paying for storage of rarely used data. Restores from Glacier Deep Archive take hours, so queries could not run within minutes. DynamoDB is not designed for analytical SQL joins, and exporting data back adds delay and cost."
+    },
+    {
+      "id": "saa-p6-062",
+      "domain": 4,
+      "topic": "4.3",
+      "question": "A logistics company stores 80 TB of shipment history in an Amazon DynamoDB table. Items older than 90 days are rarely read, but customer service must still be able to retrieve any shipment by ID with single-digit millisecond latency through the existing application. Storage is now the largest part of the table's cost, and read and write throughput is low. Which solution will reduce costs the MOST while meeting these requirements?",
+      "options": [
+        "Change the table class to DynamoDB Standard-Infrequent Access (Standard-IA).",
+        "Add a DynamoDB Accelerator (DAX) cluster in front of the table.",
+        "Switch the table to provisioned capacity mode and purchase reserved capacity.",
+        "Export items older than 90 days to Amazon S3, delete them from the table, and query them with Amazon Athena when customer service needs them."
+      ],
+      "answer": [0],
+      "explanation": "The DynamoDB Standard-IA table class lowers storage prices substantially in exchange for higher read and write request prices, which suits tables where storage is the dominant cost. The table keeps the same API and single-digit millisecond performance, so the application does not change. DAX adds cost and improves read latency, not storage cost. Reserved capacity reduces throughput costs, which are already low. Athena queries over S3 take seconds and need a different access path than the existing application."
+    },
+    {
+      "id": "saa-p6-063",
+      "domain": 4,
+      "topic": "4.4",
+      "question": "A research agency runs a weekly batch job on a fleet of 40 EC2 instances that exchange about 300 TB of intermediate data with each other during each run. The instances are currently spread across three Availability Zones, and inter-AZ data transfer is now the largest cost of the job. If a run fails because of an Availability Zone problem, the agency can rerun the job the next day. Which solution will reduce costs the MOST?",
+      "options": [
+        "Launch all of the job's instances in subnets in a single Availability Zone.",
+        "Route the traffic between the instances through an AWS Transit Gateway.",
+        "Place the instances in separate VPCs in each Availability Zone, and connect the VPCs with VPC peering.",
+        "Assign IPv6 addresses to the instances, and send the intermediate data over IPv6."
+      ],
+      "answer": [0],
+      "explanation": "Data transferred between EC2 instances in the same Availability Zone over private IP addresses has no data transfer charge, while traffic between zones is charged in each direction. Because the agency accepts rerunning the job after a zone failure, placing all instances in one zone removes the largest cost without breaking a requirement. Transit Gateway adds its own per-GB processing charge on top of inter-AZ charges. VPC peering across zones is still charged as inter-AZ traffic. The IP version does not change inter-AZ data transfer pricing."
+    },
+    {
+      "id": "saa-p6-064",
+      "domain": 4,
+      "topic": "4.4",
+      "question": "A geological survey agency publishes large seismic data sets in an Amazon S3 bucket. University researchers, all of whom have their own AWS accounts, download several terabytes each month, and the agency's data transfer charges have grown beyond its budget. The agency wants the researchers to pay for the requests and data downloads, while the agency continues to pay for storage. Which solution will meet these requirements?",
+      "options": [
+        "Put an Amazon CloudFront distribution in front of the bucket and require researchers to download through it.",
+        "Generate presigned URLs for the researchers so that each download is tracked to a researcher.",
+        "Turn on S3 Transfer Acceleration for the bucket so that downloads complete faster.",
+        "Turn on Requester Pays for the bucket, and have the researchers send authenticated requests that acknowledge the requester pays charges."
+      ],
+      "answer": [3],
+      "explanation": "With Requester Pays, the AWS account that makes the request pays the request and data transfer charges, and the bucket owner pays only for storage. Requesters must send authenticated requests that include the requester pays header or parameter, which works because every researcher has an AWS account. CloudFront can lower transfer prices and cache popular data, but the agency would still pay. Presigned URLs track and authorize downloads but bill the bucket owner. Transfer Acceleration adds charges on top of normal data transfer."
+    },
+    {
+      "id": "saa-p6-065",
+      "domain": 4,
+      "topic": "4.4",
+      "question": "An IoT analytics application runs on EC2 instances in private subnets. The instances read and write several terabytes per day to Amazon S3 and to an Amazon DynamoDB table in the same Region. All of this traffic currently goes through a NAT gateway, and the NAT gateway data processing charges are high. The company wants to reduce these costs as much as possible without exposing the instances to the internet. Which combination of steps will meet these requirements? (Select TWO.)",
+      "options": [
+        "Create a gateway VPC endpoint for Amazon S3 and associate it with the private subnet route tables.",
+        "Create a gateway VPC endpoint for Amazon DynamoDB and associate it with the private subnet route tables.",
+        "Create interface VPC endpoints for Amazon S3 and Amazon DynamoDB in every Availability Zone.",
+        "Replace the NAT gateway with a NAT instance on a larger EC2 instance type.",
+        "Move the instances to public subnets and assign them public IP addresses."
+      ],
+      "answer": [0, 1],
+      "explanation": "Gateway VPC endpoints for S3 and DynamoDB route traffic privately to those services and have no hourly or per-GB charges, which removes the NAT gateway processing charges for this traffic. Interface endpoints for S3 and DynamoDB also keep traffic private, but they add hourly and per-GB charges, so they cost more than gateway endpoints for in-Region access from the VPC. A NAT instance avoids the NAT gateway processing charge but adds instance costs, management work, and a throughput bottleneck, while the gateway endpoints remove the need to send this traffic through NAT at all. Moving instances to public subnets exposes them to the internet."
+    }
+  ]
+}

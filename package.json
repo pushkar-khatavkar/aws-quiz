@@ -1,0 +1,14 @@
+{
+  "name": "aws-exam-prep",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Practice exams for AWS CLF-C02 and SAA-C03 with student score tracking and a teacher dashboard.",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "validate": "node scripts/validate-questions.js"
+  }
+}

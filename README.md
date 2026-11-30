@@ -1,60 +1,114 @@
 # AWS Exam Prep
 
-Practice tests for **AWS Certified Cloud Practitioner (CLF-C02)** and **AWS Certified Solutions Architect – Associate (SAA-C03)**, in the same format as the real exams.
+Practice exams for **AWS Certified Cloud Practitioner (CLF-C02)** and **AWS Certified Solutions Architect – Associate (SAA-C03)** in the real exam format. Students enter their name, take tests, and their results go to a **teacher dashboard** that shows which students need classes on which topics.
 
-No build step and no dependencies. Open `index.html` in a browser, or serve the folder with any static file server (for example `python3 -m http.server`). It can be hosted on S3, CloudFront, Amplify Hosting, or GitHub Pages as plain static files.
+- 6 full practice exams per certification (65 questions each, 780 questions in total), weighted by domain like the real exam.
+- Every question is tagged with the exam guide **task statement** it tests (for example, SAA-C03 3.3 "High-performing databases"), so the dashboard can report weak areas precisely.
+- No dependencies. Needs only Node.js 18 or later.
 
-## Exam format
+## Run it
 
-| | CLF-C02 | SAA-C03 |
+```bash
+TEACHER_PASSWORD='choose-a-strong-password' node server.js
+```
+
+- Students: `http://<host>:3000/`
+- Teacher dashboard: `http://<host>:3000/teacher`
+
+| Variable | Default | Purpose |
 |---|---|---|
-| Questions | 65 | 65 |
-| Time | 90 min | 130 min |
-| Passing score | 700 / 1000 | 720 / 1000 |
-| Domains | Cloud Concepts 24%, Security and Compliance 30%, Cloud Technology and Services 34%, Billing, Pricing, and Support 12% | Secure 30%, Resilient 26%, High-Performing 24%, Cost-Optimized 20% |
+| `TEACHER_PASSWORD` | random, printed at startup | Password for the teacher dashboard |
+| `SESSION_SECRET` | random per start | Signs teacher sessions. Set it so teachers stay signed in across restarts |
+| `PORT` / `HOST` | `3000` / `0.0.0.0` | Where the server listens |
+| `DATA_DIR` | `./data` | Where results are stored (`attempts.json`) |
 
-## Features
-
-- **Exam simulation**: 65 questions picked by domain weighting, real time limit, no feedback until the end, and auto-submit when time runs out.
-- **Practice mode**: filter by domain or by questions you got wrong, choose how many questions, see the answer and explanation after each question, optional timer at real exam pace.
-- Multiple choice (1 of 4) and multiple response ("Select TWO.", no partial credit) questions. You cannot select more options than the question asks for.
-- Flag for review, plus a review screen with *Review all / incomplete / flagged* filters, like the real exam.
-- Results: estimated scaled score (100–1000), pass/fail, "Meets competencies / Needs improvement" per domain, and every question with its explanation.
-- Progress, history, and missed questions are saved in `localStorage`. You can resume a test after closing the tab; the clock keeps running, as in the real exam.
-- Keyboard: `A`–`E` or `1`–`5` to choose an answer, `←`/`→` to move between questions, `F` to flag, `Esc` to close dialogs.
+Put the server behind HTTPS before using it over the internet, for example with an Application Load Balancer, CloudFront, or nginx with a certificate. Back up `DATA_DIR`, because it contains all student results.
 
 ## Project layout
 
 ```
-index.html                 page shell
-css/styles.css             styles
-js/questions/clf-c02.js    CLF-C02 question bank (70 questions)
-js/questions/saa-c03.js    SAA-C03 question bank (66 questions)
-js/exams.js                exam formats and domain weights
-js/app.js                  app logic: exam builder, timer, scoring, views
+questions/                 question bank, one file per practice exam
+  CLF-C02/paper-01.json … paper-06.json
+  SAA-C03/paper-01.json … paper-06.json
+shared/exams.js            exam formats, domains, weights, and topics (task statements)
+shared/scoring.js          scoring used by both the browser and the server
+server.js                  web server, API, and result storage
+public/index.html, js/app.js       student app
+public/teacher.html, js/teacher.js teacher dashboard
+scripts/validate-questions.js      question bank checks
 ```
 
-## Adding questions
+## Student app
 
-Add an object to the bank in `js/questions/<exam>.js`:
+1. The student enters their full name. It is remembered on that device and can be changed.
+2. **Exam simulation**: pick Practice Exam 1–6, or "Mixed" (65 random questions weighted by domain). The test is timed at the real exam length, gives no feedback until the end, and submits itself when time runs out.
+3. **Practice**: choose a paper (or all), a domain, a single topic, or "questions I got wrong", and how many questions to answer. You can show the answer and explanation after each question.
+4. The real exam's features are included: "(Select TWO.)" questions with no partial credit, flag for review, a review screen (all, incomplete, flagged), and keyboard shortcuts (A–E, ←/→, F).
+5. Results show an estimated scaled score, pass or fail, scores by domain and by topic (weakest first), and every question with its explanation.
 
-```js
+The server stores every finished test. If the server can't be reached, the result is queued on the device and sent automatically later.
+
+## Teacher dashboard
+
+Sign in with `TEACHER_PASSWORD`, then choose CLF-C02 or SAA-C03.
+
+- **Topics that need a class**: each exam guide task statement with the class average and the names of students below the passing level. Topics are sorted by how many students are struggling.
+- **Students**: attempts, latest and best simulation scores, weakest topics, and whether the latest simulation passed.
+- **Heat map**: % correct for each student by domain and topic.
+- **Student page**: recommended classes, a chart of simulation scores over time, scores by topic, and every attempt with the student's answers.
+- **Filters**: all attempts, each student's last 3 attempts, or the last 30 days; simulations only, or simulations plus practice.
+- **Export CSV**: one row per attempt with % correct per topic, ready for a spreadsheet.
+- Delete a single attempt, or all data for a student (for example, test entries or misspelled names).
+
+Names are matched without regard to capital letters or extra spaces, so "Priya Sharma" and "priya  sharma" count as one student. A topic needs at least 3 answered questions before a student is counted as below passing, so one unlucky guess does not trigger a recommendation.
+
+## Question bank
+
+Each paper is a JSON file:
+
+```json
 {
-  id: 'saa-021',                 // unique
-  domain: 1,                     // domain id from js/exams.js
-  question: 'Which ... ? (Select TWO.)',
-  options: ['...', '...', '...', '...', '...'],
-  answer: [0, 3],                // indexes into options; 2+ entries = multiple response
-  explanation: 'Why the right answers are right and the others are wrong.',
+  "exam": "SAA-C03",
+  "paper": 7,
+  "title": "Practice Exam 7",
+  "questions": [
+    {
+      "id": "saa-p7-001",
+      "domain": 1,
+      "topic": "1.2",
+      "question": "… Which combination of steps will meet these requirements? (Select TWO.)",
+      "options": ["…", "…", "…", "…", "…"],
+      "answer": [0, 3],
+      "explanation": "Why the correct answers are right and the others are wrong."
+    }
+  ]
 }
 ```
 
-Conventions: single-answer questions have 4 options. Multiple-response questions have 5 or more options and end with `(Select TWO.)` or `(Select THREE.)`. Option order is shuffled on every attempt, so don't write options such as "All of the above".
+To add a paper, add `questions/<EXAM>/paper-07.json`, run the validator, and restart the server. Paper files are loaded automatically.
+
+```bash
+node scripts/validate-questions.js                      # check the whole bank
+node scripts/validate-questions.js questions/SAA-C03/paper-07.json --partial   # while still writing a paper
+```
+
+The validator checks the schema, unique ids, topic and domain consistency, and option counts. A single-answer question needs 4 options, a Select TWO question 5, and a Select THREE question 6. A full paper must have exactly 65 questions with the official domain counts (CLF-C02: 16/19/22/8, SAA-C03: 19/17/16/13). The validator also flags near-duplicate questions across papers.
+
+Options are shuffled each time a question is shown, so never write "All of the above" or refer to option letters.
+
+### About the questions
+
+All questions are **original** practice material written in the style of the real exams, with scenario stems, "MOST cost-effective" and "LEAST operational overhead" qualifiers, and plausible distractors. They are **not** exam dumps. Real exam content is covered by the AWS Certification Program Agreement, and AWS can revoke certifications from candidates who use leaked questions.
+
+Each paper was written, then checked separately for technical accuracy against AWS behavior as of November 2026. Questions avoid services closed to new customers (for example AWS Audit Manager, AWS IQ, CloudTrail Lake, Migration Hub, CodeCommit, and the Snow Family), and avoid Support plan tiers, which AWS is restructuring in 2026. AWS changes quickly, so have an instructor review the questions each term.
 
 ## Scoring note
 
-AWS converts raw results to a 100–1000 scaled score with its own model, and each real exam has 50 scored and 15 unscored questions. This app scores all questions and maps percent correct linearly onto 100–1000. Read the score as an estimate.
+AWS reports a scaled score from 100 to 1000 using its own model, and each real exam has 50 scored and 15 unscored questions. This app scores all 65 questions and maps percent correct linearly onto 100–1000, so the passing level is 67% for CLF-C02 and 69% for SAA-C03. Treat the score as an estimate.
 
-## Disclaimer
+## Limits
 
-All questions are original practice material written to match the exam guides. They are not real exam questions, and this project is not affiliated with or endorsed by Amazon Web Services.
+- Students are identified by the name they type; there are no student passwords. This works for a classroom, but anyone can submit results under any name. For stronger identity, add sign-in (for example, Amazon Cognito) in front of the app.
+- Results are stored in one JSON file. That is fine for a few hundred students. For more, move storage to a database such as Amazon DynamoDB or Amazon RDS.
+
+Not affiliated with or endorsed by Amazon Web Services.

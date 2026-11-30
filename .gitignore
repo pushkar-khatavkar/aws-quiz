@@ -1,0 +1,6 @@
+# Student results. Never commit these.
+data/
+node_modules/
+*.tmp
+.env
+.test/

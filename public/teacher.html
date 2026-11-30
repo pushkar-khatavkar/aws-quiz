@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teacher dashboard – AWS Exam Prep</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body class="teacher">
+    <header class="topbar">
+      <a href="/teacher" class="brand">
+        <span class="brand-mark">aws</span>
+        <span class="brand-text">Exam Prep</span>
+      </a>
+      <span class="topbar-note">Teacher dashboard</span>
+      <span class="topbar-right" id="teacher-actions"></span>
+    </header>
+
+    <main id="app" class="wide" aria-live="polite"></main>
+    <div id="modal-root"></div>
+    <footer class="site-footer"><a href="/">Student app</a></footer>
+
+    <script src="/shared/exams.js"></script>
+    <script src="/shared/scoring.js"></script>
+    <script src="/js/teacher.js"></script>
+  </body>
+</html>

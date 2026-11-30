@@ -1,0 +1,1065 @@
+{
+  "exam": "CLF-C02",
+  "paper": 6,
+  "title": "Practice Exam 6",
+  "questions": [
+    {
+      "id": "clf-p6-001",
+      "domain": 1,
+      "topic": "1.1",
+      "question": "A state transport agency's toll-collection application must stay available if a single data center fails. Its data must also stay inside the country, which has only one AWS Region. Which feature of the AWS global infrastructure meets both requirements?",
+      "options": [
+        "Each AWS Region contains multiple isolated Availability Zones",
+        "Edge locations can run the application servers during an outage",
+        "AWS Local Zones automatically replicate data to every Region",
+        "All Regions share one backup data center for failover"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Every AWS Region has multiple Availability Zones, each made of one or more data centers with independent power and networking. Running across AZs in the in-country Region gives high availability without moving data abroad. Edge locations cache content and answer DNS queries rather than running application servers, Local Zones do not replicate data to every Region, and Regions do not share a backup data center."
+    },
+    {
+      "id": "clf-p6-002",
+      "domain": 1,
+      "topic": "1.1",
+      "question": "A rural electricity cooperative has two IT staff. They spend their weekends repairing the server room air conditioning and swapping failed power supplies instead of improving the online billing portal. Which advantage of cloud computing addresses this problem?",
+      "options": [
+        "Go global in minutes",
+        "Stop spending money running and maintaining data centers",
+        "Benefit from massive economies of scale",
+        "Stop guessing capacity"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Moving to AWS removes the undifferentiated heavy lifting of operating data centers, so staff can focus on projects that serve customers or citizens. Going global, economies of scale, and not guessing capacity are other cloud advantages, but they do not describe freeing staff from physical infrastructure work."
+    },
+    {
+      "id": "clf-p6-003",
+      "domain": 1,
+      "topic": "1.1",
+      "question": "A logistics company is moving its route-planning platform from its own data center to AWS. Which characteristics of cloud computing will the company gain? (Select TWO.)",
+      "options": [
+        "On-demand self-service provisioning of resources",
+        "Access to resources over the network from many locations",
+        "Fixed monthly costs that do not change with usage",
+        "Exclusive ownership of the physical servers in the data center",
+        "Removal of all security responsibilities from the company"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Cloud computing lets customers provision resources themselves on demand and reach them over the network. Costs in the cloud are usually variable and based on usage, not fixed. AWS owns the physical hardware, and under the shared responsibility model the customer still has security responsibilities."
+    },
+    {
+      "id": "clf-p6-004",
+      "domain": 1,
+      "topic": "1.1",
+      "question": "An industrial sensor manufacturer expects its connected-device fleet to grow from 10,000 devices to 2 million over five years. It wants an architecture that can handle this growth by adding resources as needed. Which cloud concept does this requirement describe?",
+      "options": [
+        "Durability",
+        "Data sovereignty",
+        "Scalability",
+        "Fault isolation"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Scalability is the ability of a system to handle a growing amount of work by adding resources. Durability is about not losing stored data, data sovereignty is about where data is stored and which laws apply, and fault isolation limits the impact of a failure to one part of a system."
+    },
+    {
+      "id": "clf-p6-005",
+      "domain": 1,
+      "topic": "1.2",
+      "question": "Which of the following is a design principle of the Sustainability pillar of the AWS Well-Architected Framework?",
+      "options": [
+        "Understand your impact",
+        "Democratize advanced technologies",
+        "Automatically recover from failure",
+        "Apply security at all layers"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Sustainability design principles include understanding your impact, establishing sustainability goals, maximizing utilization, adopting more efficient hardware and software, using managed services, and reducing the downstream impact of workloads. Democratizing advanced technologies is a Performance Efficiency principle, automatic recovery is a Reliability principle, and applying security at all layers is a Security principle."
+    },
+    {
+      "id": "clf-p6-006",
+      "domain": 1,
+      "topic": "1.2",
+      "question": "An energy company plans to run its meter-data platform on serverless services so it does not manage servers. It also wants to test several instance types to find the best fit for its batch jobs. Which AWS Well-Architected Framework pillar includes the design principles \"use serverless architectures\" and \"experiment more often\"?",
+      "options": [
+        "Operational Excellence",
+        "Reliability",
+        "Cost Optimization",
+        "Performance Efficiency"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "Performance Efficiency design principles are democratize advanced technologies, go global in minutes, use serverless architectures, experiment more often, and consider mechanical sympathy. Operational Excellence focuses on running and improving operations, Reliability on recovering from failures, and Cost Optimization on avoiding unnecessary costs."
+    },
+    {
+      "id": "clf-p6-007",
+      "domain": 1,
+      "topic": "1.2",
+      "question": "Architects at an energy company are reviewing a grid-monitoring workload against the Reliability pillar of the AWS Well-Architected Framework. Which design principles from that pillar should they apply? (Select TWO.)",
+      "options": [
+        "Test recovery procedures",
+        "Scale horizontally to increase aggregate workload availability",
+        "Democratize advanced technologies",
+        "Implement a strong identity foundation",
+        "Adopt a consumption model"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Reliability design principles include automatically recovering from failure, testing recovery procedures, scaling horizontally, stopping guessing capacity, and managing change through automation. Democratizing advanced technologies is a Performance Efficiency principle, a strong identity foundation is a Security principle, and adopting a consumption model is a Cost Optimization principle."
+    },
+    {
+      "id": "clf-p6-008",
+      "domain": 1,
+      "topic": "1.2",
+      "question": "A public sector agency wants to reduce the need for staff to directly access or manually process sensitive production data, and to use automated tools instead. Which AWS Well-Architected Framework pillar includes the design principle \"keep people away from data\"?",
+      "options": [
+        "Reliability",
+        "Security",
+        "Operational Excellence",
+        "Sustainability"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "\"Keep people away from data\" is a Security pillar design principle. It reduces the risk of mishandling, modification, and human error with sensitive data. The Security pillar also includes principles such as implementing a strong identity foundation and protecting data in transit and at rest."
+    },
+    {
+      "id": "clf-p6-009",
+      "domain": 1,
+      "topic": "1.3",
+      "question": "A manufacturer wants to rehost 200 on-premises Windows and Linux servers to Amazon EC2. It wants continuous replication of the source servers so that the final cutover causes minimal downtime. Which AWS service should it use?",
+      "options": [
+        "AWS DataSync",
+        "AWS Database Migration Service (AWS DMS)",
+        "AWS Application Migration Service",
+        "AWS Backup"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "AWS Application Migration Service continuously replicates source servers at the block level to AWS and lets you launch test and cutover instances on Amazon EC2 with minimal downtime. DataSync moves file and object data, AWS DMS migrates databases, and AWS Backup centralizes backups rather than migrating whole servers."
+    },
+    {
+      "id": "clf-p6-010",
+      "domain": 1,
+      "topic": "1.3",
+      "question": "A state agency needs to move 200 TB of files from an on-premises NAS to Amazon S3 over its network connection. The transfer must be automated, encrypted in transit, and include data integrity checks. Which AWS service should the agency use?",
+      "options": [
+        "AWS Application Migration Service",
+        "AWS DataSync",
+        "AWS Database Migration Service (AWS DMS)",
+        "Amazon CloudFront"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "AWS DataSync is an online data movement service that copies file and object data between on-premises storage and AWS storage services such as Amazon S3, Amazon EFS, and Amazon FSx. It encrypts data in transit and validates data integrity. Application Migration Service rehosts whole servers, AWS DMS migrates databases, and CloudFront delivers content to viewers."
+    },
+    {
+      "id": "clf-p6-011",
+      "domain": 1,
+      "topic": "1.3",
+      "question": "During a migration assessment, a government department discovers several legacy applications that no one has used for over a year. The department decides to shut them down instead of moving them. Which migration strategy is this?",
+      "options": [
+        "Retain",
+        "Relocate",
+        "Repurchase",
+        "Retire"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "Retire means decommissioning applications that are no longer needed, which reduces the scope and cost of the migration. Retain keeps applications in the source environment for now, relocate moves infrastructure such as VMware workloads to AWS without changes, and repurchase replaces an application with a different product, often SaaS."
+    },
+    {
+      "id": "clf-p6-012",
+      "domain": 1,
+      "topic": "1.3",
+      "question": "An energy company's cloud team wants to make sure its workloads on AWS are delivered at agreed service levels. The team's focus includes observability, incident management, and patch management. Which AWS Cloud Adoption Framework (AWS CAF) perspective covers these capabilities?",
+      "options": [
+        "Governance",
+        "Operations",
+        "Platform",
+        "People"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The Operations perspective helps make sure cloud services are delivered at a level that meets business needs, with capabilities such as observability, event and incident management, and patch management. Governance covers managing benefits and risk of cloud initiatives, Platform covers building the cloud platform and architecture, and People covers culture and skills."
+    },
+    {
+      "id": "clf-p6-013",
+      "domain": 1,
+      "topic": "1.4",
+      "question": "A manufacturer is moving Microsoft SQL Server workloads to AWS under its existing bring-your-own-license (BYOL) agreements. It wants to track license usage and set rules that prevent it from exceeding its entitlements. Which AWS service should it use?",
+      "options": [
+        "AWS Service Catalog",
+        "AWS Marketplace",
+        "AWS License Manager",
+        "AWS Artifact"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "AWS License Manager tracks software license usage across AWS and on-premises environments and can enforce rules that limit usage to what the company is entitled to. Service Catalog manages approved product portfolios, AWS Marketplace is where you buy third-party software, and AWS Artifact provides compliance reports."
+    },
+    {
+      "id": "clf-p6-014",
+      "domain": 1,
+      "topic": "1.4",
+      "question": "A manufacturer brings licensed engineering software to AWS under BYOL terms that tie each license to a specific physical server. Its Amazon EC2 instances must return to the same physical server after they are stopped and started. Which EC2 option supports this requirement?",
+      "options": [
+        "Dedicated Hosts",
+        "Dedicated Instances",
+        "Spot Instances",
+        "Shared-tenancy On-Demand Instances"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Dedicated Hosts are physical servers allocated to you, and host affinity keeps an instance on the same host when it is stopped and started. Dedicated Hosts also show sockets and cores, which helps with server-bound licensing. Dedicated Instances run on dedicated hardware but can move to different hardware after a stop and start, and Spot and shared-tenancy instances run on shared hardware."
+    },
+    {
+      "id": "clf-p6-015",
+      "domain": 1,
+      "topic": "1.4",
+      "question": "A public utility replaces its self-managed database servers on Amazon EC2 with Amazon RDS. Which cost reduction is the utility MOST likely to see?",
+      "options": [
+        "No more charges for database storage",
+        "Removal of all data transfer charges",
+        "Less staff time spent on database patching and backups",
+        "Free licenses for every commercial database engine"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Managed services such as Amazon RDS take over tasks like patching, backups, and hardware provisioning, which lowers operational labor costs. Storage and data transfer are still billed, and commercial engine licenses are either included in the instance price or brought by the customer, not free."
+    },
+    {
+      "id": "clf-p6-016",
+      "domain": 1,
+      "topic": "1.4",
+      "question": "After moving to AWS, a logistics company's finance team notices that IT spending has changed from large upfront hardware purchases depreciated over several years to monthly bills based on usage. Which statement BEST describes this change?",
+      "options": [
+        "A shift from operational expenditure to capital expenditure",
+        "A shift from capital expenditure to operational expenditure",
+        "An increase in fixed costs and a decrease in variable costs",
+        "A replacement of usage-based billing with reserved capacity"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Buying servers up front is capital expenditure (CapEx). Paying monthly for what you use is operational expenditure (OpEx). The cloud shifts spending from CapEx to OpEx and from fixed to variable costs, which is the opposite of the other statements."
+    },
+    {
+      "id": "clf-p6-017",
+      "domain": 2,
+      "topic": "2.1",
+      "question": "A manufacturer has installed an AWS Outposts rack in its factory. Under the AWS shared responsibility model, which task is the responsibility of the manufacturer?",
+      "options": [
+        "Replacing failed hardware components in the Outposts rack",
+        "Updating the software that runs the Outposts infrastructure",
+        "Providing physical security, power, and network connectivity at the site",
+        "Maintaining the hypervisor on the Outposts servers"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "With AWS Outposts, AWS installs, monitors, maintains, and replaces the Outposts hardware and the software that runs AWS services on it. The customer is responsible for the physical security of the facility and for providing adequate power, space, cooling, and network connectivity, in addition to the usual security in the cloud tasks."
+    },
+    {
+      "id": "clf-p6-018",
+      "domain": 2,
+      "topic": "2.1",
+      "question": "An IoT company processes device events with AWS Lambda functions. Under the AWS shared responsibility model, which of the following is the company's responsibility?",
+      "options": [
+        "Patching the operating system that runs the functions",
+        "The function code and the IAM permissions granted to the function",
+        "Scaling the underlying fleet of compute hosts",
+        "Physical security of the servers that run the functions"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Lambda is a managed, serverless service, so AWS manages the operating system, the underlying compute fleet, scaling, and physical security. The customer is still responsible for the code it deploys, its data, and the IAM permissions given to the function."
+    },
+    {
+      "id": "clf-p6-019",
+      "domain": 2,
+      "topic": "2.1",
+      "question": "A logistics company moved its order database from a self-managed server to Amazon RDS. After the move, which tasks does AWS handle for the database? (Select TWO.)",
+      "options": [
+        "Patching the operating system of the database instance",
+        "Maintaining the physical hosts that run the database",
+        "Managing database user accounts and their permissions",
+        "Configuring security group rules for the database instance",
+        "Deciding whether the database should be encrypted"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "For Amazon RDS, AWS manages the underlying infrastructure, including the host hardware and operating system patching. The customer manages database users and permissions, network access through security groups, and choices such as enabling encryption."
+    },
+    {
+      "id": "clf-p6-020",
+      "domain": 2,
+      "topic": "2.1",
+      "question": "A manufacturer is comparing three ways to run a database: on Amazon EC2, on Amazon RDS, and on Amazon DynamoDB. How does the company's share of security and operational responsibility change across these options?",
+      "options": [
+        "It decreases as the company moves from EC2 to RDS to DynamoDB",
+        "It stays the same for all three services",
+        "It increases as the company moves from EC2 to RDS to DynamoDB",
+        "It moves to AWS completely, including the company's data, for all three services"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "On EC2 the customer manages the guest operating system, database software, and patching. On RDS, AWS manages the operating system and database engine patching. On DynamoDB, a serverless service, AWS manages all of the underlying infrastructure and software. In every case the customer remains responsible for its data, access permissions, and settings such as encryption."
+    },
+    {
+      "id": "clf-p6-021",
+      "domain": 2,
+      "topic": "2.2",
+      "question": "A government department already has 12 accounts in AWS Organizations. It wants to add a governed landing zone, a dashboard that shows control compliance across its accounts, and a standard way to create new accounts with a security baseline. Which AWS service should it use?",
+      "options": [
+        "AWS Service Catalog",
+        "AWS Control Tower",
+        "AWS Systems Manager",
+        "AWS Trusted Advisor"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "AWS Control Tower can be set up in an existing organization to create a governed landing zone. It applies preventive and detective controls, shows control compliance in its dashboard, and provisions new accounts with a baseline through its Account Factory. Service Catalog offers approved products for users to launch, Systems Manager handles operational tasks on resources, and Trusted Advisor gives best-practice recommendations."
+    },
+    {
+      "id": "clf-p6-022",
+      "domain": 2,
+      "topic": "2.2",
+      "question": "An energy company must be notified whenever an Amazon EBS volume is created without encryption, and it must keep a history of each volume's compliance status. Which AWS service should it use?",
+      "options": [
+        "AWS CloudTrail",
+        "Amazon Inspector",
+        "AWS Config rules",
+        "AWS Artifact"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "AWS Config rules evaluate resource configurations against desired settings, such as the managed rule that checks whether EBS volumes are encrypted, and record compliance history over time. CloudTrail records API calls but does not evaluate compliance, Inspector scans for software vulnerabilities, and Artifact provides AWS compliance reports."
+    },
+    {
+      "id": "clf-p6-023",
+      "domain": 2,
+      "topic": "2.2",
+      "question": "A US defense contractor must store ITAR-regulated data in an AWS environment that is physically and logically isolated and operated only by US citizens on US soil. Which AWS option meets this requirement?",
+      "options": [
+        "An AWS Local Zone in a US city",
+        "An AWS GovCloud (US) Region",
+        "A Dedicated Host in the US East (N. Virginia) Region",
+        "An AWS Wavelength Zone in the United States"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "AWS GovCloud (US) Regions are isolated Regions operated by employees who are US citizens on US soil, designed for regulated workloads such as ITAR and controlled unclassified information. Local Zones and Wavelength Zones extend commercial Regions, and a Dedicated Host provides dedicated hardware but does not change who operates the Region."
+    },
+    {
+      "id": "clf-p6-024",
+      "domain": 2,
+      "topic": "2.2",
+      "question": "A state agency plans to build a new workload that must meet FedRAMP requirements. Before choosing services, the agency wants to confirm which AWS services are covered by the FedRAMP compliance program. Where should it check?",
+      "options": [
+        "AWS Trusted Advisor",
+        "AWS Health Dashboard",
+        "AWS Pricing Calculator",
+        "The AWS Services in Scope by Compliance Program page"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "AWS publishes the AWS Services in Scope by Compliance Program page, which lists the services covered by programs such as FedRAMP, HIPAA, and PCI DSS. Trusted Advisor checks an account against best practices, the Health Dashboard shows service events, and the Pricing Calculator estimates costs."
+    },
+    {
+      "id": "clf-p6-025",
+      "domain": 2,
+      "topic": "2.2",
+      "question": "A government agency must keep a record of all API activity in its AWS account for seven years and be able to prove that the log files were not modified after AWS delivered them. What should the agency do?",
+      "options": [
+        "Create an AWS CloudTrail trail that delivers to Amazon S3 with log file integrity validation enabled",
+        "Turn on detailed monitoring in Amazon CloudWatch for every Amazon EC2 instance",
+        "Enable AWS X-Ray tracing for every application in the account",
+        "Use AWS Config to record every API call made in the account"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "A CloudTrail trail delivers API activity logs to an S3 bucket, where lifecycle and retention settings can keep them for years. Log file integrity validation uses digest files to show whether a log file was changed or deleted after delivery. CloudWatch detailed monitoring collects metrics, X-Ray traces application requests, and AWS Config records resource configurations rather than API calls."
+    },
+    {
+      "id": "clf-p6-026",
+      "domain": 2,
+      "topic": "2.3",
+      "question": "A city government's security standard requires every IAM user in its AWS account to have a password of at least 14 characters that includes numbers and symbols. How should the administrator enforce this requirement?",
+      "options": [
+        "Set a custom password policy for IAM users in the account",
+        "Attach a security group to each IAM user",
+        "Store each user's password in AWS Secrets Manager",
+        "Create an Amazon Cognito user pool for the IAM users"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "An IAM account password policy sets rules for IAM user passwords, such as minimum length and required character types, and IAM enforces them when passwords are set or changed. Security groups filter network traffic, Secrets Manager stores application secrets, and Cognito user pools manage users of customer-facing applications, not IAM users."
+    },
+    {
+      "id": "clf-p6-027",
+      "domain": 2,
+      "topic": "2.3",
+      "question": "A utility is connecting thousands of smart meters to AWS IoT Core. What is the recommended way for each meter to authenticate to AWS IoT Core?",
+      "options": [
+        "Share one IAM user's access keys across all meters",
+        "Use the AWS account root user credentials on each meter",
+        "Allow the meters' IP addresses in a security group",
+        "Use a unique X.509 client certificate on each meter"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "AWS IoT Core supports X.509 client certificates so each device has its own identity that can be authorized with IoT policies and revoked individually. Shared access keys and root credentials violate security best practices. Security groups control network traffic to resources in a VPC and do not authenticate devices to IoT Core."
+    },
+    {
+      "id": "clf-p6-028",
+      "domain": 2,
+      "topic": "2.3",
+      "question": "Engineers at a manufacturer run AWS CLI commands using long-term IAM user access keys saved on their laptops. The security team wants them to use short-term credentials tied to their corporate sign-in instead. What should the company do?",
+      "options": [
+        "Rotate the IAM user access keys once a year",
+        "Store the access keys in a shared file in Amazon S3",
+        "Configure the AWS CLI to sign in through AWS IAM Identity Center",
+        "Give the engineers access keys for the root user"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "The AWS CLI can authenticate through AWS IAM Identity Center, which is connected to the corporate identity source and issues temporary credentials that expire automatically. Rotating keys yearly still leaves long-term keys on laptops, a shared file spreads the keys further, and root access keys should not exist at all."
+    },
+    {
+      "id": "clf-p6-029",
+      "domain": 2,
+      "topic": "2.3",
+      "question": "A factory uses an AWS IoT Core rule to write incoming sensor messages to an Amazon DynamoDB table. How should the rule be given permission to write to the table?",
+      "options": [
+        "Store an IAM user's access keys inside the rule definition",
+        "Give the rule an IAM role that allows writes to the table",
+        "Add the table to a security group that allows IoT Core traffic",
+        "Allow IoT Core traffic in the subnet's network ACL"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "AWS IoT Core rule actions assume an IAM role, and the role's policy grants only the permissions the action needs, such as writing to one DynamoDB table. Embedding long-term access keys is insecure. DynamoDB is accessed through API calls authorized by IAM, so security groups and network ACLs do not grant this permission."
+    },
+    {
+      "id": "clf-p6-030",
+      "domain": 2,
+      "topic": "2.3",
+      "question": "Which tasks can be performed only by the AWS account root user? (Select TWO.)",
+      "options": [
+        "Closing a standalone AWS account",
+        "Enabling MFA Delete on an Amazon S3 bucket",
+        "Creating IAM users and groups",
+        "Viewing billing information in the console",
+        "Launching Amazon EC2 instances"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Closing a standalone account and enabling MFA Delete on an S3 bucket require root user credentials. Creating IAM identities and launching EC2 instances can be done by IAM principals with the right permissions, and access to billing information can be delegated to IAM users and roles."
+    },
+    {
+      "id": "clf-p6-031",
+      "domain": 2,
+      "topic": "2.4",
+      "question": "An energy company has 50 accounts in AWS Organizations. It wants its standard security group rules to be applied automatically to resources in every account, including accounts and VPCs created in the future. Which AWS service should it use to manage this centrally?",
+      "options": [
+        "AWS Shield Standard",
+        "Amazon GuardDuty",
+        "AWS Firewall Manager",
+        "AWS Security Hub"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "AWS Firewall Manager centrally configures and manages firewall rules, such as AWS WAF rules, security group policies, and AWS Network Firewall policies, across accounts in an organization and applies them to new resources automatically. Shield Standard provides DDoS protection, GuardDuty detects threats, and Security Hub aggregates findings but does not deploy firewall rules."
+    },
+    {
+      "id": "clf-p6-032",
+      "domain": 2,
+      "topic": "2.4",
+      "question": "A state government's online permit portal runs behind an Application Load Balancer. The state wants to block web requests that originate from outside the country. Which AWS service can do this?",
+      "options": [
+        "AWS Shield Standard",
+        "AWS WAF",
+        "Amazon GuardDuty",
+        "Amazon Macie"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "AWS WAF can be attached to an Application Load Balancer, and its geographic match rules allow or block requests based on the country they come from. Shield Standard protects against common DDoS attacks, GuardDuty detects threats but does not block requests, and Macie discovers sensitive data in Amazon S3."
+    },
+    {
+      "id": "clf-p6-033",
+      "domain": 2,
+      "topic": "2.4",
+      "question": "An energy company needs stateful network traffic inspection and intrusion prevention for all traffic entering and leaving its VPCs. Which AWS service is designed for this requirement?",
+      "options": [
+        "AWS Network Firewall",
+        "Security groups",
+        "AWS WAF",
+        "AWS Shield Standard"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "AWS Network Firewall is a managed network firewall for VPCs that supports stateful inspection and intrusion prevention rules. Security groups are stateful but only allow traffic by port, protocol, and source, with no intrusion prevention. AWS WAF filters HTTP(S) requests to web applications, and Shield Standard protects against common DDoS attacks."
+    },
+    {
+      "id": "clf-p6-034",
+      "domain": 2,
+      "topic": "2.4",
+      "question": "A company is designing network security for its VPC. Which statements about security groups and network ACLs are correct? (Select TWO.)",
+      "options": [
+        "Security groups are stateful",
+        "Network ACLs control traffic at the subnet level",
+        "Security groups support explicit deny rules",
+        "Network ACLs are stateful",
+        "Security groups apply automatically to every subnet in the VPC"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Security groups act as stateful firewalls for resources such as EC2 instances, so return traffic is automatically allowed, and they support allow rules only. Network ACLs are stateless and act at the subnet level, and they support both allow and deny rules. Security groups are attached to resources, not to subnets."
+    },
+    {
+      "id": "clf-p6-035",
+      "domain": 2,
+      "topic": "2.4",
+      "question": "A logistics company notices that an IP address belonging to AWS is sending large amounts of spam and port scans to its corporate network. Whom should the company contact?",
+      "options": [
+        "AWS Professional Services",
+        "The AWS Partner Network",
+        "The AWS Trust & Safety team",
+        "An AWS Marketplace seller"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "The AWS Trust & Safety team handles reports of abuse involving AWS resources, such as spam, port scanning, or malware hosting, through the AWS abuse reporting process. Professional Services and AWS Partners help with projects, and Marketplace sellers provide software listings."
+    },
+    {
+      "id": "clf-p6-036",
+      "domain": 3,
+      "topic": "3.1",
+      "question": "A manufacturing application needs to store configuration values, such as feature flags and endpoint URLs, in a central hierarchy. The values do not need automatic rotation, and the company wants the LOWEST cost option. Which AWS service should it use?",
+      "options": [
+        "AWS Secrets Manager",
+        "AWS Systems Manager Parameter Store",
+        "Amazon S3 Glacier Deep Archive",
+        "AWS Artifact"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Parameter Store, a capability of AWS Systems Manager, stores configuration data and secrets in a hierarchy, and standard parameters have no additional charge. Secrets Manager is designed for secrets that need automatic rotation and charges per secret. Glacier Deep Archive is archival storage with hours-long retrieval, and Artifact provides compliance reports."
+    },
+    {
+      "id": "clf-p6-037",
+      "domain": 3,
+      "topic": "3.1",
+      "question": "A public utility wants to automatically apply operating system security patches to its Amazon EC2 instances and on-premises servers on a schedule and see which servers are out of compliance. Which AWS service should it use?",
+      "options": [
+        "Amazon Inspector",
+        "AWS Systems Manager Patch Manager",
+        "AWS Trusted Advisor",
+        "AWS Config"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Patch Manager, a capability of AWS Systems Manager, automates patching for managed nodes, including EC2 instances and on-premises servers, using patch baselines and maintenance windows, and it reports patch compliance. Inspector finds vulnerabilities but does not install patches, Trusted Advisor gives account-level recommendations, and AWS Config evaluates resource configurations."
+    },
+    {
+      "id": "clf-p6-038",
+      "domain": 3,
+      "topic": "3.1",
+      "question": "A central IT team wants engineers in different business units to launch only approved, preconfigured environments, such as a standard VPC and database stack, without needing permissions to the underlying services. Which AWS service should the team use?",
+      "options": [
+        "AWS Marketplace",
+        "AWS Elastic Beanstalk",
+        "AWS Service Catalog",
+        "AWS Control Tower"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "AWS Service Catalog lets administrators create portfolios of approved products, defined as infrastructure as code, that users can launch on their own with only the permissions needed. AWS Marketplace sells third-party software, Elastic Beanstalk deploys web applications, and Control Tower sets up and governs a multi-account landing zone."
+    },
+    {
+      "id": "clf-p6-039",
+      "domain": 3,
+      "topic": "3.1",
+      "question": "A logistics company wants to collect application log files from its Amazon EC2 instances and on-premises servers in one place, search them, and trigger an alarm when the word ERROR appears more than 50 times in 5 minutes. Which AWS service should it use?",
+      "options": [
+        "AWS CloudTrail",
+        "AWS X-Ray",
+        "AWS Config",
+        "Amazon CloudWatch Logs"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "The CloudWatch agent can send log files from EC2 instances and on-premises servers to Amazon CloudWatch Logs, where they can be searched. A metric filter can count matching terms and a CloudWatch alarm can act on that metric. CloudTrail records AWS API calls, X-Ray traces requests, and AWS Config records resource configurations."
+    },
+    {
+      "id": "clf-p6-040",
+      "domain": 3,
+      "topic": "3.2",
+      "question": "A car parts manufacturer must process machine data on its factory floor with very low latency, and the data must stay on premises. The company wants to use the same AWS APIs and services, such as Amazon EC2 and Amazon EBS, that it uses in the AWS Region. Which AWS service meets these requirements?",
+      "options": [
+        "AWS Local Zones",
+        "AWS Wavelength",
+        "AWS Outposts",
+        "AWS Direct Connect"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "AWS Outposts brings AWS infrastructure, services, and APIs into the customer's own facility for low-latency and local data processing needs. Local Zones and Wavelength Zones are AWS-operated locations outside the customer's site, and Direct Connect is a network connection, not compute and storage on premises."
+    },
+    {
+      "id": "clf-p6-041",
+      "domain": 3,
+      "topic": "3.2",
+      "question": "An energy trading firm is evaluating AWS Local Zones for an application that needs low latency to traders in its city. Which statement BEST describes an AWS Local Zone?",
+      "options": [
+        "An extension of an AWS Region that places select services in a metropolitan area",
+        "A rack of AWS hardware installed in the customer's own data center",
+        "AWS infrastructure embedded in a telecom provider's 5G network",
+        "A site used only by Amazon CloudFront to cache content"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "A Local Zone is an extension of a parent AWS Region that runs select services, such as Amazon EC2 and Amazon EBS, close to large population centers for single-digit millisecond latency. Hardware in the customer's own data center describes AWS Outposts, infrastructure in a 5G network describes AWS Wavelength, and caching sites describe CloudFront edge locations."
+    },
+    {
+      "id": "clf-p6-042",
+      "domain": 3,
+      "topic": "3.2",
+      "question": "A logistics company runs autonomous warehouse robots that connect over a telecom provider's 5G network. The robots need ultra-low latency to application servers, without traffic leaving the carrier network to reach an AWS Region. Which AWS service should the company use?",
+      "options": [
+        "AWS Local Zones",
+        "AWS Wavelength",
+        "AWS Global Accelerator",
+        "AWS Outposts"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "AWS Wavelength embeds AWS compute and storage inside telecommunications providers' 5G networks, so traffic from 5G devices reaches applications without leaving the carrier network. Local Zones are in metro areas but outside carrier networks, Global Accelerator routes traffic over the AWS global network to Regions, and Outposts runs in a customer's facility."
+    },
+    {
+      "id": "clf-p6-043",
+      "domain": 3,
+      "topic": "3.3",
+      "question": "A manufacturer wants to run containerized inventory services on Amazon ECS without provisioning, patching, or scaling the underlying servers. Which AWS service should it use?",
+      "options": [
+        "Amazon EC2 Dedicated Hosts",
+        "Amazon ECS with the EC2 launch type",
+        "AWS Fargate",
+        "Amazon Lightsail"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "AWS Fargate is a serverless compute engine for containers that works with Amazon ECS and Amazon EKS, so you do not manage servers. With the EC2 launch type and with Dedicated Hosts, you manage the EC2 instances that run your containers. Lightsail provides simple virtual servers that you still manage."
+    },
+    {
+      "id": "clf-p6-044",
+      "domain": 3,
+      "topic": "3.3",
+      "question": "An energy research team runs CPU-bound simulation and batch processing jobs that need high-performance processors but do not use GPUs. Which Amazon EC2 instance family is the BEST fit?",
+      "options": [
+        "Memory optimized",
+        "Storage optimized",
+        "Accelerated computing",
+        "Compute optimized"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "Compute optimized instances are designed for compute-bound workloads such as batch processing, scientific modeling, and high-performance web servers. Memory optimized instances suit large in-memory datasets, storage optimized instances suit high sequential disk I/O, and accelerated computing instances use hardware accelerators such as GPUs."
+    },
+    {
+      "id": "clf-p6-045",
+      "domain": 3,
+      "topic": "3.4",
+      "question": "A utility wants to migrate an on-premises Microsoft SQL Server database to Amazon Aurora PostgreSQL. Because the database engines are different, the schema, views, and stored procedures must be converted. Which AWS capability should the utility use for the conversion?",
+      "options": [
+        "AWS Application Migration Service",
+        "AWS DataSync",
+        "AWS DMS Schema Conversion",
+        "Amazon RDS read replicas"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "AWS DMS Schema Conversion converts database schemas and code objects, such as views and stored procedures, between different engines, and AWS DMS can then migrate the data. Application Migration Service rehosts whole servers without converting databases, DataSync moves files, and read replicas copy data within the same engine."
+    },
+    {
+      "id": "clf-p6-046",
+      "domain": 3,
+      "topic": "3.4",
+      "question": "A parcel-tracking application reads the same shipment status records thousands of times per second from Amazon RDS. The company wants sub-millisecond read latency and less load on the database. Which AWS service should it add?",
+      "options": [
+        "Amazon ElastiCache",
+        "Amazon Redshift",
+        "Amazon Neptune",
+        "Amazon S3 Glacier Instant Retrieval"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Amazon ElastiCache is a managed in-memory cache that serves frequently read data with sub-millisecond latency and reduces load on the backing database. Redshift is a data warehouse for analytics, Neptune is a graph database, and Glacier Instant Retrieval is archive storage for rarely accessed data."
+    },
+    {
+      "id": "clf-p6-047",
+      "domain": 3,
+      "topic": "3.5",
+      "question": "A manufacturer has 30 VPCs and several on-premises networks. It wants to connect all of them through a central hub instead of managing many individual connections. Which AWS service should it use?",
+      "options": [
+        "VPC peering",
+        "AWS Transit Gateway",
+        "Amazon CloudFront",
+        "AWS PrivateLink"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "AWS Transit Gateway acts as a regional hub that connects VPCs and on-premises networks, which removes the need for a mesh of point-to-point connections. VPC peering connects two VPCs at a time and is not transitive. CloudFront is a content delivery network, and PrivateLink exposes specific services privately rather than connecting whole networks."
+    },
+    {
+      "id": "clf-p6-048",
+      "domain": 3,
+      "topic": "3.5",
+      "question": "A remote electrical substation needs to connect its local network to a VPC using its existing internet link. The team is considering AWS Site-to-Site VPN. Which statements describe AWS Site-to-Site VPN? (Select TWO.)",
+      "options": [
+        "Traffic between the sites is encrypted with IPsec",
+        "Traffic travels over the public internet",
+        "It uses a dedicated private fiber connection to an AWS location",
+        "It requires an AWS Outposts rack at the remote site",
+        "It caches content at AWS edge locations"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "AWS Site-to-Site VPN creates encrypted IPsec tunnels between a customer gateway and AWS over the internet, and it can be set up quickly. A dedicated private connection describes AWS Direct Connect. Site-to-Site VPN does not require Outposts, and caching at edge locations describes Amazon CloudFront."
+    },
+    {
+      "id": "clf-p6-049",
+      "domain": 3,
+      "topic": "3.6",
+      "question": "A wind farm operator stores turbine sensor files in Amazon S3. The files are read often for 30 days, rarely for the rest of the first year, and then must be kept for 10 years with retrieval times of up to 48 hours acceptable. What is the MOST cost-effective way to manage this data?",
+      "options": [
+        "Enable S3 Versioning so older copies are stored at a lower price",
+        "Configure an S3 Lifecycle policy that moves objects to S3 Standard-IA and then to S3 Glacier Deep Archive",
+        "Enable S3 Transfer Acceleration on the bucket",
+        "Copy the files to Amazon EBS snapshots after 30 days"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "S3 Lifecycle policies automatically transition objects to lower-cost storage classes as they age. S3 Standard-IA suits infrequently accessed data, and S3 Glacier Deep Archive is the lowest-cost class for long-term archives with retrieval in hours. Versioning keeps extra copies and adds cost, Transfer Acceleration speeds up uploads, and EBS snapshots are not a cheaper archive for S3 data."
+    },
+    {
+      "id": "clf-p6-050",
+      "domain": 3,
+      "topic": "3.6",
+      "question": "A factory stores quality-inspection images that are accessed about once a quarter. When an engineer requests an image, it must be returned in milliseconds. The data must be stored across multiple Availability Zones at the LOWEST cost. Which Amazon S3 storage class should the factory use?",
+      "options": [
+        "S3 Glacier Flexible Retrieval",
+        "S3 Glacier Deep Archive",
+        "S3 One Zone-Infrequent Access",
+        "S3 Glacier Instant Retrieval"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "S3 Glacier Instant Retrieval is designed for long-lived data that is rarely accessed, such as once a quarter, but needs millisecond retrieval, and it stores data across multiple Availability Zones. Glacier Flexible Retrieval and Deep Archive take minutes to hours to retrieve data. One Zone-IA stores data in a single Availability Zone."
+    },
+    {
+      "id": "clf-p6-051",
+      "domain": 3,
+      "topic": "3.6",
+      "question": "A manufacturer's engineering applications run on Windows servers and need fully managed shared file storage that supports the SMB protocol. Which AWS services meet this requirement? (Select TWO.)",
+      "options": [
+        "Amazon FSx for Windows File Server",
+        "Amazon FSx for NetApp ONTAP",
+        "Amazon Elastic File System (Amazon EFS)",
+        "Amazon Elastic Block Store (Amazon EBS)",
+        "Amazon S3 Glacier Deep Archive"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Amazon FSx for Windows File Server and Amazon FSx for NetApp ONTAP both provide fully managed shared file systems that Windows clients can access over SMB. Amazon EFS uses the NFS protocol for Linux workloads, Amazon EBS is block storage attached to instances, and Glacier Deep Archive is archival object storage."
+    },
+    {
+      "id": "clf-p6-052",
+      "domain": 3,
+      "topic": "3.6",
+      "question": "A county government wants its on-premises applications to keep using standard NFS and SMB file shares while the files are stored durably in Amazon S3. Frequently used files should be cached locally for low-latency access. Which AWS service should the county use?",
+      "options": [
+        "AWS Storage Gateway",
+        "AWS Transfer Family",
+        "AWS DataSync",
+        "Amazon FSx for Lustre"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "AWS Storage Gateway, using an Amazon S3 File Gateway, presents NFS and SMB file shares to on-premises applications, stores the files as objects in Amazon S3, and caches recently used data locally. Transfer Family provides managed SFTP, FTPS, FTP, and AS2 endpoints, DataSync moves data between locations, and FSx for Lustre is a high-performance file system in AWS."
+    },
+    {
+      "id": "clf-p6-053",
+      "domain": 3,
+      "topic": "3.6",
+      "question": "A freight company's trading partners send shipment manifests using SFTP. The company wants a fully managed SFTP endpoint that stores the uploaded files directly in Amazon S3, without running its own file transfer servers. Which AWS service should it use?",
+      "options": [
+        "AWS Storage Gateway",
+        "AWS Transfer Family",
+        "Amazon EFS",
+        "AWS Direct Connect"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "AWS Transfer Family provides fully managed SFTP, FTPS, FTP, and AS2 endpoints that store files in Amazon S3 or Amazon EFS. Storage Gateway connects on-premises applications to AWS storage through local file, volume, or tape interfaces. EFS is a file system, not a transfer endpoint, and Direct Connect is a private network link."
+    },
+    {
+      "id": "clf-p6-054",
+      "domain": 3,
+      "topic": "3.7",
+      "question": "A utility wants to load streaming smart-meter readings into Amazon S3 in near real time for later analysis. It wants a fully managed service that handles buffering, batching, and delivery without writing code to manage consumers. Which AWS service should it use?",
+      "options": [
+        "Amazon SQS",
+        "AWS Glue",
+        "Amazon Athena",
+        "Amazon Data Firehose"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "Amazon Data Firehose is a fully managed service that captures streaming data and delivers it to destinations such as Amazon S3, Amazon Redshift, and Amazon OpenSearch Service, with built-in buffering and batching. SQS is a message queue that needs consumers, AWS Glue is for ETL and data cataloging, and Athena runs SQL queries on data that is already in S3."
+    },
+    {
+      "id": "clf-p6-055",
+      "domain": 3,
+      "topic": "3.7",
+      "question": "A manufacturer wants its data scientists to build, train, and deploy custom machine learning models that predict equipment failures from years of its own sensor data. Which AWS service should it use?",
+      "options": [
+        "Amazon SageMaker AI",
+        "Amazon Rekognition",
+        "Amazon Comprehend",
+        "Amazon Polly"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Amazon SageMaker AI is a fully managed service for building, training, and deploying custom machine learning models on your own data. Rekognition analyzes images and video, Comprehend analyzes text with natural language processing, and Polly converts text to speech, so none of them trains custom predictive models on sensor data."
+    },
+    {
+      "id": "clf-p6-056",
+      "domain": 3,
+      "topic": "3.8",
+      "question": "A factory wants to securely connect thousands of sensors that publish readings over MQTT, and then route the messages to services such as AWS Lambda and Amazon S3 with rules. Which AWS service should it use?",
+      "options": [
+        "Amazon SNS",
+        "AWS IoT Core",
+        "Amazon SQS",
+        "AWS AppSync"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "AWS IoT Core is a managed service that lets devices connect securely using protocols such as MQTT, and its rules engine routes device messages to other AWS services. SNS and SQS are application messaging services and do not manage device connections or identities. AppSync is a managed GraphQL API service."
+    },
+    {
+      "id": "clf-p6-057",
+      "domain": 3,
+      "topic": "3.8",
+      "question": "A logistics company's order application is built from several microservices. Developers want to trace individual requests through the services to find which component is adding latency. Which AWS service should they use?",
+      "options": [
+        "AWS CloudTrail",
+        "AWS Config",
+        "AWS X-Ray",
+        "AWS Trusted Advisor"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "AWS X-Ray collects trace data as requests travel through an application and shows a service map with latency and errors for each component. CloudTrail records AWS API calls, AWS Config records resource configuration changes, and Trusted Advisor checks accounts against best practices."
+    },
+    {
+      "id": "clf-p6-058",
+      "domain": 4,
+      "topic": "4.1",
+      "question": "A utility stores smart-meter exports in Amazon S3 and wants to understand what drives its monthly S3 bill. Which factors directly affect the cost? (Select TWO.)",
+      "options": [
+        "The amount of data stored and the storage class used",
+        "The number and type of requests, such as PUT and GET",
+        "Data transferred into Amazon S3 from the internet",
+        "The number of IAM users who can access the bucket",
+        "Turning on S3 Block Public Access for the bucket"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Amazon S3 charges are based mainly on the amount of data stored in each storage class, the number and type of requests, data transfer out, and features such as retrievals from archive classes. Data transfer into S3 from the internet is free. IAM users and S3 Block Public Access have no charge."
+    },
+    {
+      "id": "clf-p6-059",
+      "domain": 4,
+      "topic": "4.1",
+      "question": "A logistics company is reviewing its AWS bill. Which types of data transfer typically incur charges? (Select TWO.)",
+      "options": [
+        "Data transferred out from Amazon EC2 to the internet",
+        "Data transferred between EC2 instances in different Availability Zones in the same Region",
+        "Data transferred in from the internet to Amazon S3",
+        "Data transferred from Amazon S3 to Amazon CloudFront",
+        "Data transferred between Amazon EC2 and Amazon S3 in the same Region"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "AWS charges for data transferred out to the internet and for data transferred between Availability Zones within a Region. Inbound data transfer from the internet is free, transfer from S3 to CloudFront is free, and transfer between EC2 and S3 in the same Region has no data transfer charge."
+    },
+    {
+      "id": "clf-p6-060",
+      "domain": 4,
+      "topic": "4.1",
+      "question": "A city's public works department must run a one-time data conversion job on Amazon EC2 that will take about 4 days. The job cannot be interrupted, and the department will not need the capacity again afterward. Which purchasing option is MOST cost-effective?",
+      "options": [
+        "Spot Instances",
+        "On-Demand Instances",
+        "1-year Standard Reserved Instances",
+        "3-year Compute Savings Plan"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "On-Demand Instances have no commitment and are billed only while they run, which suits short, one-time work that must not be interrupted. Spot Instances can be reclaimed with a two-minute warning. A 1-year Reserved Instance or a 3-year Savings Plan would charge for the full term even though the capacity is only needed for a few days."
+    },
+    {
+      "id": "clf-p6-061",
+      "domain": 4,
+      "topic": "4.2",
+      "question": "A research department wants AWS to automatically apply a policy that blocks new resource launches when its forecast monthly spending exceeds its budget, without waiting for someone to act on an email alert. Which AWS feature should it use?",
+      "options": [
+        "AWS Cost Explorer",
+        "AWS Budgets actions",
+        "AWS Pricing Calculator",
+        "AWS Cost Anomaly Detection"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "AWS Budgets actions can run automatically or after approval when a budget threshold is crossed, for example by applying an IAM policy or a service control policy, or by stopping EC2 or RDS instances. Cost Explorer visualizes and forecasts costs, Pricing Calculator estimates costs before deployment, and Cost Anomaly Detection alerts on unusual spending but does not apply policies."
+    },
+    {
+      "id": "clf-p6-062",
+      "domain": 4,
+      "topic": "4.2",
+      "question": "A company manages AWS accounts for several regional subsidiaries. It wants to group the accounts and show each subsidiary a pro forma bill that uses custom pricing rates set by the central IT team. Which AWS service should the company use?",
+      "options": [
+        "AWS Billing Conductor",
+        "AWS Cost Explorer",
+        "AWS Pricing Calculator",
+        "AWS Budgets"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "AWS Billing Conductor lets you group accounts into billing groups and apply custom pricing rules to produce pro forma billing data for showback or chargeback. Cost Explorer analyzes actual costs, Pricing Calculator estimates planned costs, and AWS Budgets tracks spending against thresholds."
+    },
+    {
+      "id": "clf-p6-063",
+      "domain": 4,
+      "topic": "4.3",
+      "question": "A logistics company wants to know whether an ongoing AWS service event in its Region affects its own resources. It also wants to be notified about scheduled maintenance for its Amazon EC2 instances. Which AWS resource provides this information?",
+      "options": [
+        "AWS Trusted Advisor",
+        "Amazon CloudWatch",
+        "AWS Health Dashboard",
+        "AWS re:Post"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "The AWS Health Dashboard shows the general status of AWS services and a personalized view of events, such as service issues and scheduled maintenance, that affect resources in your account. Trusted Advisor checks your account against best practices, CloudWatch monitors your own metrics and logs, and re:Post is a community question-and-answer site."
+    },
+    {
+      "id": "clf-p6-064",
+      "domain": 4,
+      "topic": "4.3",
+      "question": "A mid-sized manufacturer wants to hire an AWS-validated consulting firm to design its cloud landing zone and run a large migration project. Where should the company find such a firm?",
+      "options": [
+        "AWS Trusted Advisor",
+        "AWS Artifact",
+        "AWS Health Dashboard",
+        "The AWS Partner Network"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "The AWS Partner Network (APN) includes consulting and services partners that AWS validates, and customers can search for them by specialization, such as migration. Trusted Advisor gives automated recommendations, Artifact provides compliance reports, and the Health Dashboard shows service events."
+    },
+    {
+      "id": "clf-p6-065",
+      "domain": 4,
+      "topic": "4.3",
+      "question": "A finance team wants automated checks that identify low-utilization Amazon EC2 instances and unassociated Elastic IP addresses in its account so that it can reduce costs. Which AWS service provides these checks?",
+      "options": [
+        "AWS Trusted Advisor",
+        "AWS Health Dashboard",
+        "AWS Artifact",
+        "AWS Billing Conductor"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "AWS Trusted Advisor runs checks in categories such as cost optimization, security, fault tolerance, performance, and service limits, including checks for low-utilization EC2 instances and unassociated Elastic IP addresses. The Health Dashboard reports AWS service events, Artifact provides compliance reports, and Billing Conductor creates custom pro forma bills."
+    }
+  ]
+}

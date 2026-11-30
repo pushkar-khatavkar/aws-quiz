@@ -1,0 +1,1067 @@
+{
+  "exam": "CLF-C02",
+  "paper": 4,
+  "title": "Practice Exam 4",
+  "questions": [
+    {
+      "id": "clf-p4-001",
+      "domain": 1,
+      "topic": "1.1",
+      "question": "A regional bank currently runs all of its systems in a single on-premises data center. Which benefits would the bank gain by using the AWS global infrastructure instead? (Select TWO.)",
+      "options": [
+        "Running workloads across multiple isolated Availability Zones for high availability",
+        "Serving customers in other countries from nearby AWS Regions with lower latency",
+        "Transferring responsibility for application user permissions to AWS",
+        "No longer needing to encrypt sensitive customer data",
+        "A guarantee that no workload will ever experience downtime"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "AWS Regions contain multiple isolated Availability Zones, so the bank can design for high availability, and Regions around the world let it place workloads close to customers. Application permissions and data encryption remain the customer's responsibility under the shared responsibility model. AWS does not guarantee zero downtime; customers must architect for resilience."
+    },
+    {
+      "id": "clf-p4-002",
+      "domain": 1,
+      "topic": "1.1",
+      "question": "A credit union's IT staff spend most of their time racking servers, replacing failed disks, and managing data center cooling. The CIO wants the staff to focus on member-facing projects instead. Which advantage of cloud computing does this BEST describe?",
+      "options": [
+        "Stop spending money running and maintaining data centers",
+        "Trade fixed expense for variable expense",
+        "Go global in minutes",
+        "Stop guessing capacity"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Moving to AWS lets the credit union stop spending time and money on the heavy lifting of racking, stacking, and powering servers so staff can work on projects that differentiate the business. Trading fixed for variable expense is about the payment model, going global is about geographic reach, and stop guessing capacity is about matching capacity to demand."
+    },
+    {
+      "id": "clf-p4-003",
+      "domain": 1,
+      "topic": "1.1",
+      "question": "A tax-filing fintech application has very high demand in the weeks before the filing deadline and very low demand for the rest of the year. The company wants its resources to grow and shrink automatically to match demand. Which cloud concept does this describe?",
+      "options": [
+        "Elasticity",
+        "Durability",
+        "Fault tolerance",
+        "Economies of scale"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Elasticity is the ability to add resources when demand rises and release them when demand falls, so the company pays only for what it needs at each point in time. Durability is about not losing stored data, fault tolerance is about continuing to operate when components fail, and economies of scale explain why AWS prices are low."
+    },
+    {
+      "id": "clf-p4-004",
+      "domain": 1,
+      "topic": "1.1",
+      "question": "A payments processor designs its card-authorization service so that it keeps running with no loss of service even when an individual component, such as a server or an Availability Zone, fails. Which design characteristic does this describe?",
+      "options": [
+        "Fault tolerance",
+        "Elasticity",
+        "Agility",
+        "Durability"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Fault tolerance is the ability of a system to keep operating without interruption when one or more of its components fail, usually through redundancy. Elasticity is about matching capacity to demand, agility is about how quickly a team can experiment and deliver, and durability refers to long-term protection of stored data."
+    },
+    {
+      "id": "clf-p4-005",
+      "domain": 1,
+      "topic": "1.2",
+      "question": "After every production incident, a payments team holds a blameless post-incident review and shares the lessons learned across the organization so similar issues are prevented. Which AWS Well-Architected Framework pillar does this practice support?",
+      "options": [
+        "Operational Excellence",
+        "Reliability",
+        "Security",
+        "Sustainability"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "\"Learn from all operational events and metrics\" is a design principle of the Operational Excellence pillar, which covers running and monitoring systems and continually improving processes and procedures. Reliability focuses on recovering from failures and meeting demand, Security on protecting data and systems, and Sustainability on reducing environmental impact."
+    },
+    {
+      "id": "clf-p4-006",
+      "domain": 1,
+      "topic": "1.2",
+      "question": "A digital bank wants to shut down its development environments on nights and weekends and track how much it spends for each customer transaction processed. Which AWS Well-Architected Framework pillar do these goals align with?",
+      "options": [
+        "Cost Optimization",
+        "Performance Efficiency",
+        "Operational Excellence",
+        "Reliability"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "The Cost Optimization pillar includes adopting a consumption model (paying only for resources while they are needed) and measuring overall efficiency (business output compared with the cost of delivering it). Performance Efficiency is about using resources efficiently to meet requirements, Operational Excellence about running and improving operations, and Reliability about withstanding and recovering from failures."
+    },
+    {
+      "id": "clf-p4-007",
+      "domain": 1,
+      "topic": "1.2",
+      "question": "A payments platform team is comparing its practices with the Operational Excellence pillar of the AWS Well-Architected Framework. Which practices follow this pillar's design principles? (Select TWO.)",
+      "options": [
+        "Running regular game days that test team responses to simulated failures",
+        "Defining KPIs and using telemetry to act quickly when business outcomes are at risk",
+        "Giving every engineer administrator access so changes can be made faster",
+        "Bundling changes into large, infrequent releases to reduce deployment frequency",
+        "Provisioning for peak capacity at all times to avoid scaling events"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Game days support the \"anticipate failure\" principle, and KPIs with telemetry support \"implement observability for actionable insights,\" both Operational Excellence design principles. Operational Excellence recommends frequent, small, reversible changes rather than large releases. Broad administrator access conflicts with least privilege, and provisioning for peak wastes money and goes against Reliability and Cost Optimization guidance."
+    },
+    {
+      "id": "clf-p4-008",
+      "domain": 1,
+      "topic": "1.2",
+      "question": "A fintech company tags every resource with the product team that owns it. Each month, it reports AWS costs by team so that each team is accountable for its own spending. Which Cost Optimization design principle is the company following?",
+      "options": [
+        "Analyze and attribute expenditure",
+        "Stop spending money on undifferentiated heavy lifting",
+        "Adopt a consumption model",
+        "Experiment more often"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Analyzing and attributing expenditure means accurately identifying the cost of workloads and assigning it to the owners, which tagging and per-team reporting achieve. Stopping undifferentiated heavy lifting refers to using managed services, adopting a consumption model means paying only for what you use, and experiment more often is a Performance Efficiency principle."
+    },
+    {
+      "id": "clf-p4-009",
+      "domain": 1,
+      "topic": "1.3",
+      "question": "During a cloud migration, a bank's leadership wants to manage risk, control cloud spending, and measure the benefits delivered by its cloud investments. Which perspective of the AWS Cloud Adoption Framework (AWS CAF) focuses on these capabilities?",
+      "options": [
+        "Governance",
+        "People",
+        "Platform",
+        "Operations"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "The Governance perspective helps orchestrate cloud initiatives while maximizing benefits and minimizing risk. Its capabilities include program management, benefits management, risk management, and cloud financial management. People covers culture and skills, Platform covers building the cloud environment, and Operations covers running cloud services at agreed service levels."
+    },
+    {
+      "id": "clf-p4-010",
+      "domain": 1,
+      "topic": "1.3",
+      "question": "As part of its move to AWS, a credit union stops running its self-hosted customer relationship management (CRM) software and switches to a software as a service (SaaS) CRM product. Which migration strategy is this?",
+      "options": [
+        "Repurchase",
+        "Rehost",
+        "Relocate",
+        "Retain"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Repurchase means replacing an existing application with a different product, typically a SaaS offering. Rehost moves the application unchanged to cloud servers, Relocate moves workloads such as VMware environments without buying new hardware or rewriting them, and Retain keeps the application where it is for now."
+    },
+    {
+      "id": "clf-p4-011",
+      "domain": 1,
+      "topic": "1.3",
+      "question": "According to the AWS Cloud Adoption Framework (AWS CAF), which business outcomes can an organization expect to improve through cloud transformation? (Select TWO.)",
+      "options": [
+        "Reduced business risk",
+        "Increased operational efficiency",
+        "Removal of all regulatory compliance obligations",
+        "A guarantee of zero application downtime",
+        "No further need for staff training"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "The AWS CAF identifies business outcomes such as reduced business risk, improved environmental, social, and governance (ESG) performance, increased revenue, and increased operational efficiency. Moving to the cloud does not remove compliance obligations, guarantee zero downtime, or remove the need to build cloud skills; the People perspective specifically addresses training."
+    },
+    {
+      "id": "clf-p4-012",
+      "domain": 1,
+      "topic": "1.3",
+      "question": "A bank plans to rehost several hundred on-premises application servers onto Amazon EC2 with as little manual work as possible. Which AWS service is designed for this type of lift-and-shift migration?",
+      "options": [
+        "AWS Application Migration Service",
+        "AWS Database Migration Service (AWS DMS)",
+        "AWS DataSync",
+        "AWS Transfer Family"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "AWS Application Migration Service replicates source servers into AWS and launches them as EC2 instances, automating rehost migrations. AWS DMS migrates databases, AWS DataSync copies files and objects between storage systems, and AWS Transfer Family provides managed SFTP, FTPS, and FTP endpoints."
+    },
+    {
+      "id": "clf-p4-013",
+      "domain": 1,
+      "topic": "1.4",
+      "question": "A bank already owns eligible Microsoft SQL Server licenses and wants to reuse them for databases it will run on Amazon EC2. Which licensing approach should the bank use?",
+      "options": [
+        "Bring your own license (BYOL)",
+        "License-included instances",
+        "Compute Savings Plans",
+        "Spot Instances"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "With BYOL, a customer uses software licenses it already owns on AWS, subject to the vendor's license terms. License-included instances charge for the software license as part of the hourly price, which would mean paying again for licenses the bank already has. Savings Plans and Spot Instances are compute pricing options, not licensing strategies."
+    },
+    {
+      "id": "clf-p4-014",
+      "domain": 1,
+      "topic": "1.4",
+      "question": "A fintech company finds that many of its Amazon EC2 instances average 5% CPU utilization and use little memory. Which action will MOST directly reduce costs for these instances?",
+      "options": [
+        "Rightsize the instances to smaller instance types",
+        "Move the instances to Dedicated Hosts",
+        "Change the instances to a larger instance family",
+        "Add the instances to a cluster placement group"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Rightsizing matches instance types and sizes to actual workload needs, so underused instances can be moved to smaller, cheaper types. Dedicated Hosts usually cost more and are used for licensing or compliance needs. Larger instances would increase cost, and placement groups affect network placement, not price."
+    },
+    {
+      "id": "clf-p4-015",
+      "domain": 1,
+      "topic": "1.4",
+      "question": "After moving to AWS, a bank's finance department notices that IT costs have shifted from large up-front hardware purchases to monthly charges based on usage. Which statement BEST describes this change?",
+      "options": [
+        "Capital expenses have been replaced by variable operating expenses",
+        "Operating expenses have been replaced by capital expenses",
+        "Variable costs have been replaced by fixed long-term costs",
+        "All costs are now paid through multi-year contracts"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "On premises, servers are capital expenses (CapEx) bought before they are used. On AWS, most services are billed as variable operating expenses (OpEx) based on consumption. The other statements reverse this relationship, and most AWS services do not require multi-year contracts."
+    },
+    {
+      "id": "clf-p4-016",
+      "domain": 1,
+      "topic": "1.4",
+      "question": "A bank moves its self-managed PostgreSQL databases from Amazon EC2 instances to Amazon RDS. Which cost-related benefit does this change provide?",
+      "options": [
+        "AWS handles tasks such as patching, backups, and hardware provisioning, which reduces staff effort",
+        "Database storage is no longer billed",
+        "Data transfer out to the internet from the database becomes free",
+        "The bank no longer needs to design schemas or tune queries"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Managed services such as Amazon RDS take over undifferentiated operational work like patching, automated backups, and hardware provisioning, which lowers the total cost of ownership. Storage and data transfer are still billed. Schema design and query optimization remain the customer's responsibility."
+    },
+    {
+      "id": "clf-p4-017",
+      "domain": 2,
+      "topic": "2.1",
+      "question": "A fintech company stores payment transaction records in Amazon DynamoDB. Under the AWS shared responsibility model, which task is the company's responsibility?",
+      "options": [
+        "Managing the IAM permissions that control who can access the table",
+        "Patching the database software that runs DynamoDB",
+        "Maintaining the servers that host the table",
+        "Replicating the underlying storage across Availability Zones"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "DynamoDB is a fully managed service, so AWS operates the servers, software, and storage replication across Availability Zones. The customer is still responsible for its data and for controlling access to it with IAM policies. Customers cannot patch or maintain the DynamoDB infrastructure."
+    },
+    {
+      "id": "clf-p4-018",
+      "domain": 2,
+      "topic": "2.1",
+      "question": "A bank runs its loan database on Amazon RDS. Under the AWS shared responsibility model, which task is the responsibility of AWS?",
+      "options": [
+        "Patching the database engine and the underlying operating system",
+        "Creating database user accounts and granting privileges",
+        "Configuring security group rules for the DB instance",
+        "Deciding whether to enable encryption for the DB instance"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "For Amazon RDS, AWS manages the host operating system and applies database engine patches, during a maintenance window the customer can choose. The customer manages database users and privileges, network access through security groups, and choices such as enabling encryption."
+    },
+    {
+      "id": "clf-p4-019",
+      "domain": 2,
+      "topic": "2.1",
+      "question": "In the AWS shared responsibility model, some controls are shared: AWS and the customer each have responsibilities for them in their own layers. Which of the following are shared controls? (Select TWO.)",
+      "options": [
+        "Patch management",
+        "Configuration management",
+        "Physical and environmental controls",
+        "Classification of customer data",
+        "Secure disposal of storage media in data centers"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "AWS lists patch management, configuration management, and awareness and training as shared controls: AWS handles them for its infrastructure, and customers handle them for their guest operating systems, applications, and staff. Physical and environmental controls and media disposal are inherited from AWS. Data classification is entirely the customer's responsibility."
+    },
+    {
+      "id": "clf-p4-020",
+      "domain": 2,
+      "topic": "2.1",
+      "question": "A payments company runs part of its application on AWS Lambda. Under the AWS shared responsibility model, which task is the company's responsibility?",
+      "options": [
+        "Securing the function code and managing the function's IAM execution role",
+        "Patching the operating system of the Lambda execution environment",
+        "Adding servers when the number of invocations increases",
+        "Maintaining the physical network that connects Lambda hosts"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "With Lambda, AWS manages the infrastructure, operating system, runtime patching, and scaling. The customer is responsible for its code, its data, and the IAM permissions granted to the function. Physical networking is always an AWS responsibility."
+    },
+    {
+      "id": "clf-p4-021",
+      "domain": 2,
+      "topic": "2.2",
+      "question": "A bank requires that customer data sent between users' browsers and its web application on AWS cannot be read if someone intercepts the network traffic. Which type of protection meets this requirement?",
+      "options": [
+        "Encryption in transit by using TLS (HTTPS)",
+        "Encryption at rest by using AWS KMS keys",
+        "Multi-factor authentication on the root user",
+        "Amazon S3 Versioning"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Encryption in transit, such as TLS for HTTPS connections, protects data while it moves across the network, so intercepted traffic cannot be read. Encryption at rest protects stored data, MFA protects sign-in, and S3 Versioning keeps prior object versions. None of those protect data while it travels over the network."
+    },
+    {
+      "id": "clf-p4-022",
+      "domain": 2,
+      "topic": "2.2",
+      "question": "A payments company must store its encryption keys in single-tenant hardware security modules (HSMs) that only the company controls, to meet a regulatory requirement. Which AWS service meets this requirement?",
+      "options": [
+        "AWS CloudHSM",
+        "AWS Key Management Service (AWS KMS) with AWS managed keys",
+        "AWS Secrets Manager",
+        "AWS Certificate Manager (ACM)"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "AWS CloudHSM provides dedicated, single-tenant HSMs in the AWS Cloud where the customer manages its own keys and users. AWS KMS also uses HSMs but runs them as a multi-tenant managed service, and AWS managed keys are controlled by AWS. Secrets Manager stores secrets such as passwords, and ACM manages SSL/TLS certificates."
+    },
+    {
+      "id": "clf-p4-023",
+      "domain": 2,
+      "topic": "2.2",
+      "question": "An online lending platform must encrypt customer data in transit between users' browsers and its Application Load Balancer. What should the company do?",
+      "options": [
+        "Configure an HTTPS listener on the load balancer with a certificate from AWS Certificate Manager (ACM)",
+        "Enable default encryption on the Amazon S3 bucket that stores application logs",
+        "Require multi-factor authentication (MFA) for all IAM users",
+        "Move the load balancer into a private subnet"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "An HTTPS listener that uses a TLS certificate (which ACM can provide and renew) encrypts traffic between clients and the load balancer. S3 default encryption protects data at rest, MFA protects sign-in, and a private subnet would make the load balancer unreachable from the internet without encrypting anything."
+    },
+    {
+      "id": "clf-p4-024",
+      "domain": 2,
+      "topic": "2.2",
+      "question": "A European bank must ensure that customer data stays within the European Union to meet data residency regulations. How does AWS help the bank meet this requirement?",
+      "options": [
+        "The bank chooses the AWS Regions where its data is stored, and AWS does not move that content to other Regions without the customer's agreement",
+        "AWS automatically replicates all customer data to every Region for durability",
+        "AWS Shield Standard blocks any request that originates outside the European Union",
+        "Amazon CloudFront edge locations store the master copy of all data"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Customers control which AWS Regions store their content, and AWS does not move or replicate customer content outside the chosen Regions without the customer's agreement, except as required by law. AWS does not replicate data to every Region automatically. Shield Standard protects against DDoS attacks and does not enforce data residency, and CloudFront caches copies rather than holding the original data."
+    },
+    {
+      "id": "clf-p4-025",
+      "domain": 2,
+      "topic": "2.2",
+      "question": "A fintech company is setting up a new multi-account AWS environment. It wants a preconfigured, well-architected landing zone with built-in controls (guardrails) and the LEAST effort. Which AWS service should it use?",
+      "options": [
+        "AWS Control Tower",
+        "AWS Config",
+        "AWS Service Catalog",
+        "AWS Trusted Advisor"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "AWS Control Tower automates setting up a multi-account landing zone based on best practices, using AWS Organizations, and applies preventive and detective controls. AWS Config evaluates resource configurations but does not build a landing zone. Service Catalog manages approved product portfolios, and Trusted Advisor gives best-practice recommendations."
+    },
+    {
+      "id": "clf-p4-026",
+      "domain": 2,
+      "topic": "2.3",
+      "question": "A bank's security policy requires employees who sign in to the AWS Management Console to provide a second form of verification, such as a code from an authenticator app, in addition to their password. What should the bank implement?",
+      "options": [
+        "Multi-factor authentication (MFA)",
+        "A stronger IAM password policy",
+        "Regular rotation of IAM access keys",
+        "AWS Shield Advanced"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "MFA requires a second factor, such as a code from an authenticator app, a FIDO security key, or a hardware token, in addition to the password. A stronger password policy still relies on a single factor. Access keys are used for programmatic access, not console sign-in, and Shield Advanced protects against DDoS attacks."
+    },
+    {
+      "id": "clf-p4-027",
+      "domain": 2,
+      "topic": "2.3",
+      "question": "External auditors work from their own AWS account. They need read-only access to a fintech company's AWS resources for two weeks. What is the MOST secure way to grant this access?",
+      "options": [
+        "Create an IAM role with read-only permissions that users in the auditors' account can assume",
+        "Create IAM users for the auditors and email them long-term access keys",
+        "Share the root user credentials and change the password after two weeks",
+        "Make the resources publicly readable for the duration of the audit"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "A cross-account IAM role lets the auditors assume limited permissions and receive temporary credentials that expire automatically, and the role can be deleted after the audit. Long-term access keys can leak and must be managed. Sharing root credentials or making resources public violates basic security best practices."
+    },
+    {
+      "id": "clf-p4-028",
+      "domain": 2,
+      "topic": "2.3",
+      "question": "A bank has 40 AWS accounts in AWS Organizations. It wants employees to sign in once with their existing corporate identity provider and then access only the accounts and permissions assigned to them. Which AWS service should the bank use?",
+      "options": [
+        "AWS IAM Identity Center",
+        "Amazon Cognito",
+        "IAM user groups in each account",
+        "AWS Resource Access Manager (AWS RAM)"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "AWS IAM Identity Center connects to an external identity provider and gives workforce users single sign-on access to multiple AWS accounts through permission sets. Amazon Cognito is designed for sign-in to customer-facing applications. IAM user groups would require separate users in every account, and AWS RAM shares resources, not user access."
+    },
+    {
+      "id": "clf-p4-029",
+      "domain": 2,
+      "topic": "2.3",
+      "question": "An application assumes an IAM role and receives temporary security credentials from AWS Security Token Service (AWS STS). Which statements about these credentials are correct? (Select TWO.)",
+      "options": [
+        "They expire automatically after a limited time",
+        "They are generated when requested instead of being stored with the identity",
+        "An administrator must rotate them manually every 90 days",
+        "They grant the permissions of the account root user",
+        "They can be used only in the AWS Management Console"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Temporary credentials from AWS STS are short-term, are created dynamically when the role is assumed, and expire automatically, so there are no long-term keys to rotate or leak. Their permissions come from the role's policies, not from the root user. They can be used with the AWS CLI, SDKs, and APIs as well as the console."
+    },
+    {
+      "id": "clf-p4-030",
+      "domain": 2,
+      "topic": "2.3",
+      "question": "A developer at a payments startup accidentally pushed IAM user access keys to a public code repository. What should the company do FIRST?",
+      "options": [
+        "Deactivate the exposed access keys and issue new ones if they are still needed",
+        "Enable Amazon GuardDuty in the account",
+        "Remove the IAM user's MFA device",
+        "Enable versioning on all Amazon S3 buckets"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Exposed access keys must be deactivated (and then deleted) immediately so they cannot be used, followed by a review of activity with tools such as AWS CloudTrail. GuardDuty can help detect misuse but does not stop the keys from working. Removing MFA weakens security, and S3 versioning does not revoke credentials."
+    },
+    {
+      "id": "clf-p4-031",
+      "domain": 2,
+      "topic": "2.4",
+      "question": "A payment gateway is often the target of large, sophisticated DDoS attacks. The company wants enhanced DDoS detection, access to the AWS Shield Response Team (SRT), and protection against scaling charges caused by DDoS attacks. Which AWS service should it use?",
+      "options": [
+        "AWS Shield Advanced",
+        "AWS Shield Standard",
+        "Amazon GuardDuty",
+        "AWS Firewall Manager"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "AWS Shield Advanced is a paid service that adds enhanced detection and mitigation, attack visibility, SRT access, and DDoS cost protection for protected resources. Shield Standard is free and automatic but covers only common network and transport layer attacks without those features. GuardDuty detects threats from log analysis, and Firewall Manager centrally manages firewall rules."
+    },
+    {
+      "id": "clf-p4-032",
+      "domain": 2,
+      "topic": "2.4",
+      "question": "A bank uses AWS Organizations with dozens of accounts. It wants to centrally configure AWS WAF rules and apply them automatically to Application Load Balancers in all accounts, including resources created later. Which service should it use?",
+      "options": [
+        "AWS Firewall Manager",
+        "AWS Security Hub",
+        "AWS Config",
+        "AWS Shield Standard"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "AWS Firewall Manager centrally manages AWS WAF rules, Shield Advanced protections, security groups, and network firewall policies across accounts in an organization, and applies them to new resources as they are created. Security Hub aggregates findings, AWS Config evaluates configurations, and Shield Standard provides basic DDoS protection without managing WAF rules."
+    },
+    {
+      "id": "clf-p4-033",
+      "domain": 2,
+      "topic": "2.4",
+      "question": "Amazon GuardDuty generates a finding about unusual API calls made by an IAM role in a fintech company's account. The security team wants to analyze and visualize the related activity over time to find the root cause. Which AWS service should the team use?",
+      "options": [
+        "Amazon Detective",
+        "Amazon Inspector",
+        "Amazon Macie",
+        "AWS Audit Manager"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Amazon Detective automatically builds a graph model from log data such as CloudTrail and VPC Flow Logs, so analysts can investigate findings from GuardDuty and find their root cause. Inspector scans for software vulnerabilities, Macie discovers sensitive data in Amazon S3, and Audit Manager collects audit evidence."
+    },
+    {
+      "id": "clf-p4-034",
+      "domain": 2,
+      "topic": "2.4",
+      "question": "The login page of an online banking application receives a flood of requests from a small number of IP addresses that are trying to guess passwords. The company wants to automatically block any IP address that exceeds a set number of requests in a short period. Which AWS service provides this capability?",
+      "options": [
+        "AWS WAF",
+        "AWS Shield Standard",
+        "Network access control lists (network ACLs)",
+        "Amazon Inspector"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "AWS WAF rate-based rules count requests from each IP address and automatically block addresses that exceed a defined threshold. Shield Standard protects against network and transport layer DDoS attacks, not application-level login abuse. Network ACLs can deny specific IP ranges but cannot track request rates, and Inspector scans for vulnerabilities."
+    },
+    {
+      "id": "clf-p4-035",
+      "domain": 2,
+      "topic": "2.4",
+      "question": "A fintech company wants to continuously detect threats such as compromised credentials and cryptocurrency mining on its Amazon EC2 instances. It also wants to view those findings alongside automated checks against security standards in a central place. Which AWS services should it use? (Select TWO.)",
+      "options": [
+        "Amazon GuardDuty",
+        "AWS Security Hub CSPM",
+        "AWS Artifact",
+        "AWS Certificate Manager (ACM)",
+        "AWS Shield Standard"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Amazon GuardDuty detects threats such as credential misuse and cryptocurrency mining by analyzing sources like CloudTrail events, VPC Flow Logs, and DNS logs. AWS Security Hub CSPM (cloud security posture management, the capability previously named AWS Security Hub) ingests GuardDuty findings and runs automated best-practice checks against security standards in one place. Artifact provides compliance reports, ACM manages TLS certificates, and Shield Standard mitigates common DDoS attacks."
+    },
+    {
+      "id": "clf-p4-036",
+      "domain": 3,
+      "topic": "3.1",
+      "question": "A developer is building a Java payments application that must read and write items in Amazon DynamoDB from within the application code. Which tool should the developer use to make these calls?",
+      "options": [
+        "AWS SDK for Java",
+        "AWS Management Console",
+        "AWS CloudFormation",
+        "AWS Systems Manager Session Manager"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "AWS SDKs provide language-specific libraries that let application code call AWS service APIs, including DynamoDB. The Management Console is a web interface for people, CloudFormation provisions infrastructure from templates, and Session Manager provides shell access to managed instances."
+    },
+    {
+      "id": "clf-p4-037",
+      "domain": 3,
+      "topic": "3.1",
+      "question": "A bank must apply operating system security patches to hundreds of Amazon EC2 instances on a regular schedule and report on patch compliance. Which AWS service should it use?",
+      "options": [
+        "AWS Systems Manager Patch Manager",
+        "Amazon Inspector",
+        "AWS Config",
+        "AWS Trusted Advisor"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Patch Manager, a capability of AWS Systems Manager, automates patching of managed instances on a schedule and reports compliance. Amazon Inspector finds vulnerabilities but does not install patches. AWS Config tracks configuration compliance, and Trusted Advisor gives best-practice recommendations."
+    },
+    {
+      "id": "clf-p4-038",
+      "domain": 3,
+      "topic": "3.1",
+      "question": "A cloud engineer at a fintech company wants to run AWS CLI commands from a web browser, already authenticated as the console user, without installing software or launching any instances. Which AWS service meets this requirement?",
+      "options": [
+        "AWS CloudShell",
+        "AWS Systems Manager Session Manager",
+        "Amazon WorkSpaces",
+        "AWS Elastic Beanstalk"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "AWS CloudShell is a browser-based shell launched from the console. It comes with the AWS CLI preinstalled and uses the signed-in user's credentials. Session Manager connects to EC2 or other managed instances, which would have to be launched. WorkSpaces provides virtual desktops, and Elastic Beanstalk deploys applications."
+    },
+    {
+      "id": "clf-p4-039",
+      "domain": 3,
+      "topic": "3.2",
+      "question": "A bank needs to run AWS services such as Amazon EC2 inside its own data center so that applications have very low latency to an on-premises core banking system. It wants to use the same AWS APIs and tools as in the cloud. Which AWS offering should it use?",
+      "options": [
+        "AWS Outposts",
+        "AWS Local Zones",
+        "AWS Wavelength",
+        "AWS Direct Connect"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "AWS Outposts delivers AWS-managed infrastructure and services to a customer's own data center for low-latency or data-residency needs, using the same APIs and tools. Local Zones are AWS-operated locations near large cities, Wavelength places AWS compute in telecom 5G networks, and Direct Connect is a network connection rather than on-premises compute."
+    },
+    {
+      "id": "clf-p4-040",
+      "domain": 3,
+      "topic": "3.2",
+      "question": "A bank is choosing which AWS Region to use for a new payments workload. Which factors should influence this decision? (Select TWO.)",
+      "options": [
+        "Data residency and regulatory requirements",
+        "Proximity to customers to reduce latency",
+        "The number of IAM users allowed in each Region",
+        "Whether AWS Shield Standard is offered in the Region",
+        "The domain name of the account root user's email address"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Key factors for choosing a Region include compliance and data residency, proximity to users, the availability of required services, and pricing. IAM is a global service, so it does not differ by Region. Shield Standard is automatically included for all AWS customers, and the root user's email has no effect on Region choice."
+    },
+    {
+      "id": "clf-p4-041",
+      "domain": 3,
+      "topic": "3.2",
+      "question": "A payments company's disaster recovery plan requires its application to keep running even if an entire AWS Region becomes unavailable. What should the company do?",
+      "options": [
+        "Deploy a copy of the application in a second AWS Region",
+        "Deploy the application across multiple Availability Zones in one Region",
+        "Run the application on larger Amazon EC2 instances",
+        "Serve the application from Amazon CloudFront edge locations only"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Regions are isolated from each other, so protecting against the loss of a whole Region requires resources in another Region. Multiple Availability Zones protect against the failure of a data center or AZ, but all AZs belong to the same Region. Larger instances do not add redundancy, and edge locations cache content rather than run the application."
+    },
+    {
+      "id": "clf-p4-042",
+      "domain": 3,
+      "topic": "3.3",
+      "question": "A fintech company wants to run its containerized microservices without provisioning, patching, or scaling any Amazon EC2 instances. Which option meets this requirement?",
+      "options": [
+        "Amazon ECS on AWS Fargate",
+        "Amazon ECS on self-managed EC2 instances",
+        "Amazon EC2 Dedicated Hosts",
+        "Amazon Lightsail instances"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "AWS Fargate is a serverless compute engine for containers, so AWS manages the underlying servers for Amazon ECS or Amazon EKS tasks. Running ECS on EC2 instances means managing those instances. Dedicated Hosts and Lightsail instances are also servers that the customer manages."
+    },
+    {
+      "id": "clf-p4-043",
+      "domain": 3,
+      "topic": "3.3",
+      "question": "A bank's risk-modeling application loads very large datasets into RAM to run in-memory calculations. Which Amazon EC2 instance family is the BEST fit?",
+      "options": [
+        "Memory optimized",
+        "Compute optimized",
+        "Storage optimized",
+        "Accelerated computing"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Memory optimized instances are designed for workloads that process large datasets in memory. Compute optimized instances suit CPU-bound work such as batch processing, storage optimized instances suit high sequential read and write access to local storage, and accelerated computing instances use GPUs or other hardware accelerators."
+    },
+    {
+      "id": "clf-p4-044",
+      "domain": 3,
+      "topic": "3.3",
+      "question": "A payments company wants to move a nightly reconciliation job to AWS. The job runs as a single process for about 3 hours. Why is AWS Lambda NOT a suitable choice for running this job as one function invocation?",
+      "options": [
+        "A Lambda function invocation can run for a maximum of 15 minutes",
+        "Lambda functions cannot read data from Amazon S3",
+        "Lambda requires the customer to patch the operating system",
+        "Lambda functions can be started only by HTTP requests"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Each Lambda invocation has a maximum timeout of 15 minutes, so a 3-hour single-process job would be stopped before it finished; services such as AWS Batch, AWS Fargate, or Amazon EC2 fit long-running jobs better. Lambda can read from Amazon S3, AWS manages the operating system, and Lambda can be invoked by many event sources, including schedules from Amazon EventBridge."
+    },
+    {
+      "id": "clf-p4-045",
+      "domain": 3,
+      "topic": "3.4",
+      "question": "A trading application repeatedly reads the same account balances and price data from an Amazon RDS database, which causes high database load. The company wants sub-millisecond reads for this frequently accessed data. Which AWS service should it add?",
+      "options": [
+        "Amazon ElastiCache",
+        "Amazon Redshift",
+        "An Amazon RDS Multi-AZ standby",
+        "Amazon Neptune"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Amazon ElastiCache is a managed in-memory cache (Valkey, Redis OSS, or Memcached) that serves frequently read data with sub-millisecond latency and reduces load on the database. Redshift is a data warehouse for analytics. A Multi-AZ standby exists mainly for failover; a standard Multi-AZ DB instance standby serves no reads, and even the readable standbys of a Multi-AZ DB cluster are disk-based database instances that do not provide sub-millisecond in-memory reads. Neptune is a graph database."
+    },
+    {
+      "id": "clf-p4-046",
+      "domain": 3,
+      "topic": "3.4",
+      "question": "A global payments company needs a NoSQL database that automatically replicates data across multiple AWS Regions so that users in each Region can read and write locally with low latency. Which solution meets this requirement?",
+      "options": [
+        "Amazon DynamoDB global tables",
+        "Amazon RDS read replicas",
+        "Amazon Redshift",
+        "Amazon ElastiCache for Memcached"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "DynamoDB global tables provide fully managed, multi-Region, multi-active replication, so applications can read and write in any replica Region. RDS read replicas are relational and accept only reads. Redshift is a data warehouse, and ElastiCache for Memcached is an in-memory cache without cross-Region replication."
+    },
+    {
+      "id": "clf-p4-047",
+      "domain": 3,
+      "topic": "3.4",
+      "question": "A new peer-to-peer payments app has unpredictable traffic. The team wants its Amazon DynamoDB table to handle any request volume without capacity planning and to pay only for the requests it serves. Which option should the team choose?",
+      "options": [
+        "DynamoDB on-demand capacity mode",
+        "DynamoDB provisioned capacity mode with fixed read and write capacity",
+        "Amazon RDS with a larger DB instance class",
+        "Amazon ElastiCache reserved nodes"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "DynamoDB on-demand capacity mode scales automatically to the traffic and bills per read and write request, which suits unpredictable workloads. Provisioned mode requires you to specify capacity in advance. A larger RDS instance still requires capacity planning, and ElastiCache reserved nodes are a pricing option for a cache, not a database capacity mode."
+    },
+    {
+      "id": "clf-p4-048",
+      "domain": 3,
+      "topic": "3.5",
+      "question": "Which statement BEST describes the difference between security groups and network ACLs in an Amazon VPC?",
+      "options": [
+        "Security groups are stateful and apply to resources such as instances; network ACLs are stateless and apply to subnets",
+        "Security groups are stateless and apply to subnets; network ACLs are stateful and apply to instances",
+        "Security groups and network ACLs are both stateless and apply only to subnets",
+        "Security groups support explicit deny rules; network ACLs support only allow rules"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Security groups act as a stateful firewall for resources such as EC2 instances, so return traffic is allowed automatically, and they support allow rules only. Network ACLs are stateless firewalls at the subnet level, so return traffic must be allowed explicitly, and they support both allow and deny rules."
+    },
+    {
+      "id": "clf-p4-049",
+      "domain": 3,
+      "topic": "3.5",
+      "question": "A bank connects its data center to its Amazon VPC with AWS Direct Connect. It wants a low-cost, encrypted backup path that takes over if the Direct Connect link fails. Which AWS service should the bank use for the backup connection?",
+      "options": [
+        "AWS Site-to-Site VPN",
+        "VPC peering",
+        "AWS Global Accelerator",
+        "Amazon CloudFront"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "AWS Site-to-Site VPN creates encrypted IPsec tunnels over the internet and is a common low-cost backup for a Direct Connect connection. VPC peering connects VPCs to each other, not to on-premises networks. Global Accelerator improves the path for internet users to applications, and CloudFront is a content delivery network."
+    },
+    {
+      "id": "clf-p4-050",
+      "domain": 3,
+      "topic": "3.5",
+      "question": "A bank's application servers run in a private subnet. They must download software updates from the internet, but they must not accept connections that are initiated from the internet. Which VPC component should the bank use?",
+      "options": [
+        "A NAT gateway in a public subnet",
+        "Public IP addresses on the servers with an internet gateway",
+        "A virtual private gateway",
+        "A gateway VPC endpoint for Amazon S3"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "A NAT gateway lets instances in a private subnet start outbound connections to the internet while blocking connections initiated from the internet. Public IP addresses with an internet gateway would make the servers reachable from the internet. A virtual private gateway is the AWS side of a VPN or Direct Connect connection, and a gateway endpoint reaches only Amazon S3 or DynamoDB."
+    },
+    {
+      "id": "clf-p4-051",
+      "domain": 3,
+      "topic": "3.5",
+      "question": "A digital bank plans to use Amazon Route 53 for its customer-facing website. Which capabilities does Route 53 provide? (Select TWO.)",
+      "options": [
+        "Domain name registration",
+        "Health checks with DNS failover to a standby site",
+        "Caching of static content at edge locations",
+        "A dedicated private network connection to on-premises data centers",
+        "Filtering of HTTP requests that contain SQL injection"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Route 53 is a DNS service that can register domain names and use health checks with failover routing to send traffic to a healthy standby endpoint. Edge caching is provided by Amazon CloudFront, dedicated private connections by AWS Direct Connect, and HTTP request filtering by AWS WAF."
+    },
+    {
+      "id": "clf-p4-052",
+      "domain": 3,
+      "topic": "3.6",
+      "question": "Regulations require a bank to store transaction records in a write-once-read-many (WORM) format so that nobody can delete or overwrite them for 7 years. Which Amazon S3 feature meets this requirement?",
+      "options": [
+        "S3 Object Lock",
+        "S3 Versioning on its own",
+        "S3 Transfer Acceleration",
+        "S3 Intelligent-Tiering"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "S3 Object Lock stores objects using a WORM model, and in compliance mode no user, including the root user, can delete or overwrite a locked object version until the retention period ends. Versioning on its own keeps old versions, but those versions can still be deleted. Transfer Acceleration speeds up uploads, and Intelligent-Tiering optimizes storage costs."
+    },
+    {
+      "id": "clf-p4-053",
+      "domain": 3,
+      "topic": "3.6",
+      "question": "A fintech company stores customer documents in Amazon S3. Access patterns are unpredictable and change over time. The company wants to lower storage costs automatically, without retrieval fees and without writing lifecycle rules. Which storage class should it use?",
+      "options": [
+        "S3 Intelligent-Tiering",
+        "S3 Glacier Deep Archive",
+        "S3 One Zone-Infrequent Access",
+        "S3 Standard"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "S3 Intelligent-Tiering monitors access and automatically moves objects between access tiers to reduce cost, with no retrieval charges and no lifecycle rules to manage. Glacier Deep Archive has hours-long retrieval times and retrieval fees. One Zone-IA charges retrieval fees and stores data in a single AZ, and S3 Standard does not reduce costs for infrequently accessed data."
+    },
+    {
+      "id": "clf-p4-054",
+      "domain": 3,
+      "topic": "3.7",
+      "question": "A payments company wants to load years of transaction history from several systems into one central data warehouse. Analysts will run complex SQL queries that join billions of rows for nightly business reports. Which AWS service should the company use?",
+      "options": [
+        "Amazon Redshift",
+        "Amazon DynamoDB",
+        "Amazon ElastiCache",
+        "Amazon Neptune"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Amazon Redshift is a managed data warehouse that uses columnar storage and massively parallel processing for complex analytical SQL queries on large datasets. DynamoDB is a NoSQL database for transactional key-value access, ElastiCache is an in-memory cache, and Neptune is a graph database."
+    },
+    {
+      "id": "clf-p4-055",
+      "domain": 3,
+      "topic": "3.7",
+      "question": "A lender's data scientists want to build, train, and deploy their own custom machine learning models for credit-risk scoring by using a fully managed service. Which AWS service should they use?",
+      "options": [
+        "Amazon SageMaker AI",
+        "Amazon Rekognition",
+        "Amazon Polly",
+        "Amazon Textract"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Amazon SageMaker AI provides managed tools to build, train, and deploy custom machine learning models. Rekognition analyzes images and video, Polly converts text to speech, and Textract extracts text and data from documents; these are pre-trained AI services rather than platforms for custom credit-risk models."
+    },
+    {
+      "id": "clf-p4-056",
+      "domain": 3,
+      "topic": "3.8",
+      "question": "A payment workflow has several steps: validate the request, run a fraud check, charge the card, and notify the customer. The company wants to coordinate these steps with retries, error handling, and branching logic, and see each run in a visual workflow. Which AWS service should it use?",
+      "options": [
+        "AWS Step Functions",
+        "Amazon SQS",
+        "Amazon SNS",
+        "Amazon Kinesis Data Streams"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "AWS Step Functions orchestrates multi-step workflows as state machines, with built-in retries, error handling, branching, and a visual view of each execution. SQS queues messages between components, SNS fans out notifications to subscribers, and Kinesis Data Streams ingests real-time streaming data; none of them coordinate workflow steps."
+    },
+    {
+      "id": "clf-p4-057",
+      "domain": 3,
+      "topic": "3.8",
+      "question": "A bank wants its call-center agents to use secure, managed virtual Windows desktops so that no customer data is stored on the agents' local devices. Which AWS service should the bank use?",
+      "options": [
+        "Amazon WorkSpaces",
+        "Amazon Connect",
+        "Amazon Lightsail",
+        "AWS Outposts"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Amazon WorkSpaces provides managed, persistent virtual desktops that users access remotely, so data stays in AWS instead of on local devices. Amazon Connect is a cloud contact center service for handling customer calls, not a desktop service. Lightsail provides simple virtual servers, and Outposts runs AWS infrastructure on premises."
+    },
+    {
+      "id": "clf-p4-058",
+      "domain": 4,
+      "topic": "4.1",
+      "question": "A fintech company has steady compute usage across Amazon EC2, AWS Fargate, and AWS Lambda. It expects to change EC2 instance families and AWS Regions during the next 3 years. Which pricing option gives a discount with the MOST flexibility?",
+      "options": [
+        "Compute Savings Plans",
+        "EC2 Instance Savings Plans",
+        "Standard Reserved Instances",
+        "Spot Instances"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Compute Savings Plans apply automatically to EC2, Fargate, and Lambda usage regardless of instance family, size, operating system, or Region, in exchange for an hourly spend commitment. EC2 Instance Savings Plans are tied to an instance family in one Region, Standard Reserved Instances are tied to specific instance attributes and cover only EC2, and Spot Instances can be interrupted."
+    },
+    {
+      "id": "clf-p4-059",
+      "domain": 4,
+      "topic": "4.1",
+      "question": "A bank wants to reduce compute costs by using Amazon EC2 Spot Instances where appropriate. Which workloads are good candidates for Spot Instances? (Select TWO.)",
+      "options": [
+        "Stateless, fault-tolerant batch jobs that calculate overnight risk reports",
+        "Build and test jobs in a CI/CD pipeline that can be retried if interrupted",
+        "The primary database for real-time card authorization",
+        "A core ledger application that must run continuously",
+        "Software whose license is tied to a specific physical server"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Spot Instances use spare EC2 capacity at a large discount, but AWS can reclaim them with a two-minute warning, so they suit flexible, interruptible work such as stateless batch jobs and retryable CI/CD builds. Critical databases and applications that must run continuously should not run on Spot. Licenses tied to physical servers usually require Dedicated Hosts."
+    },
+    {
+      "id": "clf-p4-060",
+      "domain": 4,
+      "topic": "4.1",
+      "question": "A bank runs a steady workload for the next 3 years and must be sure that EC2 capacity is reserved for it in a specific Availability Zone. It also wants a discount compared with On-Demand pricing. Which purchasing option meets BOTH requirements?",
+      "options": [
+        "Reserved Instances scoped to a specific Availability Zone (zonal Reserved Instances)",
+        "Compute Savings Plans",
+        "Spot Instances",
+        "Reserved Instances scoped to a Region (regional Reserved Instances)"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Zonal Reserved Instances give a billing discount and also reserve capacity in the chosen Availability Zone. Savings Plans and regional Reserved Instances provide discounts but do not reserve capacity. Spot Instances are discounted but can be interrupted and never guarantee capacity."
+    },
+    {
+      "id": "clf-p4-061",
+      "domain": 4,
+      "topic": "4.2",
+      "question": "A fintech company's FinOps team needs the most detailed, line-item data about its AWS costs and usage, delivered to an Amazon S3 bucket so the team can query it with Amazon Athena. Which AWS feature should the team use?",
+      "options": [
+        "AWS Cost and Usage Report (CUR)",
+        "AWS Cost Explorer",
+        "AWS Budgets",
+        "AWS Pricing Calculator"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "The AWS Cost and Usage Report, available through AWS Data Exports, delivers the most comprehensive line-item cost and usage data to Amazon S3, where it can be queried with Athena or loaded into other tools. Cost Explorer shows summarized charts and forecasts in the console, Budgets sends alerts, and the Pricing Calculator estimates future costs."
+    },
+    {
+      "id": "clf-p4-062",
+      "domain": 4,
+      "topic": "4.2",
+      "question": "A financial services group uses AWS Organizations with consolidated billing for its banking, insurance, and payments accounts. Which benefits does consolidated billing provide? (Select TWO.)",
+      "options": [
+        "One bill that covers all member accounts",
+        "Sharing of Reserved Instance and Savings Plans discounts across accounts",
+        "A fixed percentage discount on every AWS service",
+        "Free AWS Shield Advanced protection for all member accounts",
+        "A single set of IAM users that works in every account automatically"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Consolidated billing combines the charges of all member accounts into one bill for the management account, and by default Reserved Instance and Savings Plans discounts can apply to usage in other accounts in the organization. It does not add a flat discount on all services or include Shield Advanced, and IAM users remain separate in each account."
+    },
+    {
+      "id": "clf-p4-063",
+      "domain": 4,
+      "topic": "4.2",
+      "question": "A bank wants to see its AWS costs broken down by business unit, such as retail banking, cards, and wealth management, in AWS Cost Explorer. All business units share the same AWS accounts. What should the bank do?",
+      "options": [
+        "Tag resources by business unit and activate the tags as cost allocation tags",
+        "Enable AWS Shield Advanced for each business unit",
+        "Create a separate security group for each business unit",
+        "Use AWS Pricing Calculator to estimate each business unit's costs"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "When resources are tagged and the tag keys are activated as cost allocation tags, Cost Explorer and cost reports can group and filter actual costs by those tags. Shield Advanced is a DDoS protection service, security groups control network traffic, and the Pricing Calculator estimates planned costs rather than reporting actual spending."
+    },
+    {
+      "id": "clf-p4-064",
+      "domain": 4,
+      "topic": "4.3",
+      "question": "A bank wants to buy a third-party fraud-monitoring software product that runs on AWS, deploy it quickly, and have the charges appear on its AWS bill. Where should the bank look for this software?",
+      "options": [
+        "AWS Marketplace",
+        "AWS Partner Network (APN)",
+        "AWS re:Post",
+        "AWS Artifact"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "AWS Marketplace is a digital catalog where customers can find, buy, and deploy third-party software, with charges billed through their AWS account. The AWS Partner Network is a program for partner companies that offer services and solutions, re:Post is a question-and-answer community, and Artifact provides compliance reports."
+    },
+    {
+      "id": "clf-p4-065",
+      "domain": 4,
+      "topic": "4.3",
+      "question": "Engineers at a payments startup want a free, community-driven question-and-answer service where AWS experts and other AWS users answer technical questions. Which AWS resource should they use?",
+      "options": [
+        "AWS re:Post",
+        "AWS Professional Services",
+        "AWS Artifact",
+        "AWS Trusted Advisor"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "AWS re:Post is a free, community-driven Q&A service where AWS experts and community members answer questions about AWS services. AWS Professional Services is a paid consulting organization, Artifact provides compliance documents, and Trusted Advisor gives automated best-practice recommendations for your account."
+    }
+  ]
+}

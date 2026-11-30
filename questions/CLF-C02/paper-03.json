@@ -1,0 +1,1063 @@
+{
+  "exam": "CLF-C02",
+  "paper": 3,
+  "title": "Practice Exam 3",
+  "questions": [
+    {
+      "id": "clf-p3-001",
+      "domain": 1,
+      "topic": "1.1",
+      "question": "A health insurer's IT staff spend much of their time racking servers, replacing failed disks, and managing data center power and cooling. The company wants that staff to build new claims features instead. Which advantage of the AWS Cloud addresses this goal?",
+      "options": [
+        "Go global in minutes",
+        "Stop spending money running and maintaining data centers",
+        "Benefit from massive economies of scale",
+        "Trade variable expense for fixed expense"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "AWS takes over the undifferentiated heavy lifting of racking, stacking, and powering servers, so staff can focus on work that serves customers. Going global and economies of scale are different cloud advantages. \"Trade variable expense for fixed expense\" is reversed; the real advantage is trading fixed expense for variable expense."
+    },
+    {
+      "id": "clf-p3-002",
+      "domain": 1,
+      "topic": "1.1",
+      "question": "A pharmacy chain is building a business case for moving its workloads to AWS. Which of the following are benefits of the AWS Cloud that the company can include? (Select TWO.)",
+      "options": [
+        "AWS takes full responsibility for securing the company's customer data",
+        "The ability to scale capacity up and down as demand changes",
+        "The elimination of all IT operations work for the company",
+        "The ability to deploy in AWS Regions close to customers in other countries",
+        "Guaranteed lower costs for every workload, regardless of how it is designed"
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "explanation": "Elasticity and global reach through AWS Regions are core benefits of the AWS Cloud. Under the shared responsibility model, customers remain responsible for securing their own data. Customers still operate their applications, and costs depend on how workloads are designed and used, so savings are not guaranteed."
+    },
+    {
+      "id": "clf-p3-003",
+      "domain": 1,
+      "topic": "1.1",
+      "question": "Developers at a biotech startup used to wait six weeks for new servers to be approved and installed. On AWS, they create test environments in minutes and delete them when an experiment ends. Which benefit of the AWS Cloud does this BEST describe?",
+      "options": [
+        "Benefit from massive economies of scale",
+        "Trade fixed expense for variable expense",
+        "Increase speed and agility",
+        "Go global in minutes"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Speed and agility means new IT resources are only a click away, which cuts the time to make resources available from weeks to minutes and makes experimenting cheap. Economies of scale refers to lower prices from AWS's aggregate usage. Variable expense is about paying for consumption, and going global is about deploying in many Regions."
+    },
+    {
+      "id": "clf-p3-004",
+      "domain": 1,
+      "topic": "1.1",
+      "question": "A hospital runs its appointment booking system across two Availability Zones so that patients can still book appointments if one Availability Zone has an outage. Which cloud concept does this design provide?",
+      "options": [
+        "Elasticity",
+        "Economies of scale",
+        "Agility",
+        "High availability"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "High availability means a system keeps operating with minimal downtime when a component fails. Running across multiple Availability Zones removes a single data center as a point of failure. Elasticity is matching capacity to demand, agility is the speed of provisioning and experimenting, and economies of scale relates to lower prices."
+    },
+    {
+      "id": "clf-p3-005",
+      "domain": 1,
+      "topic": "1.2",
+      "question": "A medical records company wants its workload to automatically recover from failure, to test its recovery procedures regularly, and to scale horizontally to increase aggregate availability. These design principles belong to which pillar of the AWS Well-Architected Framework?",
+      "options": [
+        "Reliability",
+        "Operational Excellence",
+        "Performance Efficiency",
+        "Security"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Automatically recover from failure, test recovery procedures, and scale horizontally to increase aggregate workload availability are design principles of the Reliability pillar. Operational Excellence focuses on running and improving operations, Performance Efficiency on using resources efficiently, and Security on protecting data and systems."
+    },
+    {
+      "id": "clf-p3-006",
+      "domain": 1,
+      "topic": "1.2",
+      "question": "Architects at a health insurer add controls at the network edge, VPC, subnet, instance, and application levels. They also build automated tools so that staff no longer need direct access to production patient records. Which AWS Well-Architected Framework pillar's design principles are they applying?",
+      "options": [
+        "Reliability",
+        "Operational Excellence",
+        "Security",
+        "Cost Optimization"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "\"Apply security at all layers\" and \"keep people away from data\" are design principles of the Security pillar, along with implementing a strong identity foundation, maintaining traceability, and protecting data in transit and at rest. Reliability focuses on recovering from failures, Operational Excellence on running and improving operations, and Cost Optimization on avoiding unnecessary spending."
+    },
+    {
+      "id": "clf-p3-007",
+      "domain": 1,
+      "topic": "1.2",
+      "question": "A life sciences company wants to answer a structured set of questions about one of its workloads, compare the answers to AWS best practices for each pillar, and track an improvement plan over time. Which AWS service should the company use?",
+      "options": [
+        "AWS Trusted Advisor",
+        "AWS Config",
+        "AWS Well-Architected Tool",
+        "AWS Health Dashboard"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "The AWS Well-Architected Tool lets you define a workload, answer questions for each Well-Architected pillar, see identified risks, and track an improvement plan with milestones. Trusted Advisor runs automated checks on account resources but does not run a pillar-based workload review. AWS Config tracks resource configurations, and the Health Dashboard reports AWS service events."
+    },
+    {
+      "id": "clf-p3-008",
+      "domain": 1,
+      "topic": "1.2",
+      "question": "A medical imaging company wants to use managed AI services instead of building machine learning expertise in-house, and to try new instance types and configurations frequently. These goals match the \"democratize advanced technologies\" and \"experiment more often\" design principles. Which AWS Well-Architected Framework pillar do these principles belong to?",
+      "options": [
+        "Sustainability",
+        "Performance Efficiency",
+        "Reliability",
+        "Operational Excellence"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Performance Efficiency design principles are democratize advanced technologies, go global in minutes, use serverless architectures, experiment more often, and consider mechanical sympathy. Reliability focuses on recovery and availability, Operational Excellence on running and improving operations, and Sustainability on reducing environmental impact."
+    },
+    {
+      "id": "clf-p3-009",
+      "domain": 1,
+      "topic": "1.3",
+      "question": "The chief information security officer of a hospital network wants to make sure that the confidentiality, integrity, and availability of patient data and cloud workloads are maintained during the move to AWS. Which perspective of the AWS Cloud Adoption Framework (AWS CAF) focuses on this?",
+      "options": [
+        "Governance",
+        "Operations",
+        "Security",
+        "Platform"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "The AWS CAF Security perspective helps achieve the confidentiality, integrity, and availability of data and cloud workloads. Its capabilities include identity and access management, threat detection, data protection, and incident response. Governance covers orchestrating cloud initiatives and managing risk and spend, Operations covers running cloud services at agreed levels, and Platform covers building the cloud platform."
+    },
+    {
+      "id": "clf-p3-010",
+      "domain": 1,
+      "topic": "1.3",
+      "question": "A health insurer wants to orchestrate its cloud initiatives, manage cloud spending, and minimize transformation-related risks through program management and risk management. Which AWS Cloud Adoption Framework (AWS CAF) perspective addresses these capabilities?",
+      "options": [
+        "Governance",
+        "Business",
+        "People",
+        "Security"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "The Governance perspective helps orchestrate cloud initiatives while maximizing organizational benefits and minimizing transformation-related risks. Its capabilities include program and project management, benefits management, risk management, and cloud financial management. Business focuses on business outcomes, People on culture and skills, and Security on protecting data and workloads."
+    },
+    {
+      "id": "clf-p3-011",
+      "domain": 1,
+      "topic": "1.3",
+      "question": "A group of clinics runs a self-managed electronic health records application on its own servers. As part of its cloud migration, the group decides to stop running that software and subscribe to a software as a service (SaaS) health records product instead. Which migration strategy is this?",
+      "options": [
+        "Rehost",
+        "Replatform",
+        "Retain",
+        "Repurchase"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "Repurchase means replacing an existing application with a different product, usually a SaaS offering. Rehost moves the application as it is, Replatform moves it with a few cloud optimizations, and Retain keeps the application where it is for now."
+    },
+    {
+      "id": "clf-p3-012",
+      "domain": 1,
+      "topic": "1.3",
+      "question": "A genomics research lab plans to decommission an on-premises network-attached storage (NAS) system. It must copy hundreds of terabytes of files to Amazon S3 over its existing network connection, with automated scheduling and data integrity checks. Which AWS service should the lab use?",
+      "options": [
+        "AWS Storage Gateway",
+        "AWS DataSync",
+        "AWS Database Migration Service (AWS DMS)",
+        "AWS Application Migration Service"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "AWS DataSync is an online data transfer service that moves files between on-premises storage (such as NFS or SMB shares) and AWS storage services such as Amazon S3 and Amazon EFS. It handles scheduling, encryption in transit, and data integrity validation. Storage Gateway gives on-premises applications ongoing access to cloud storage rather than performing a one-time migration. AWS DMS migrates databases, and Application Migration Service rehosts servers."
+    },
+    {
+      "id": "clf-p3-013",
+      "domain": 1,
+      "topic": "1.4",
+      "question": "A hospital wants to run Microsoft SQL Server on AWS. It does not own any SQL Server licenses and does not want to buy or track licenses separately. Which approach meets this requirement?",
+      "options": [
+        "Bring your own license (BYOL) to an Amazon EC2 Dedicated Host",
+        "Use AWS License Manager to issue new SQL Server licenses",
+        "Use a license-included option, such as Amazon RDS for SQL Server",
+        "Run SQL Server on Spot Instances, which include free licenses"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "With the license-included model, the software license cost is part of the hourly price of the AWS resource, so the customer does not buy licenses separately. BYOL requires licenses the hospital does not have. AWS License Manager tracks and manages licenses but does not issue them, and Spot Instances are a pricing option that does not include licenses for free."
+    },
+    {
+      "id": "clf-p3-014",
+      "domain": 1,
+      "topic": "1.4",
+      "question": "An insurance company reviews its Amazon EC2 fleet and finds that most instances average less than 10% CPU and memory utilization. Which action follows the cost optimization practice of rightsizing?",
+      "options": [
+        "Move the instances to Dedicated Hosts",
+        "Change the instances to smaller instance types that match actual usage",
+        "Purchase Reserved Instances for the current instance sizes",
+        "Add more instances behind a load balancer"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Rightsizing means matching instance types and sizes to actual workload needs, which usually means moving underused instances to smaller or cheaper types. Buying Reserved Instances for oversized instances locks in waste. Dedicated Hosts and extra instances increase cost without fixing the low utilization."
+    },
+    {
+      "id": "clf-p3-015",
+      "domain": 1,
+      "topic": "1.4",
+      "question": "A clinic currently runs PostgreSQL on Amazon EC2 instances and manages patching, backups, and replication itself. It plans to move the database to Amazon Aurora PostgreSQL-Compatible Edition. Which economic benefit should the clinic expect?",
+      "options": [
+        "Lower operational effort, because AWS manages tasks such as patching, backups, and storage replication",
+        "No database charges, because Aurora is included at no cost with Amazon EC2",
+        "No need to design database schemas, because Aurora creates them automatically",
+        "No need to control access to the database, because AWS manages all permissions"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Managed services such as Amazon Aurora reduce the staff time spent on undifferentiated tasks like patching, backups, and replication, which lowers the total cost of ownership. Aurora is a paid service. The customer is still responsible for schema design and for managing database users and access."
+    },
+    {
+      "id": "clf-p3-016",
+      "domain": 1,
+      "topic": "1.4",
+      "question": "A pharmaceutical company's development and test Amazon EC2 instances run 24 hours a day, but developers use them only during business hours on weekdays. Which action will reduce cost with the LEAST ongoing effort?",
+      "options": [
+        "Purchase 3-year Reserved Instances for the instances",
+        "Move the instances to Dedicated Hosts",
+        "Increase the instance sizes so tests finish faster",
+        "Automatically stop the instances outside business hours with a scheduled automation"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "With pay-as-you-go pricing, a stopped EC2 instance does not incur instance-hour charges, so automatically stopping idle instances outside business hours removes most of their compute cost without manual work. Attached EBS volumes are still billed. Reserved Instances commit to paying for every hour, including idle hours, and Dedicated Hosts and larger instances increase cost."
+    },
+    {
+      "id": "clf-p3-017",
+      "domain": 2,
+      "topic": "2.1",
+      "question": "A health insurer stores claims data in Amazon Aurora. Under the AWS shared responsibility model, which task is the responsibility of AWS?",
+      "options": [
+        "Managing database user accounts and their privileges",
+        "Patching the underlying operating system and database engine software",
+        "Deciding whether to encrypt the database at rest",
+        "Configuring security group rules for the database"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "For managed services such as Amazon Aurora, AWS manages the underlying infrastructure, operating system, and database engine patching. The customer manages database users and privileges, chooses encryption settings, and configures network access such as security groups."
+    },
+    {
+      "id": "clf-p3-018",
+      "domain": 2,
+      "topic": "2.1",
+      "question": "A telehealth company uses AWS Lambda functions to process appointment requests. Under the AWS shared responsibility model, which are the company's responsibilities? (Select TWO.)",
+      "options": [
+        "Patching the operating system of the Lambda execution environment",
+        "Writing secure function code and managing its dependencies",
+        "Scaling the servers that run the functions",
+        "Physical security of the hosts that run the functions",
+        "Defining the IAM permissions granted to the function's execution role"
+      ],
+      "answer": [
+        1,
+        4
+      ],
+      "explanation": "With serverless services like AWS Lambda, AWS manages the operating system, the underlying servers, scaling, and physical security. The customer is still responsible for the function code, its libraries, and the IAM permissions the function uses."
+    },
+    {
+      "id": "clf-p3-019",
+      "domain": 2,
+      "topic": "2.1",
+      "question": "A hospital has accepted the AWS Business Associate Addendum (BAA) and plans to store protected health information (PHI) on AWS. Which statement BEST describes responsibility for compliance?",
+      "options": [
+        "AWS is fully responsible for compliance once the BAA is accepted",
+        "The hospital is fully responsible, because AWS does not audit its own infrastructure",
+        "The AWS Partner that resold the account is responsible for compliance",
+        "AWS is responsible for its infrastructure, and the hospital is responsible for how it configures and uses AWS services"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "Compliance is a shared responsibility. AWS secures and audits the infrastructure that runs its services, and the customer must configure and use those services in a compliant way, for example by encrypting data and controlling access. Accepting a BAA does not transfer the customer's responsibilities to AWS or to a partner."
+    },
+    {
+      "id": "clf-p3-020",
+      "domain": 2,
+      "topic": "2.1",
+      "question": "In the AWS shared responsibility model, some controls are shared, meaning AWS and the customer each apply them in their own areas. Which of the following is an example of a shared control?",
+      "options": [
+        "Patch management",
+        "Physical security of data centers",
+        "Classification of the customer's data",
+        "Destruction of failed storage hardware"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Patch management is a shared control: AWS patches the infrastructure, and customers patch their guest operating systems and applications. Configuration management and awareness and training are other shared controls. Physical security and hardware disposal are controls customers inherit from AWS, and data classification is the customer's responsibility."
+    },
+    {
+      "id": "clf-p3-021",
+      "domain": 2,
+      "topic": "2.2",
+      "question": "A digital health startup must sign a Business Associate Addendum (BAA) with AWS before it stores protected health information (PHI) in its account. Where can the startup review and accept this agreement?",
+      "options": [
+        "AWS Audit Manager",
+        "AWS Artifact",
+        "AWS Organizations",
+        "AWS Config"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "AWS Artifact provides on-demand access to AWS compliance reports and lets customers review, accept, and manage agreements such as the BAA. Audit Manager collects evidence about your own AWS usage, AWS Organizations manages multiple accounts, and AWS Config tracks resource configurations."
+    },
+    {
+      "id": "clf-p3-022",
+      "domain": 2,
+      "topic": "2.2",
+      "question": "A compliance team at a medical device company wants to continuously check that every Amazon EBS volume in its account is encrypted and get a list of any volumes that are not. Which AWS service should the team use?",
+      "options": [
+        "AWS CloudTrail",
+        "Amazon Inspector",
+        "AWS Config",
+        "Amazon Macie"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "AWS Config rules, such as the managed rule that checks for encrypted EBS volumes, continuously evaluate resources and report which ones are noncompliant. CloudTrail records API calls, Amazon Inspector scans workloads for software vulnerabilities, and Amazon Macie discovers sensitive data in Amazon S3."
+    },
+    {
+      "id": "clf-p3-023",
+      "domain": 2,
+      "topic": "2.2",
+      "question": "The bucket policy on an Amazon S3 bucket that holds patient intake forms was changed last night. The security team needs to find out which IAM identity made the change and the source IP address of the request. Which AWS service provides this information?",
+      "options": [
+        "AWS CloudTrail",
+        "VPC Flow Logs",
+        "AWS X-Ray",
+        "Amazon Inspector"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "AWS CloudTrail records API activity in the account, including the identity that made each call, the time, and the source IP address. VPC Flow Logs capture network traffic metadata, not API calls. X-Ray traces application requests, and Amazon Inspector scans for vulnerabilities."
+    },
+    {
+      "id": "clf-p3-024",
+      "domain": 2,
+      "topic": "2.2",
+      "question": "A health insurer wants Amazon S3 to encrypt claim documents at rest with a key the insurer controls. The insurer must be able to define who can use the key, disable the key if needed, and audit each use of the key. Which option meets these requirements?",
+      "options": [
+        "Server-side encryption with Amazon S3 managed keys (SSE-S3)",
+        "Server-side encryption with the AWS managed KMS key for Amazon S3 (aws/s3)",
+        "Server-side encryption with a customer managed key in AWS KMS (SSE-KMS)",
+        "Client-side encryption with the key stored in the application source code"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "With a customer managed key in AWS KMS, the customer controls the key policy, can disable or schedule deletion of the key, and can audit key use through AWS CloudTrail. SSE-S3 keys are fully managed by Amazon S3. The AWS managed aws/s3 key cannot be disabled and its key policy cannot be changed. Storing keys in source code is an insecure practice."
+    },
+    {
+      "id": "clf-p3-025",
+      "domain": 2,
+      "topic": "2.2",
+      "question": "A healthcare provider uses AWS CloudTrail to keep an audit trail of API activity. Its auditors want proof that the CloudTrail log files have not been modified or deleted after AWS delivered them. Which feature should the provider enable?",
+      "options": [
+        "CloudTrail log file integrity validation",
+        "Amazon S3 Transfer Acceleration",
+        "Amazon Macie automated sensitive data discovery",
+        "VPC Flow Logs"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "CloudTrail log file integrity validation creates signed digest files that let you verify whether delivered log files were modified, deleted, or left unchanged. Transfer Acceleration speeds up uploads to S3, Macie finds sensitive data in S3, and VPC Flow Logs record network traffic rather than proving log integrity."
+    },
+    {
+      "id": "clf-p3-026",
+      "domain": 2,
+      "topic": "2.3",
+      "question": "A telehealth company is building a mobile app. Patients must be able to sign up and sign in with an email address and password, or with a social identity provider such as Google. Which AWS service should the company use?",
+      "options": [
+        "AWS IAM Identity Center",
+        "AWS Directory Service",
+        "Amazon Cognito",
+        "IAM users with access keys"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Amazon Cognito adds customer sign-up and sign-in to web and mobile apps, with user pools and federation with social and enterprise identity providers. IAM Identity Center is for workforce access to AWS accounts and business applications. Directory Service provides managed Microsoft Active Directory, and IAM users are meant for identities that manage AWS resources, not app end users."
+    },
+    {
+      "id": "clf-p3-027",
+      "domain": 2,
+      "topic": "2.3",
+      "question": "An AWS Lambda function connects to an Amazon Aurora database with a password that is hard-coded in the function. The security team requires the password to be stored securely and rotated automatically with the LEAST custom code. Which AWS service should the team use?",
+      "options": [
+        "AWS Systems Manager Parameter Store",
+        "AWS Secrets Manager",
+        "AWS Key Management Service (AWS KMS)",
+        "Lambda environment variables"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "AWS Secrets Manager stores secrets encrypted and provides managed rotation for Amazon RDS and Aurora database credentials. Parameter Store can store encrypted values but has no built-in automatic rotation. AWS KMS manages encryption keys rather than application secrets, and environment variables do not provide rotation."
+    },
+    {
+      "id": "clf-p3-028",
+      "domain": 2,
+      "topic": "2.3",
+      "question": "An external auditing firm needs temporary read-only access to an insurance company's AWS CloudTrail logs in Amazon S3. The firm has its own AWS account. What is the MOST secure way to grant this access?",
+      "options": [
+        "Create an IAM role with read-only permissions that the auditor's account is allowed to assume",
+        "Create an IAM user for the auditors and email them long-term access keys",
+        "Share the company's root user credentials with the auditors",
+        "Make the S3 bucket public for the duration of the audit"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "A cross-account IAM role gives the auditors temporary credentials limited to the permissions in the role, and access can be removed by changing the role's trust policy. Long-term access keys can leak, sharing the root user breaks every best practice, and a public bucket exposes the logs to everyone."
+    },
+    {
+      "id": "clf-p3-029",
+      "domain": 2,
+      "topic": "2.3",
+      "question": "A small dental practice has a single standalone AWS account that is not part of AWS Organizations. Which task requires the practice to sign in as the AWS account root user?",
+      "options": [
+        "Creating an IAM role for an Amazon EC2 instance",
+        "Viewing AWS CloudTrail event history",
+        "Creating an AWS Budgets alert",
+        "Closing the AWS account"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "Closing a standalone AWS account is one of the tasks that requires root user credentials. Creating IAM roles, viewing CloudTrail event history, and creating budgets can all be done by IAM identities that have the right permissions, which is the recommended approach for daily work."
+    },
+    {
+      "id": "clf-p3-030",
+      "domain": 2,
+      "topic": "2.3",
+      "question": "A security team wants to identify which Amazon S3 buckets, IAM roles, and AWS KMS keys in its account can be accessed by principals outside the company's AWS organization. Which AWS service or feature provides these findings?",
+      "options": [
+        "Amazon Macie",
+        "AWS IAM Access Analyzer",
+        "Amazon Inspector",
+        "AWS Artifact"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "IAM Access Analyzer analyzes resource-based policies and reports resources, such as S3 buckets, IAM roles, and KMS keys, that are shared with external principals. Amazon Macie focuses on sensitive data in S3 and does not analyze IAM roles or KMS keys. Amazon Inspector scans for software vulnerabilities, and AWS Artifact provides compliance reports."
+    },
+    {
+      "id": "clf-p3-031",
+      "domain": 2,
+      "topic": "2.4",
+      "question": "An insurance company has hundreds of Amazon S3 buckets. It wants an automated way to find which buckets contain sensitive data, such as names, addresses, and financial account numbers, and to see which of those buckets are publicly accessible or unencrypted. Which AWS service meets these requirements?",
+      "options": [
+        "Amazon Comprehend Medical",
+        "Amazon Detective",
+        "Amazon Macie",
+        "AWS Config"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Amazon Macie discovers sensitive data in Amazon S3 using machine learning and pattern matching, and it also evaluates buckets for public access and encryption settings. Comprehend Medical extracts medical information from text that an application sends to it but does not inventory S3 buckets. Detective investigates security findings, and AWS Config tracks configuration but does not inspect object contents."
+    },
+    {
+      "id": "clf-p3-032",
+      "domain": 2,
+      "topic": "2.4",
+      "question": "A company is configuring network security for Amazon EC2 instances that run a patient portal. Which statement about security groups is correct?",
+      "options": [
+        "Security groups are stateless and require separate rules for return traffic",
+        "Security groups are stateful and support allow rules only",
+        "Security groups are applied to subnets and support explicit deny rules",
+        "Security groups apply to all instances in an AWS Region automatically"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Security groups act as virtual firewalls at the instance (network interface) level. They are stateful, so return traffic is allowed automatically, and they support only allow rules. Network ACLs are the subnet-level, stateless controls that support both allow and deny rules."
+    },
+    {
+      "id": "clf-p3-033",
+      "domain": 2,
+      "topic": "2.4",
+      "question": "A health insurer wants to be alerted automatically if any of its Amazon EC2 instances starts communicating with IP addresses known to be associated with cryptocurrency mining. Which AWS service should it enable?",
+      "options": [
+        "Amazon Inspector",
+        "AWS Shield Advanced",
+        "Amazon Macie",
+        "Amazon GuardDuty"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "Amazon GuardDuty uses threat intelligence and analysis of sources such as VPC Flow Logs, DNS logs, and CloudTrail events to detect threats, including instances communicating with cryptocurrency-related IP addresses. Inspector scans for software vulnerabilities, Shield Advanced protects against DDoS attacks, and Macie finds sensitive data in S3."
+    },
+    {
+      "id": "clf-p3-034",
+      "domain": 2,
+      "topic": "2.4",
+      "question": "Amazon GuardDuty reported unusual API activity from an IAM role at a life sciences company. The security team wants to investigate the root cause by viewing linked data about the role, related IP addresses, and activity over time. Which AWS service is designed for this investigation?",
+      "options": [
+        "Amazon Detective",
+        "AWS Security Hub",
+        "Amazon Inspector",
+        "AWS Artifact"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Amazon Detective automatically collects log data and builds linked visualizations that help analysts investigate the root cause of security findings. AWS Security Hub centralizes and prioritizes findings (its posture checks now run in AWS Security Hub CSPM), but it is not built for this kind of log-based root-cause investigation. Inspector scans for vulnerabilities, and Artifact provides compliance reports."
+    },
+    {
+      "id": "clf-p3-035",
+      "domain": 2,
+      "topic": "2.4",
+      "question": "A hospital's public patient portal runs behind an Application Load Balancer. The hospital wants protection against large DDoS attacks, including HTTP request floods at the application layer. Which AWS services should it use? (Select TWO.)",
+      "options": [
+        "Amazon Macie",
+        "AWS Shield Advanced",
+        "AWS Secrets Manager",
+        "AWS WAF",
+        "Amazon Inspector"
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "explanation": "AWS Shield Advanced adds enhanced DDoS detection and mitigation and access to the AWS Shield Response Team. AWS WAF can block application-layer floods with rate-based rules and other filters. Macie finds sensitive data, Secrets Manager stores credentials, and Inspector scans for vulnerabilities, so none of them mitigate DDoS attacks."
+    },
+    {
+      "id": "clf-p3-036",
+      "domain": 3,
+      "topic": "3.1",
+      "question": "A health analytics company wants to automate the creation of AWS resources from scripts and from its own Python applications, instead of clicking through a web interface. Which methods of accessing AWS support this? (Select TWO.)",
+      "options": [
+        "AWS Command Line Interface (AWS CLI)",
+        "AWS Management Console",
+        "AWS Artifact",
+        "AWS SDKs",
+        "AWS Marketplace"
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "explanation": "The AWS CLI lets you call AWS services from scripts and terminals, and the AWS SDKs let applications written in languages such as Python call AWS APIs. The Management Console is a browser-based graphical interface. Artifact provides compliance documents, and Marketplace is a catalog of third-party software."
+    },
+    {
+      "id": "clf-p3-037",
+      "domain": 3,
+      "topic": "3.1",
+      "question": "A hospital wants to apply operating system patches on a schedule to its Amazon EC2 instances and its on-premises servers from one central place. Which AWS service should the hospital use?",
+      "options": [
+        "Amazon Inspector",
+        "AWS Systems Manager",
+        "AWS Config",
+        "AWS Trusted Advisor"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "AWS Systems Manager Patch Manager automates patching of managed nodes, which can be EC2 instances or on-premises servers, on a defined schedule. Amazon Inspector finds vulnerabilities but does not install patches. AWS Config records configurations, and Trusted Advisor gives best-practice recommendations."
+    },
+    {
+      "id": "clf-p3-038",
+      "domain": 3,
+      "topic": "3.1",
+      "question": "A new digital insurance startup builds and runs all of its applications on AWS. It has no data center and no on-premises servers. Which cloud deployment model is the startup using?",
+      "options": [
+        "Hybrid",
+        "On-premises (private cloud)",
+        "Cloud (all-in)",
+        "Multi-Region"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "In the cloud (all-in or cloud-native) deployment model, all parts of the applications run in the cloud. Hybrid connects cloud resources with on-premises infrastructure, and on-premises keeps resources in the company's own data center. Multi-Region is an architecture choice, not a deployment model."
+    },
+    {
+      "id": "clf-p3-039",
+      "domain": 3,
+      "topic": "3.2",
+      "question": "A medical imaging company needs to run Amazon EC2 instances with single-digit millisecond latency to radiologists in a large metropolitan area. The nearest AWS Region is hundreds of miles away, and the company does not want to own or operate any hardware. Which AWS infrastructure option should it use?",
+      "options": [
+        "AWS Outposts",
+        "An additional Availability Zone in the nearest Region",
+        "Amazon CloudFront edge locations",
+        "AWS Local Zones"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "AWS Local Zones place compute, storage, and other select services in large metropolitan areas close to end users, extending a parent Region. AWS Outposts puts AWS hardware in the customer's own facility, which the company wants to avoid. Availability Zones are inside the distant Region, and CloudFront edge locations cache content rather than host EC2 instances."
+    },
+    {
+      "id": "clf-p3-040",
+      "domain": 3,
+      "topic": "3.2",
+      "question": "A health insurer is choosing an AWS Region for a new member application that stores personal health data. Which factors should the insurer consider when selecting the Region? (Select TWO.)",
+      "options": [
+        "Data residency laws that apply to the member data",
+        "The number of IAM users in the account",
+        "Network latency between the Region and the insurer's members",
+        "The Region in which the root user was created",
+        "The number of Amazon S3 buckets the insurer already owns"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explanation": "Key factors when choosing a Region include compliance and data residency requirements, proximity to users for latency, availability of the needed services, and pricing. IAM is a global service, the root user is not tied to a Region, and the number of existing S3 buckets does not affect Region selection."
+    },
+    {
+      "id": "clf-p3-041",
+      "domain": 3,
+      "topic": "3.2",
+      "question": "A health insurer's claims application must keep running even if an entire AWS Region becomes unavailable. What should the insurer do?",
+      "options": [
+        "Deploy the application across multiple Availability Zones in one Region",
+        "Deploy the application in multiple AWS Regions",
+        "Deploy the application across multiple subnets in one Availability Zone",
+        "Move the application to a larger Amazon EC2 instance type"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Each AWS Region is isolated from other Regions, so surviving a Region-wide outage requires running or being able to fail over to a second Region. Multiple Availability Zones protect against the failure of a data center or AZ, but they are all in the same Region. Subnets in one AZ and larger instances do not protect against a Region outage."
+    },
+    {
+      "id": "clf-p3-042",
+      "domain": 3,
+      "topic": "3.3",
+      "question": "A genomics company packages its analysis tools as containers. It wants to run the containers on AWS without provisioning, patching, or scaling any servers or clusters of virtual machines. Which option should it choose?",
+      "options": [
+        "Amazon ECS with the Amazon EC2 launch type",
+        "Amazon EC2 Dedicated Hosts",
+        "Amazon ECS with AWS Fargate",
+        "Amazon Lightsail instances"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "AWS Fargate is a serverless compute engine for containers, so the company defines tasks and AWS manages the underlying servers. With the EC2 launch type, the customer manages the cluster's EC2 instances. Dedicated Hosts and Lightsail instances are servers that the customer must manage."
+    },
+    {
+      "id": "clf-p3-043",
+      "domain": 3,
+      "topic": "3.3",
+      "question": "A life sciences company runs an application that loads very large genomic datasets entirely into RAM for analysis. Which Amazon EC2 instance family category is the BEST fit?",
+      "options": [
+        "Compute optimized",
+        "Memory optimized",
+        "Storage optimized",
+        "Accelerated computing"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Memory optimized instances provide a high ratio of memory to vCPU for workloads that process large datasets in memory. Compute optimized instances favor CPU, storage optimized instances favor high local disk throughput, and accelerated computing instances use hardware such as GPUs."
+    },
+    {
+      "id": "clf-p3-044",
+      "domain": 3,
+      "topic": "3.3",
+      "question": "A pharmaceutical research team needs to run thousands of molecular simulation jobs. Each job runs for several hours. The team wants AWS to queue the jobs and provision the right amount of compute automatically. Which AWS service should it use?",
+      "options": [
+        "AWS Lambda",
+        "AWS Batch",
+        "AWS App Runner",
+        "Amazon Lightsail"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "AWS Batch queues and schedules batch computing jobs and dynamically provisions compute resources based on the jobs' needs. Lambda functions can run for at most 15 minutes, so multi-hour jobs do not fit. App Runner runs web applications and APIs, and Lightsail provides simple virtual private servers."
+    },
+    {
+      "id": "clf-p3-045",
+      "domain": 3,
+      "topic": "3.4",
+      "question": "A health insurer needs a managed relational database that is compatible with MySQL and PostgreSQL. Its storage must automatically keep six copies of the data across three Availability Zones. Which AWS service meets these requirements?",
+      "options": [
+        "Amazon Aurora",
+        "Amazon RDS for MariaDB",
+        "Amazon DynamoDB",
+        "Amazon Redshift"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Amazon Aurora is a MySQL- and PostgreSQL-compatible relational database whose storage layer automatically replicates six copies of data across three Availability Zones. RDS for MariaDB uses a different engine and storage design. DynamoDB is a NoSQL database, and Redshift is a data warehouse."
+    },
+    {
+      "id": "clf-p3-046",
+      "domain": 3,
+      "topic": "3.4",
+      "question": "A clinic's scheduling application uses a relational database with SQL queries. Database usage is low most of the day but spikes unpredictably. The clinic wants database capacity to scale automatically with demand. Which option is the BEST fit?",
+      "options": [
+        "Amazon RDS for MySQL on a fixed instance class",
+        "Amazon ElastiCache",
+        "Amazon Aurora Serverless v2",
+        "Amazon Neptune"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Amazon Aurora Serverless v2 automatically scales database capacity up and down based on application demand, which fits unpredictable relational workloads. An RDS instance with a fixed instance class does not scale its compute automatically. ElastiCache is an in-memory cache, and Neptune is a graph database."
+    },
+    {
+      "id": "clf-p3-047",
+      "domain": 3,
+      "topic": "3.4",
+      "question": "An insurance company wants to detect fraud rings by querying the relationships among policyholders, medical providers, and claims, such as finding providers linked to many related claimants. Which AWS database service is designed for this type of highly connected data?",
+      "options": [
+        "Amazon DocumentDB",
+        "Amazon ElastiCache",
+        "Amazon Redshift",
+        "Amazon Neptune"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "Amazon Neptune is a managed graph database built for storing and querying highly connected data, and fraud detection is a common use case. DocumentDB is a JSON document database, ElastiCache is an in-memory cache, and Redshift is a data warehouse for analytical SQL queries."
+    },
+    {
+      "id": "clf-p3-048",
+      "domain": 3,
+      "topic": "3.5",
+      "question": "A company runs public web servers and an Amazon Aurora database for a patient portal in one VPC. The web servers must be reachable from the internet, but the database must not have a direct route to or from the internet. How should the company design the network?",
+      "options": [
+        "Place the web servers in a public subnet and the database in a private subnet",
+        "Place the web servers and the database in the same public subnet",
+        "Place the database in a public subnet and the web servers in a private subnet",
+        "Place the database in an edge location"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "A public subnet has a route to an internet gateway, so internet-facing web servers belong there. A private subnet has no direct route to the internet, which protects the database while still letting the web servers reach it inside the VPC. Databases cannot be placed in edge locations."
+    },
+    {
+      "id": "clf-p3-049",
+      "domain": 3,
+      "topic": "3.5",
+      "question": "Amazon EC2 instances that process insurance claims run in a private subnet. They must download operating system updates from the internet, but they must not accept connections that are started from the internet. Which VPC component should the company add?",
+      "options": [
+        "An internet gateway route in the private subnet's route table",
+        "VPC peering",
+        "A NAT gateway",
+        "AWS Direct Connect"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "A NAT gateway in a public subnet lets instances in a private subnet start outbound connections to the internet while blocking connections that start from the internet. Routing the private subnet directly to an internet gateway would make it a public subnet. VPC peering connects two VPCs, and Direct Connect links an on-premises network to AWS."
+    },
+    {
+      "id": "clf-p3-050",
+      "domain": 3,
+      "topic": "3.6",
+      "question": "A healthcare company backs up the Amazon EBS volumes of its electronic health records servers by using Amazon EBS snapshots. Which statements about EBS snapshots are correct? (Select TWO.)",
+      "options": [
+        "Snapshots are stored on the instance store of the EC2 instance",
+        "After the first snapshot, later snapshots save only the blocks that changed",
+        "A snapshot can be restored only in the Availability Zone where it was taken",
+        "Snapshots can be copied to another AWS Region",
+        "Snapshots are deleted automatically when the EC2 instance stops"
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "explanation": "EBS snapshots are incremental, so after the first full snapshot only changed blocks are saved. Snapshots are stored durably by AWS in Amazon S3 and can be copied across Regions, for example for disaster recovery. A snapshot can be used to create a volume in any Availability Zone in its Region, and snapshots are not tied to instance store or deleted when an instance stops."
+    },
+    {
+      "id": "clf-p3-051",
+      "domain": 3,
+      "topic": "3.6",
+      "question": "A hospital group wants to centrally define backup schedules and retention periods for its Amazon EBS volumes, Amazon Aurora databases, Amazon EFS file systems, and Amazon DynamoDB tables across several AWS accounts. Which AWS service should it use?",
+      "options": [
+        "Amazon Data Lifecycle Manager",
+        "AWS Backup",
+        "AWS Storage Gateway",
+        "AWS Elastic Disaster Recovery"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "AWS Backup centrally manages and automates backups across many AWS services through backup plans, and it works with AWS Organizations to apply backup policies across accounts. Amazon Data Lifecycle Manager automates only EBS snapshots and AMIs. Storage Gateway connects on-premises applications to cloud storage, and Elastic Disaster Recovery replicates servers for recovery rather than managing backups."
+    },
+    {
+      "id": "clf-p3-052",
+      "domain": 3,
+      "topic": "3.6",
+      "question": "A hospital's on-premises applications read and write files through SMB and NFS file shares. The hospital wants the files to be stored durably in Amazon S3 while frequently used files stay cached locally for low-latency access. Which AWS service meets these requirements?",
+      "options": [
+        "AWS DataSync",
+        "Amazon EFS",
+        "AWS Storage Gateway",
+        "Amazon EBS"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "AWS Storage Gateway, using Amazon S3 File Gateway, presents NFS and SMB file shares on premises, stores the files as objects in Amazon S3, and caches recently used data locally. DataSync transfers data but does not provide ongoing file shares. Amazon EFS stores data in EFS rather than S3, and Amazon EBS provides block storage for EC2 instances."
+    },
+    {
+      "id": "clf-p3-053",
+      "domain": 3,
+      "topic": "3.6",
+      "question": "A research lab's Linux EC2 instances and containers need a shared NFS file system that grows and shrinks automatically as files are added and removed. Files that are rarely accessed should move to a lower-cost storage class automatically. Which option meets these requirements?",
+      "options": [
+        "Amazon EBS gp3 volumes",
+        "Amazon EC2 instance store",
+        "Amazon S3 Glacier Flexible Retrieval",
+        "Amazon EFS with lifecycle management"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "Amazon EFS is a serverless, elastic NFS file system that many EC2 instances and containers can mount at the same time. EFS lifecycle management moves files that have not been accessed for a set period to lower-cost storage classes. EBS volumes and instance store are block storage, and S3 Glacier Flexible Retrieval is archive object storage that cannot be mounted as an NFS file system."
+    },
+    {
+      "id": "clf-p3-054",
+      "domain": 3,
+      "topic": "3.7",
+      "question": "A health insurer wants to automatically identify medical conditions, medications, and dosages in unstructured clinical notes that are already stored as text. Which AWS service should it use?",
+      "options": [
+        "Amazon Textract",
+        "Amazon Comprehend Medical",
+        "Amazon Translate",
+        "Amazon Polly"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Amazon Comprehend Medical uses natural language processing to extract medical information, such as conditions, medications, dosages, and protected health information, from unstructured text. Textract extracts text from scanned documents but does not interpret medical meaning. Translate converts text between languages, and Polly converts text to speech."
+    },
+    {
+      "id": "clf-p3-055",
+      "domain": 3,
+      "topic": "3.7",
+      "question": "An insurance company receives scanned claim forms with printed and handwritten fields, and it records phone calls in its claims call center. It wants to convert both the forms and the call recordings into text for processing. Which AWS services should it use? (Select TWO.)",
+      "options": [
+        "Amazon Polly",
+        "Amazon Textract",
+        "Amazon Translate",
+        "Amazon Transcribe",
+        "Amazon Lex"
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "explanation": "Amazon Textract extracts printed text, handwriting, forms, and tables from scanned documents. Amazon Transcribe converts speech in audio recordings to text. Polly does the opposite and converts text to speech, Translate translates text between languages, and Lex builds conversational chatbots."
+    },
+    {
+      "id": "clf-p3-056",
+      "domain": 3,
+      "topic": "3.8",
+      "question": "An insurer wants to coordinate a claims workflow in which each claim is validated, checked for fraud, and then approved or sent for manual review. The workflow needs built-in retries, branching logic, and a visual view of each step. Which AWS service should it use?",
+      "options": [
+        "Amazon SQS",
+        "Amazon SNS",
+        "Amazon EventBridge",
+        "AWS Step Functions"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "AWS Step Functions orchestrates multi-step workflows as state machines, with built-in error handling, retries, branching, and a visual console. SQS queues messages between components, SNS publishes notifications to subscribers, and EventBridge routes events, but none of them manage the state of a multi-step workflow."
+    },
+    {
+      "id": "clf-p3-057",
+      "domain": 3,
+      "topic": "3.8",
+      "question": "A hospital wants clinicians to use persistent, fully managed Windows desktops that they can reach from any supported device, so that patient data is not stored on personal laptops. Which AWS service should the hospital use?",
+      "options": [
+        "Amazon WorkSpaces",
+        "Amazon Connect",
+        "Amazon WorkMail",
+        "Amazon Lightsail"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Amazon WorkSpaces provides managed, persistent virtual desktops that users reach from many devices, while data stays in AWS rather than on the device. Amazon Connect is a cloud contact center, WorkMail is a managed email service, and Lightsail provides simple virtual servers rather than managed end-user desktops."
+    },
+    {
+      "id": "clf-p3-058",
+      "domain": 4,
+      "topic": "4.1",
+      "question": "A health insurer can commit to a steady amount of compute spending for one year. It expects to change Amazon EC2 instance families and Regions over the year and to move some workloads to AWS Fargate and AWS Lambda. Which pricing option provides savings with the MOST flexibility?",
+      "options": [
+        "Standard Reserved Instances",
+        "EC2 Instance Savings Plans",
+        "Spot Instances",
+        "Compute Savings Plans"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "Compute Savings Plans apply to EC2 usage regardless of instance family, size, Availability Zone, Region, or operating system, and they also apply to Fargate and Lambda. EC2 Instance Savings Plans are tied to an instance family in one Region. Standard Reserved Instances are tied to specific instance attributes, and Spot Instances can be interrupted and involve no commitment."
+    },
+    {
+      "id": "clf-p3-059",
+      "domain": 4,
+      "topic": "4.1",
+      "question": "A pharmaceutical company's compliance policy requires its Amazon EC2 instances to run on hardware that is dedicated to the company. The company does not need visibility into sockets or cores and does not want to manage individual physical hosts. Which EC2 option meets these requirements?",
+      "options": [
+        "Dedicated Instances",
+        "Dedicated Hosts",
+        "Spot Instances",
+        "On-Demand Instances with default tenancy"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Dedicated Instances run on hardware dedicated to a single customer, without the customer allocating or managing specific hosts. Dedicated Hosts also provide dedicated hardware, but the customer allocates and manages the hosts and gets socket and core visibility, which the company does not need. Spot and default-tenancy On-Demand Instances can run on shared hardware."
+    },
+    {
+      "id": "clf-p3-060",
+      "domain": 4,
+      "topic": "4.1",
+      "question": "A health insurer expects a surge of traffic during a two-week open enrollment period. It must be sure that Amazon EC2 capacity is available in a specific Availability Zone during that time, without making a 1-year or 3-year commitment. Which option meets these requirements?",
+      "options": [
+        "Spot Instances",
+        "On-Demand Capacity Reservations",
+        "Standard Reserved Instances",
+        "Compute Savings Plans"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "On-Demand Capacity Reservations reserve EC2 capacity in a specific Availability Zone for as long as needed, with no long-term commitment, and are billed at On-Demand rates. Spot capacity can be reclaimed. Standard Reserved Instances require a 1-year or 3-year term, and Savings Plans provide discounts but do not reserve capacity."
+    },
+    {
+      "id": "clf-p3-061",
+      "domain": 4,
+      "topic": "4.2",
+      "question": "An AWS consulting partner is proposing a new architecture for a hospital that has never used AWS. The partner wants to build a cost estimate for the proposed services and share the estimate with the hospital through a link. Which AWS tool should it use?",
+      "options": [
+        "AWS Cost Explorer",
+        "AWS Budgets",
+        "AWS Pricing Calculator",
+        "AWS Cost and Usage Report"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "AWS Pricing Calculator estimates the cost of AWS services for planned architectures, and estimates can be shared through a link or exported. Cost Explorer, Budgets, and the Cost and Usage Report all work with actual usage in an existing account, which the hospital does not have yet."
+    },
+    {
+      "id": "clf-p3-062",
+      "domain": 4,
+      "topic": "4.2",
+      "question": "A hospital group added a user-defined tag named Department to all of its AWS resources. The tag does not appear as an option for grouping costs in AWS Cost Explorer. What must the group do?",
+      "options": [
+        "Enable AWS CloudTrail in every Region",
+        "Activate the tag as a cost allocation tag in the AWS Billing and Cost Management console",
+        "Enable AWS Config recording for all resources",
+        "Create an AWS Budgets alert for each department"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "User-defined tags must be activated as cost allocation tags before AWS uses them to organize costs in Cost Explorer and cost reports. CloudTrail, AWS Config, and Budgets alerts do not make tags available for cost grouping."
+    },
+    {
+      "id": "clf-p3-063",
+      "domain": 4,
+      "topic": "4.2",
+      "question": "A life sciences company wants to receive alerts when its monthly AWS spending is forecast to exceed a set amount. It also wants machine learning to detect unusual spending spikes that a fixed threshold might miss. Which AWS services should it use? (Select TWO.)",
+      "options": [
+        "AWS Budgets",
+        "AWS Pricing Calculator",
+        "AWS Cost Anomaly Detection",
+        "AWS Artifact",
+        "AWS Config"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explanation": "AWS Budgets sends alerts when actual or forecasted costs exceed thresholds you set. AWS Cost Anomaly Detection uses machine learning to find unusual spending patterns and alert you. Pricing Calculator estimates costs before deployment, Artifact provides compliance documents, and AWS Config tracks resource configurations."
+    },
+    {
+      "id": "clf-p3-064",
+      "domain": 4,
+      "topic": "4.3",
+      "question": "A developer at a medical software company is troubleshooting an error message from Amazon Aurora. The developer wants to search questions and answers from the AWS community and AWS experts, and post a new question if needed. Which AWS resource should the developer use?",
+      "options": [
+        "AWS Artifact",
+        "AWS re:Post",
+        "AWS Health Dashboard",
+        "AWS Trusted Advisor"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "AWS re:Post is a community question-and-answer service where AWS customers, partners, and AWS employees answer technical questions. AWS Artifact provides compliance documents, the Health Dashboard reports AWS service events, and Trusted Advisor gives best-practice recommendations for your account."
+    },
+    {
+      "id": "clf-p3-065",
+      "domain": 4,
+      "topic": "4.3",
+      "question": "An insurance company wants to be notified about AWS scheduled maintenance and service events that affect the specific resources in its own AWS account. Which AWS resource provides this information?",
+      "options": [
+        "AWS Trusted Advisor",
+        "AWS re:Post",
+        "AWS Health Dashboard",
+        "AWS Artifact"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "The AWS Health Dashboard shows the general status of AWS services and, in its account view, events that affect your own resources, such as scheduled maintenance for EC2 instances. Trusted Advisor gives best-practice checks, re:Post is a community Q&A site, and Artifact provides compliance reports."
+    }
+  ]
+}
