@@ -17,6 +17,7 @@
   const prefs = Object.assign({ exam: 'CLF-C02', scope: 'all', include: 'all' }, safeParse(localStorage.getItem(PREFS_KEY)));
   const cache = { attempts: {}, banks: {} };
   let loginError = '';
+  let routeGeneration = 0;
 
   function safeParse(s) {
     try {
@@ -36,13 +37,22 @@
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
   }
-  const pct = (c, t) => (t ? Math.round((c / t) * 100) : null);
+  const rawPct = (c, t) => (t ? (c / t) * 100 : null);
+  const pct = (c, t) => {
+    const value = rawPct(c, t);
+    return value === null ? null : Math.round(value);
+  };
   const formatDate = (ms) => new Date(ms).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
   const formatDay = (ms) => new Date(ms).toLocaleDateString(undefined, { dateStyle: 'medium' });
   const keyOf = (name) => name.toLocaleLowerCase('en');
 
   function paperLabel(a) {
-    return a.paper === null || a.paper === undefined ? 'Mixed' : `Paper ${a.paper}`;
+    if (a.paper !== null && a.paper !== undefined) return `Paper ${a.paper}`;
+    if (a.mode !== 'practice') return 'Mixed';
+    if (a.source === 'missed') return 'Missed questions';
+    if (a.source && a.source.startsWith('topic:')) return `Topic ${a.source.slice(6)}`;
+    if (a.source && a.source.startsWith('domain:')) return `Domain ${a.source.slice(7)}`;
+    return 'Mixed practice';
   }
 
   /** Color band for a percentage relative to the passing threshold. */
@@ -115,7 +125,6 @@
         students.set(a.studentKey, { key: a.studentKey, name: a.studentName, attempts: [], topics: {}, domains: {} });
       }
       const s = students.get(a.studentKey);
-      s.name = a.studentName; // attempts are newest first, so this ends on the spelling the student first used
       s.attempts.push(a);
       for (const t of a.topicStats) {
         const x = (s.topics[t.id] = s.topics[t.id] || { correct: 0, total: 0 });
@@ -138,9 +147,9 @@
       s.weak = exam.topics
         .map((t) => ({ id: t.id, ...(s.topics[t.id] || { correct: 0, total: 0 }) }))
         .filter((t) => t.total >= MIN_QUESTIONS)
-        .map((t) => ({ ...t, p: pct(t.correct, t.total) }))
-        .filter((t) => t.p < SCORING.passPercent(exam))
-        .sort((a, b) => a.p - b.p);
+        .map((t) => ({ ...t, raw: rawPct(t.correct, t.total), p: pct(t.correct, t.total) }))
+        .filter((t) => t.raw < SCORING.passPercent(exam))
+        .sort((a, b) => a.raw - b.raw);
     }
     return Array.from(students.values()).sort((a, b) => a.name.localeCompare(b.name));
   }
@@ -149,44 +158,74 @@
     const threshold = SCORING.passPercent(exam);
     return exam.topics
       .map((t) => {
-        let correct = 0;
         let total = 0;
+        const studentPercentages = [];
         const struggling = [];
         let measured = 0;
         for (const s of students) {
           const x = s.topics[t.id];
-          if (!x) continue;
-          correct += x.correct;
+          if (!x || !x.total) continue;
           total += x.total;
+          const raw = rawPct(x.correct, x.total);
           if (x.total >= MIN_QUESTIONS) {
+            studentPercentages.push(raw);
             measured += 1;
-            const p = pct(x.correct, x.total);
-            if (p < threshold) struggling.push({ s, p });
+            if (raw < threshold) struggling.push({ s, raw, p: Math.round(raw) });
           }
         }
-        struggling.sort((a, b) => a.p - b.p);
-        return { topic: t, p: pct(correct, total), total, measured, struggling };
+        struggling.sort((a, b) => a.raw - b.raw);
+        const raw = studentPercentages.length
+          ? studentPercentages.reduce((sum, value) => sum + value, 0) / studentPercentages.length
+          : null;
+        return { topic: t, raw, p: raw === null ? null : Math.round(raw), total, measured, struggling };
       })
-      .sort((a, b) => b.struggling.length - a.struggling.length || (a.p ?? 101) - (b.p ?? 101));
+      .sort((a, b) => b.struggling.length - a.struggling.length || (a.raw ?? 101) - (b.raw ?? 101));
   }
 
   // ───────────────────────── Modal ─────────────────────────
+  let modalReturnFocus = null;
+  let modalPending = false;
+  function closeTeacherModal() {
+    if (modalPending) return;
+    modalRoot.innerHTML = '';
+    if (modalReturnFocus && document.contains(modalReturnFocus)) modalReturnFocus.focus();
+    modalReturnFocus = null;
+  }
+
   function confirmModal({ title, body, confirmLabel, onConfirm }) {
+    modalReturnFocus = document.activeElement;
     modalRoot.innerHTML = `
       <div class="modal-backdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
         <h2 id="m-title">${esc(title)}</h2><div class="modal-body">${body}</div>
+        <p class="form-error" data-m="error" role="alert"></p>
         <div class="modal-actions">
           <button class="btn btn-secondary" data-m="cancel">Cancel</button>
           <button class="btn btn-danger" data-m="ok">${esc(confirmLabel)}</button>
         </div></div></div>`;
-    modalRoot.querySelector('[data-m="cancel"]').onclick = () => (modalRoot.innerHTML = '');
-    modalRoot.querySelector('[data-m="ok"]').onclick = async () => {
-      modalRoot.innerHTML = '';
-      await onConfirm();
+    const cancel = modalRoot.querySelector('[data-m="cancel"]');
+    const confirm = modalRoot.querySelector('[data-m="ok"]');
+    cancel.onclick = closeTeacherModal;
+    confirm.onclick = async () => {
+      modalPending = true;
+      confirm.disabled = true;
+      cancel.disabled = true;
+      try {
+        await onConfirm();
+        modalPending = false;
+        closeTeacherModal();
+      } catch (e) {
+        modalPending = false;
+        const error = modalRoot.querySelector('[data-m="error"]');
+        if (error) error.textContent = e.message || 'The operation failed.';
+        confirm.disabled = false;
+        cancel.disabled = false;
+        confirm.focus();
+      }
     };
+    cancel.focus();
   }
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') modalRoot.innerHTML = '';
+    if (e.key === 'Escape' && modalRoot.innerHTML) closeTeacherModal();
   });
 
   // ───────────────────────── Views ─────────────────────────
@@ -259,16 +298,18 @@
 
   function heatCell(x, threshold) {
     if (!x || !x.total) return '<td class="heat na" title="No questions answered">–</td>';
-    const p = pct(x.correct, x.total);
-    const b = band(p, x.total, threshold);
+    const raw = rawPct(x.correct, x.total);
+    const p = Math.round(raw);
+    const b = band(raw, x.total, threshold);
     return `<td class="heat ${b}" title="${x.correct}/${x.total} correct${x.total < MIN_QUESTIONS ? ' (not enough data)' : ''}">${p}%</td>`;
   }
 
-  async function renderDashboard() {
+  async function renderDashboard(generation) {
     const exam = EXAMS[prefs.exam];
     const threshold = SCORING.passPercent(exam);
     appEl.innerHTML = '<p class="muted center">Loading…</p>';
     const all = await getAttempts(exam.code);
+    if (generation !== routeGeneration) return;
     const list = filteredAttempts(all);
     const students = aggregate(exam, list);
     const needs = topicNeeds(exam, students);
@@ -285,19 +326,19 @@
       : '';
 
     const needsRows = needs
-      .filter((n) => n.total > 0)
+      .filter((n) => n.measured > 0)
       .map(
         (n) => `
         <tr class="${n.struggling.length ? '' : 'dim'}">
           <td><strong>${esc(n.topic.id)}</strong> ${esc(n.topic.name)}</td>
-          <td class="num"><span class="heat-inline ${band(n.p, n.total, threshold)}">${n.p}%</span></td>
+          <td class="num"><span class="heat-inline ${band(n.raw, n.measured ? MIN_QUESTIONS : 0, threshold)}">${n.p}%</span></td>
           <td class="num">${n.struggling.length} of ${n.measured}</td>
           <td>${
             n.struggling.length
               ? n.struggling
                   .map(
-                    ({ s, p }) =>
-                      `<a href="#/student/${encodeURIComponent(s.key)}" class="name-chip ${band(p, MIN_QUESTIONS, threshold)}">${esc(s.name)} <small>${p}%</small></a>`
+                    ({ s, raw, p }) =>
+                      `<a href="#/student/${encodeURIComponent(s.key)}" class="name-chip ${band(raw, MIN_QUESTIONS, threshold)}">${esc(s.name)} <small>${p}%</small></a>`
                   )
                   .join(' ')
               : '<span class="muted small">Nobody below the passing level</span>'
@@ -417,11 +458,12 @@
       </figure>`;
   }
 
-  async function renderStudent(key) {
+  async function renderStudent(key, generation) {
     const exam = EXAMS[prefs.exam];
     const threshold = SCORING.passPercent(exam);
     appEl.innerHTML = '<p class="muted center">Loading…</p>';
     const all = await getAttempts(exam.code);
+    if (generation !== routeGeneration) return;
     const s = aggregate(exam, filteredAttempts(all)).find((x) => x.key === key);
     const anyExam = all.some((a) => a.studentKey === key);
     if (!s) {
@@ -432,10 +474,11 @@
 
     const topicRows = exam.topics
       .map((t) => ({ t, x: s.topics[t.id] || { correct: 0, total: 0 } }))
-      .sort((a, b) => (pct(a.x.correct, a.x.total) ?? 101) - (pct(b.x.correct, b.x.total) ?? 101))
+      .sort((a, b) => (rawPct(a.x.correct, a.x.total) ?? 101) - (rawPct(b.x.correct, b.x.total) ?? 101))
       .map(({ t, x }) => {
-        const p = pct(x.correct, x.total);
-        const b = band(p, x.total, threshold);
+        const raw = rawPct(x.correct, x.total);
+        const p = raw === null ? null : Math.round(raw);
+        const b = band(raw, x.total, threshold);
         const advice = { bad: 'Needs a class', warn: 'Review', good: 'On track', na: x.total ? 'Not enough data' : 'Not attempted' }[b];
         return `<tr>
           <td><strong>${esc(t.id)}</strong> ${esc(t.name)}</td>
@@ -501,14 +544,16 @@
       </section>`;
   }
 
-  async function renderAttempt(id) {
+  async function renderAttempt(id, generation) {
     appEl.innerHTML = '<p class="muted center">Loading…</p>';
     const a = await api(`/api/teacher/attempts/${encodeURIComponent(id)}`);
+    if (generation !== routeGeneration) return;
     const exam = EXAMS[a.examCode];
     const bank = await getBank(a.examCode);
+    if (generation !== routeGeneration) return;
     const items = a.results
       .map((r, i) => {
-        const q = bank.get(r.id);
+        const q = r.snapshot || bank.get(r.id);
         if (!q) return '';
         return `
         <article class="answer-item ${r.correct ? 'ok' : 'bad'}">
@@ -550,20 +595,22 @@
 
   // ───────────────────────── Routing & events ─────────────────────────
   async function route() {
+    const generation = ++routeGeneration;
     if (!token) return renderLogin();
     actionsEl.innerHTML = '<button class="btn-link light" data-act="signout">Sign out</button>';
     const hash = location.hash.replace(/^#/, '');
     try {
       let m;
-      if ((m = /^\/student\/(.+)$/.exec(hash))) await renderStudent(decodeURIComponent(m[1]));
-      else if ((m = /^\/attempt\/([0-9a-f-]{36})$/.exec(hash))) await renderAttempt(m[1]);
-      else await renderDashboard();
+      if ((m = /^\/student\/(.+)$/.exec(hash))) await renderStudent(decodeURIComponent(m[1]), generation);
+      else if ((m = /^\/attempt\/([0-9a-f-]{36})$/.exec(hash))) await renderAttempt(m[1], generation);
+      else await renderDashboard(generation);
     } catch (e) {
+      if (generation !== routeGeneration) return;
       if (e.message !== 'unauthorized') {
         appEl.innerHTML = `<section class="card"><h2>Something went wrong</h2><p>${esc(e.message)}</p><a href="#/">Back to dashboard</a></section>`;
       }
     }
-    window.scrollTo(0, 0);
+    if (generation === routeGeneration) window.scrollTo(0, 0);
   }
 
   window.addEventListener('hashchange', route);
@@ -594,10 +641,15 @@
     }
     if (act === 'export') {
       try {
-        const res = await fetch(`/api/teacher/export.csv?exam=${encodeURIComponent(prefs.exam)}`, {
+        const params = new URLSearchParams({ exam: prefs.exam, scope: prefs.scope, include: prefs.include });
+        const res = await fetch(`/api/teacher/export.csv?${params}`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (res.status === 401) return signOut('Your session has expired. Sign in again.');
+        if (!res.ok) {
+          const body = await res.json().catch(() => ({}));
+          throw new Error(body.error || `Export failed (HTTP ${res.status}).`);
+        }
         const blob = await res.blob();
         const link = document.createElement('a');
         link.href = URL.createObjectURL(blob);

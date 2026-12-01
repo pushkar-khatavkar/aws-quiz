@@ -8,7 +8,8 @@
   const KEY = {
     student: 'awsprep.v2.student',
     session: 'awsprep.v2.session',
-    outbox: 'awsprep.v2.outbox',
+    outbox: 'awsprep.v2.outbox', // legacy array, migrated on boot
+    outboxItem: (id) => `awsprep.v2.outbox-item.${id}`,
     history: (s) => `awsprep.v2.history.${s}`,
     missed: (s) => `awsprep.v2.missed.${s}`,
   };
@@ -54,8 +55,10 @@
     try {
       if (value === null) localStorage.removeItem(key);
       else localStorage.setItem(key, JSON.stringify(value));
+      return true;
     } catch (e) {
       console.warn('Could not save to localStorage', e);
+      return false;
     }
   }
   const studentKey = () => (student ? student.name.toLocaleLowerCase('en') : '_');
@@ -111,7 +114,7 @@
   }
   function nameError(name) {
     if (name.length < 2 || name.length > 60) return 'Enter 2–60 characters.';
-    if (!/^[\p{L}\p{M}0-9 .'\-]+$/u.test(name)) return 'Use letters, numbers, spaces, dots, apostrophes, or hyphens.';
+    if (!/^[\p{L}\p{M}0-9 .'’\-‐-―]+$/u.test(name)) return 'Use letters, numbers, spaces, dots, apostrophes, or hyphens.';
     return null;
   }
 
@@ -137,6 +140,18 @@
     return { q, options, correct };
   }
 
+  function resolveResult(code, result) {
+    if (!result.snapshot) return resolveItem(code, { id: result.id, order: result.order });
+    const q = result.snapshot;
+    const order = Array.isArray(result.order) ? result.order : q.options.map((_, i) => i);
+    const options = order.map((orig) => q.options[orig]);
+    const correct = [];
+    order.forEach((orig, i) => {
+      if (q.answer.includes(orig)) correct.push(i);
+    });
+    return { q, options, correct };
+  }
+
   // ───────────────────────── Loading ─────────────────────────
   async function loadBanks() {
     const codes = Object.keys(EXAMS);
@@ -156,16 +171,59 @@
   }
 
   // ───────────────────────── Syncing results to the teacher ─────────────────────────
+  const OUTBOX_PREFIX = 'awsprep.v2.outbox-item.';
+
+  function migrateLegacyOutbox() {
+    const legacy = loadJSON(KEY.outbox, []);
+    if (!Array.isArray(legacy) || !legacy.length) {
+      saveJSON(KEY.outbox, null);
+      return;
+    }
+
+    let copiedAll = true;
+    for (const payload of legacy) {
+      if (!payload || !payload.clientId) continue;
+      const key = KEY.outboxItem(payload.clientId);
+      const existing = loadJSON(key, null);
+      if (existing && existing.clientId === payload.clientId) continue;
+      if (!saveJSON(key, payload)) {
+        copiedAll = false;
+        continue;
+      }
+      const copied = loadJSON(key, null);
+      if (!copied || copied.clientId !== payload.clientId) copiedAll = false;
+    }
+    // Retain the legacy array unless every valid item is verifiably present.
+    if (copiedAll) saveJSON(KEY.outbox, null);
+  }
+
+  function getOutbox() {
+    const items = [];
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (!key || !key.startsWith(OUTBOX_PREFIX)) continue;
+        const payload = loadJSON(key, null);
+        if (payload && payload.clientId) items.push(payload);
+      }
+    } catch (e) {
+      console.warn('Could not read pending results from localStorage', e);
+    }
+    return items;
+  }
+
   function queueSync(payload) {
-    const outbox = loadJSON(KEY.outbox, []);
-    outbox.push(payload);
-    saveJSON(KEY.outbox, outbox);
+    // One key per result avoids cross-tab read/modify/write races. Duplicate
+    // sends are harmless because the server treats clientId as idempotent.
+    if (!saveJSON(KEY.outboxItem(payload.clientId), payload)) {
+      markSynced(payload.clientId, 'storage-error');
+      return Promise.resolve();
+    }
     return flushOutbox();
   }
 
   let flushing = null;
   function flushOutbox() {
-    // .finally runs asynchronously, so `flushing` is always cleared after it was assigned.
     if (!flushing) {
       flushing = sendOutbox().finally(() => {
         flushing = null;
@@ -176,8 +234,7 @@
   }
 
   async function sendOutbox() {
-    let outbox = loadJSON(KEY.outbox, []);
-    for (const payload of outbox.slice()) {
+    for (const payload of getOutbox()) {
       let res;
       try {
         res = await fetch('/api/attempts', {
@@ -186,29 +243,33 @@
           body: JSON.stringify(payload),
         });
       } catch (e) {
-        return; // offline; try again later
+        return; // the server is unreachable; later items would fail too
       }
-      // Retry later on server errors, timeouts, and rate limiting. Other 4xx responses will never succeed.
-      if (!res.ok && (res.status >= 500 || res.status === 408 || res.status === 429)) return;
-      if (!res.ok) console.warn('Attempt rejected by server', res.status, await res.text());
-      markSynced(payload.clientId, res.ok ? 'synced' : 'rejected');
-      outbox = outbox.filter((p) => p.clientId !== payload.clientId);
-      saveJSON(KEY.outbox, outbox);
+      if (!res.ok && (res.status === 429 || res.status >= 500 || res.status === 408)) return;
+      const responseBody = await res.json().catch(() => ({}));
+      if (!res.ok) console.warn('Attempt rejected by server', res.status, responseBody);
+      const status = res.ok ? (responseBody.ignored ? 'ignored' : 'synced') : 'rejected';
+      markSynced(payload.clientId, status);
+      saveJSON(KEY.outboxItem(payload.clientId), null);
     }
   }
 
   function markSynced(clientId, status) {
     // History is per student; the payload knows which student it belongs to.
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (!k || !k.startsWith('awsprep.v2.history.')) continue;
-      const list = loadJSON(k, []);
-      const a = list.find((x) => x.id === clientId);
-      if (a) {
-        a.sync = status;
-        saveJSON(k, list);
-        return;
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (!k || !k.startsWith('awsprep.v2.history.')) continue;
+        const list = loadJSON(k, []);
+        const a = list.find((x) => x.id === clientId);
+        if (a) {
+          a.sync = status;
+          saveJSON(k, list);
+          return;
+        }
       }
+    } catch (e) {
+      console.warn('Could not update result sync status', e);
     }
   }
 
@@ -303,7 +364,11 @@
     if (!session) return;
     stopTimer();
     const exam = EXAMS[session.examCode];
-    const finishedAt = Date.now();
+    const now = Date.now();
+    const finishedAt =
+      reason === 'timeout' && session.deadline
+        ? Math.max(session.startedAt, Math.min(now, session.deadline))
+        : now;
 
     // Convert displayed (shuffled) choices back to the original option indexes.
     const responses = session.items.map((item, idx) => ({
@@ -331,7 +396,26 @@
       },
       graded
     );
-    attempt.results = attempt.results.map((r) => Object.assign({ order: orderById[r.id] }, r));
+    attempt.results = attempt.results.map((r) => {
+      const q = question(exam.code, r.id);
+      return Object.assign(
+        {
+          order: orderById[r.id],
+          snapshot: q
+            ? {
+                id: q.id,
+                domain: q.domain,
+                topic: q.topic,
+                question: q.question,
+                options: q.options.slice(),
+                answer: q.answer.slice(),
+                explanation: q.explanation,
+              }
+            : null,
+        },
+        r
+      );
+    });
 
     const history = getHistory();
     history.unshift(attempt);
@@ -395,7 +479,9 @@
   }
 
   // ───────────────────────── Modal ─────────────────────────
+  let modalReturnFocus = null;
   function openModal({ title, body, confirmLabel, cancelLabel = 'Cancel', onConfirm, danger = false }) {
+    modalReturnFocus = document.activeElement;
     modalRoot.innerHTML = `
       <div class="modal-backdrop">
         <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -418,6 +504,8 @@
   }
   function closeModal() {
     modalRoot.innerHTML = '';
+    if (modalReturnFocus && document.contains(modalReturnFocus)) modalReturnFocus.focus();
+    modalReturnFocus = null;
   }
 
   // ───────────────────────── Rendering ─────────────────────────
@@ -426,7 +514,8 @@
       ? `<span class="muted-light">Student:</span> <strong>${esc(student.name)}</strong>
          ${ui.view === 'exam' || ui.view === 'review' ? '' : '<button class="btn-link light" data-action="change-name">Change</button>'}`
       : '';
-    if (ui.view !== 'exam' && ui.view !== 'review') stopTimer();
+    const timerCanRun = ui.view !== 'loading' && ui.view !== 'error' && session && session.deadline;
+    if (!timerCanRun) stopTimer();
     const views = {
       loading: () => '<p class="muted center">Loading questions…</p>',
       error: renderError,
@@ -438,8 +527,8 @@
       results: renderResults,
     };
     appEl.innerHTML = (views[ui.view] || renderHome)();
-    if (ui.view === 'exam' || ui.view === 'review') {
-      if (session && session.deadline && !timerHandle) startTimer();
+    if (timerCanRun) {
+      if (!timerHandle) startTimer();
       else tick();
     }
     if (ui.view === 'name') {
@@ -483,7 +572,7 @@
   function renderHome() {
     const history = getHistory();
     const missed = getMissed();
-    const outbox = loadJSON(KEY.outbox, []);
+    const outbox = getOutbox();
 
     const resume =
       session && session.student === student.name
@@ -842,7 +931,7 @@
       ui.reviewFilter === 'incomplete' ? !r.complete : ui.reviewFilter === 'flagged' ? r.flagged : true
     );
     const filterBtn = (key, label) =>
-      `<button class="btn ${ui.reviewFilter === key ? 'btn-primary' : 'btn-secondary'}" data-action="review-filter" data-filter="${key}">${label}</button>`;
+      `<button class="btn ${ui.reviewFilter === key ? 'btn-primary' : 'btn-secondary'}" aria-pressed="${ui.reviewFilter === key}" data-action="review-filter" data-filter="${key}">${label}</button>`;
 
     return `
       ${examHeader()}
@@ -877,6 +966,8 @@
   // ── Results ──
   function syncNote(a) {
     if (a.sync === 'synced') return '<span class="pill pass">Sent to your teacher</span>';
+    if (a.sync === 'ignored') return '<span class="pill warn">Not re-added because your teacher deleted this result</span>';
+    if (a.sync === 'storage-error') return '<span class="pill fail">This device could not queue the result. Keep this page open and tell your teacher.</span>';
     if (a.sync === 'rejected') return '<span class="pill fail">Your teacher\'s server did not accept this result</span>';
     return '<span class="pill warn">Not sent to your teacher yet. It will be sent automatically when the connection is back.</span>';
   }
@@ -911,7 +1002,7 @@
       .join('');
 
     const items = attempt.results
-      .map((r, i) => ({ r, i, resolved: resolveItem(exam.code, { id: r.id, order: r.order }) }))
+      .map((r, i) => ({ r, i, resolved: resolveResult(exam.code, r) }))
       .filter((x) => x.resolved)
       .filter((x) => (ui.resultsFilter === 'incorrect' ? !x.r.correct : ui.resultsFilter === 'flagged' ? x.r.flagged : true));
 
@@ -947,7 +1038,7 @@
     const incorrectCount = attempt.results.filter((r) => !r.correct).length;
     const flaggedCount = attempt.results.filter((r) => r.flagged).length;
     const filterBtn = (key, label) =>
-      `<button class="btn ${ui.resultsFilter === key ? 'btn-primary' : 'btn-secondary'}" data-action="results-filter" data-filter="${key}">${label}</button>`;
+      `<button class="btn ${ui.resultsFilter === key ? 'btn-primary' : 'btn-secondary'}" aria-pressed="${ui.resultsFilter === key}" data-action="results-filter" data-filter="${key}">${label}</button>`;
 
     return `
       <nav class="crumbs"><a href="#" data-action="go-home">Home</a> › ${esc(exam.code)} › Results</nav>
@@ -1036,6 +1127,12 @@
     session.responses[session.current] = next.sort((a, b) => a - b);
     saveSession();
     render();
+    requestAnimationFrame(() => {
+      const input = appEl.querySelectorAll('input[data-action="select"]')[index];
+      if (!input) return;
+      if (modalRoot.innerHTML) modalReturnFocus = input;
+      else input.focus();
+    });
   }
 
   appEl.addEventListener('submit', (event) => {
@@ -1208,6 +1305,7 @@
       session.flagged[session.current] = el.checked;
       saveSession();
       render();
+      requestAnimationFrame(() => appEl.querySelector('[data-action="toggle-flag"]')?.focus());
     } else if (el.dataset.action === 'select') {
       if (session.revealed[session.current]) return;
       const r = resolveItem(session.examCode, session.items[session.current]);
@@ -1215,7 +1313,7 @@
     }
   });
 
-  // Keyboard: ←/→ move, F flag, A–E or 1–5 select, Esc closes dialogs.
+  // Keyboard: ←/→ move, R flags for review, A–F or 1–6 select, Esc closes dialogs.
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && modalRoot.innerHTML) return closeModal();
     if (ui.view !== 'exam' || !session || modalRoot.innerHTML) return;
@@ -1227,9 +1325,9 @@
     };
     if (key === 'arrowright') click('[data-action="next"]');
     else if (key === 'arrowleft') click('[data-action="prev"]');
-    else if (key === 'f') click('[data-action="toggle-flag"]');
+    else if (key === 'r') click('[data-action="toggle-flag"]');
     else {
-      const letter = 'abcde'.indexOf(key);
+      const letter = 'abcdef'.indexOf(key);
       const idx = letter >= 0 ? letter : /^[1-9]$/.test(key) ? Number(key) - 1 : -1;
       const inputs = appEl.querySelectorAll('input[data-action="select"]');
       if (idx >= 0 && idx < inputs.length && !inputs[idx].disabled) inputs[idx].click();
@@ -1238,7 +1336,7 @@
 
   window.addEventListener('online', flushOutbox);
   setInterval(() => {
-    if (loadJSON(KEY.outbox, []).length) flushOutbox();
+    if (getOutbox().length) flushOutbox();
   }, 60 * 1000);
 
   // ───────────────────────── Boot ─────────────────────────
@@ -1253,6 +1351,7 @@
       render();
       return;
     }
+    migrateLegacyOutbox();
     flushOutbox();
     if (!student) return go('name');
     if (session && session.deadline && remainingSeconds() <= 0) return finishSession('timeout');

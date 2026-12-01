@@ -543,15 +543,15 @@
       "topic": "2.4",
       "question": "Which AWS service gives a central view of security findings from services such as Amazon GuardDuty, Amazon Inspector, and Amazon Macie, and runs automated checks against security best-practice standards?",
       "options": [
-        "AWS Security Hub",
+        "AWS Security Hub CSPM",
         "AWS Artifact",
-        "AWS Audit Manager",
+        "AWS Config",
         "Amazon Cognito"
       ],
       "answer": [
         0
       ],
-      "explanation": "AWS Security Hub brings together and prioritizes security findings from services such as GuardDuty, Inspector, and Macie across accounts. Its automated checks against standards such as AWS Foundational Security Best Practices and the CIS benchmarks are run by AWS Security Hub CSPM, the capability previously known simply as Security Hub. AWS Artifact provides compliance reports, AWS Audit Manager collects audit evidence (and is closed to new customers), and Amazon Cognito handles sign-in for app users."
+      "explanation": "AWS Security Hub CSPM brings together and prioritizes security findings from services such as GuardDuty, Inspector, and Macie across accounts. It also runs automated checks against standards such as AWS Foundational Security Best Practices and CIS benchmarks. AWS Artifact provides compliance reports, AWS Config tracks resource configurations and compliance rules, and Amazon Cognito handles sign-in for app users."
     },
     {
       "id": "clf-119",

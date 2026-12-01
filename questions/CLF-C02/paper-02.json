@@ -28,12 +28,12 @@
         "AWS Elastic Beanstalk",
         "Amazon EC2",
         "AWS CloudFormation",
-        "AWS CodeCommit"
+        "AWS CodeDeploy"
       ],
       "answer": [
         0
       ],
-      "explanation": "AWS Elastic Beanstalk deploys and manages web applications. You upload your code, and Beanstalk provisions and manages the underlying resources, such as EC2, Auto Scaling, and load balancers, while still letting you control them."
+      "explanation": "AWS Elastic Beanstalk deploys and manages web applications. You upload code, and Beanstalk provisions and manages resources such as EC2 instances, Auto Scaling groups, and load balancers while still letting you control them. EC2 provides virtual servers, CloudFormation provisions resources from templates, and CodeDeploy automates application deployments, but none of those alone manages the complete web environment described."
     },
     {
       "id": "clf-224",

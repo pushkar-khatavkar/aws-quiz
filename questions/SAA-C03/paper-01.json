@@ -649,13 +649,13 @@
       "options": [
         "Enable S3 Transfer Acceleration on the bucket",
         "Create buckets in every Region and replicate them",
-        "Use AWS Snowball for each user",
+        "Run AWS DataSync agents on the users' devices",
         "Increase the bucket's storage class to S3 Standard"
       ],
       "answer": [
         0
       ],
-      "explanation": "S3 Transfer Acceleration routes uploads through CloudFront edge locations and then over the AWS backbone network to the bucket, which speeds up long-distance transfers. Multipart upload also improves throughput for large files."
+      "explanation": "S3 Transfer Acceleration routes uploads through edge locations and then over the AWS backbone network to the bucket, which speeds up long-distance transfers with little application change. Creating regional buckets adds synchronization and application complexity. AWS DataSync is intended for managed transfers from supported storage systems, not browser uploads from individual users. Changing the S3 storage class does not improve network transfer speed."
     },
     {
       "id": "saa-205",

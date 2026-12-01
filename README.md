@@ -43,8 +43,8 @@ scripts/validate-questions.js      question bank checks
 1. The student enters their full name. It is remembered on that device and can be changed.
 2. **Exam simulation**: pick Practice Exam 1–6, or "Mixed" (65 random questions weighted by domain). The test is timed at the real exam length, gives no feedback until the end, and submits itself when time runs out.
 3. **Practice**: choose a paper (or all), a domain, a single topic, or "questions I got wrong", and how many questions to answer. You can show the answer and explanation after each question.
-4. The real exam's features are included: "(Select TWO.)" questions with no partial credit, flag for review, a review screen (all, incomplete, flagged), and keyboard shortcuts (A–E, ←/→, F).
-5. Results show an estimated scaled score, pass or fail, scores by domain and by topic (weakest first), and every question with its explanation.
+4. The real exam's features are included: "(Select TWO.)" questions with no partial credit, flag for review, a review screen (all, incomplete, flagged), and keyboard shortcuts (A–F or 1–6, ←/→, R to flag).
+5. Results show an estimated scaled score, pass or fail, scores by domain and by topic (weakest first), and every question with its explanation. Finished attempts snapshot the question text and options so later bank edits do not rewrite a student's history.
 
 The server stores every finished test. If the server can't be reached, the result is queued on the device and sent automatically later.
 
@@ -52,15 +52,15 @@ The server stores every finished test. If the server can't be reached, the resul
 
 Sign in with `TEACHER_PASSWORD`, then choose CLF-C02 or SAA-C03.
 
-- **Topics that need a class**: each exam guide task statement with the class average and the names of students below the passing level. Topics are sorted by how many students are struggling.
+- **Topics that need a class**: each exam guide task statement with the student-weighted class average and the names of students below the passing level. Topics are sorted by how many students are struggling.
 - **Students**: attempts, latest and best simulation scores, weakest topics, and whether the latest simulation passed.
 - **Heat map**: % correct for each student by domain and topic.
 - **Student page**: recommended classes, a chart of simulation scores over time, scores by topic, and every attempt with the student's answers.
 - **Filters**: all attempts, each student's last 3 attempts, or the last 30 days; simulations only, or simulations plus practice.
-- **Export CSV**: one row per attempt with % correct per topic, ready for a spreadsheet.
-- Delete a single attempt, or all data for a student (for example, test entries or misspelled names).
+- **Export CSV**: one row per attempt with % correct per topic, ready for a spreadsheet. The export uses the active exam, date/attempt, and simulation/practice filters.
+- Delete a single attempt, or all data for a student (for example, test entries or misspelled names). Deletion tombstones stop a delayed offline retry from recreating deleted data.
 
-Names are matched without regard to capital letters or extra spaces, so "Priya Sharma" and "priya  sharma" count as one student. A topic needs at least 3 answered questions before a student is counted as below passing, so one unlucky guess does not trigger a recommendation.
+Names are matched without regard to capital letters or extra spaces, so "Priya Sharma" and "priya  sharma" count as one student. A topic needs at least 3 answered questions before that student's result contributes to the class average or "below passing" count, so one unlucky guess does not trigger a recommendation.
 
 ## Question bank
 
@@ -109,6 +109,6 @@ AWS reports a scaled score from 100 to 1000 using its own model, and each real e
 ## Limits
 
 - Students are identified by the name they type; there are no student passwords. This works for a classroom, but anyone can submit results under any name. For stronger identity, add sign-in (for example, Amazon Cognito) in front of the app.
-- Results are stored in one JSON file. That is fine for a few hundred students. For more, move storage to a database such as Amazon DynamoDB or Amazon RDS.
+- Results are stored in one atomic JSON store. Failed disk writes are returned as errors instead of being reported as saved. This is fine for a few hundred students on one Node process. For more students or multiple server instances, move storage to a database such as Amazon DynamoDB or Amazon RDS.
 
 Not affiliated with or endorsed by Amazon Web Services.

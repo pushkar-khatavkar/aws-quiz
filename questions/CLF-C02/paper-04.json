@@ -534,12 +534,12 @@
         "Amazon Detective",
         "Amazon Inspector",
         "Amazon Macie",
-        "AWS Audit Manager"
+        "AWS Config"
       ],
       "answer": [
         0
       ],
-      "explanation": "Amazon Detective automatically builds a graph model from log data such as CloudTrail and VPC Flow Logs, so analysts can investigate findings from GuardDuty and find their root cause. Inspector scans for software vulnerabilities, Macie discovers sensitive data in Amazon S3, and Audit Manager collects audit evidence."
+      "explanation": "Amazon Detective automatically builds a graph model from log data such as CloudTrail and VPC Flow Logs, so analysts can investigate findings from GuardDuty and find their root cause. Inspector scans for software vulnerabilities, Macie discovers sensitive data in Amazon S3, and AWS Config tracks resource configurations and evaluates compliance rules."
     },
     {
       "id": "clf-p4-034",

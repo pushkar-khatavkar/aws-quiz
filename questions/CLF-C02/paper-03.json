@@ -333,7 +333,7 @@
       "topic": "2.2",
       "question": "A digital health startup must sign a Business Associate Addendum (BAA) with AWS before it stores protected health information (PHI) in its account. Where can the startup review and accept this agreement?",
       "options": [
-        "AWS Audit Manager",
+        "AWS Security Hub CSPM",
         "AWS Artifact",
         "AWS Organizations",
         "AWS Config"
@@ -341,7 +341,7 @@
       "answer": [
         1
       ],
-      "explanation": "AWS Artifact provides on-demand access to AWS compliance reports and lets customers review, accept, and manage agreements such as the BAA. Audit Manager collects evidence about your own AWS usage, AWS Organizations manages multiple accounts, and AWS Config tracks resource configurations."
+      "explanation": "AWS Artifact provides on-demand access to AWS compliance reports and lets customers review, accept, and manage agreements such as the BAA. AWS Security Hub CSPM assesses security posture, AWS Organizations manages multiple accounts, and AWS Config tracks resource configurations."
     },
     {
       "id": "clf-p3-022",
