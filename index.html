@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AWS Exam Prep Demo – CLF-C02 &amp; SAA-C03</title>
+    <link rel="stylesheet" href="./public/css/styles.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header class="topbar">
+      <a href="./" class="brand" data-action="go-home">
+        <span class="brand-mark">aws</span>
+        <span class="brand-text">Exam Prep Demo</span>
+      </a>
+      <span class="topbar-note">Temporary student preview · CLF-C02 and SAA-C03</span>
+      <span class="topbar-right" id="student-badge"></span>
+    </header>
+
+    <div class="demo-banner" role="status">
+      <strong>Demo mode:</strong> scores stay in this browser. The shared teacher dashboard is disabled.
+    </div>
+    <main id="app" aria-live="polite"></main>
+    <div id="modal-root"></div>
+    <footer class="site-footer">Temporary GitHub Pages preview · teacher tracking requires the Node.js server</footer>
+
+    <script src="./demo-api.js"></script>
+    <script src="./shared/exams.js"></script>
+    <script src="./shared/scoring.js"></script>
+    <script src="./public/js/app.js"></script>
+  </body>
+</html>

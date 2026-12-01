@@ -320,3 +320,13 @@ table.heatmap .sticky a { color: var(--blue); }
   .topbar-right { font-size: 0.8rem; }
 }
 .nodata { background: #c3c9d0; }
+
+/* Temporary GitHub Pages demo notice */
+.demo-banner {
+  background: #fff7d6;
+  border-bottom: 1px solid #e0ca57;
+  color: #5f4700;
+  padding: 0.55rem 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+}

@@ -248,7 +248,13 @@
       if (!res.ok && (res.status === 429 || res.status >= 500 || res.status === 408)) return;
       const responseBody = await res.json().catch(() => ({}));
       if (!res.ok) console.warn('Attempt rejected by server', res.status, responseBody);
-      const status = res.ok ? (responseBody.ignored ? 'ignored' : 'synced') : 'rejected';
+      const status = res.ok
+        ? responseBody.demo
+          ? 'demo'
+          : responseBody.ignored
+          ? 'ignored'
+          : 'synced'
+        : 'rejected';
       markSynced(payload.clientId, status);
       saveJSON(KEY.outboxItem(payload.clientId), null);
     }
@@ -966,6 +972,7 @@
   // ── Results ──
   function syncNote(a) {
     if (a.sync === 'synced') return '<span class="pill pass">Sent to your teacher</span>';
+    if (a.sync === 'demo') return '<span class="pill pass">Saved in this browser (demo only)</span>';
     if (a.sync === 'ignored') return '<span class="pill warn">Not re-added because your teacher deleted this result</span>';
     if (a.sync === 'storage-error') return '<span class="pill fail">This device could not queue the result. Keep this page open and tell your teacher.</span>';
     if (a.sync === 'rejected') return '<span class="pill fail">Your teacher\'s server did not accept this result</span>';
